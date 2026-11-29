@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김찬미— 정신의학자 · 창연 소속 호위</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Gowun Batang, Noto Serif KR & Pretendard -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Serif KR"', '"Gowun Batang"', 'serif'],
+                        serif: ['"Noto Serif KR"', '"Gowun Batang"', 'serif'],
+                        mono: ['"Noto Serif KR"', '"Gowun Batang"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+1. 전체 통합 그라데이션 테마 시스템 정의
+  - 따뜻한 아이보리(#F8F5EE) + 얼음빛 파랑색(#EAF3FA, #D8E9F7) 블렌드
+           ========================================================= */
+        :root {
+            --bg-main: #F1F4F5;
+            --bg-gradient: linear-gradient(135deg, #F8F5EE 0%, #F3F5F2 42%, #EAF3FA 78%, #D8E9F7 100%);
+            --bg-surface: rgba(255, 255, 255, 0.78);
+            --bg-sub: rgba(244, 247, 249, 0.84);
+            --text-primary: #1A2836;
+            --text-secondary: #43576B;
+            --text-muted: #708294;
+            --border-line: #C6D4DE;
+            --border-strong: #2B547E;
+            --accent-color: #2B547E;
+            --tag-bg: #E5EEF5;
+            --tag-text: #224466;
+            --shadow-card: 0 6px 24px -6px rgba(43, 84, 126, 0.1);
+        }
+
+        body {
+            font-family: 'Noto Serif KR', 'Gowun Batang', serif;
+            background-color: var(--bg-main);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        /* 아이보리 종이 입자와 얼음빛 구조 그리드가 결합된 은은한 배경 질감 */
+        .bg-texture-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(rgba(30, 48, 68, 0.04) 1px, transparent 0),
+                linear-gradient(to right, rgba(74, 144, 226, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(74, 144, 226, 0.04) 1px, transparent 1px);
+            background-size: 20px 20px, 36px 36px, 36px 36px;
+        }
+
+        /* =========================================================
+2. PART A: 그라데이션 진료차트형 스타일 (Tabs 1~3)
+           ========================================================= */
+        .medical-sheet {
+            background: linear-gradient(145deg, rgba(252, 251, 248, 0.88) 0%, rgba(236, 244, 251, 0.84) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-line);
+            border-top: 3px solid var(--border-strong);
+            box-shadow: var(--shadow-card);
+            transition: all 0.5s ease;
+        }
+
+        .medical-cell {
+            background-color: rgba(255, 255, 255, 0.58);
+            border-color: var(--border-line);
+        }
+
+        .medical-header-cell {
+            background: linear-gradient(135deg, rgba(246, 243, 236, 0.82) 0%, rgba(232, 242, 250, 0.82) 100%);
+            border-color: var(--border-line);
+            color: var(--text-secondary);
+        }
+
+        /* =========================================================
+3. PART B: 그라데이션 구조형 스타일 (Tabs 4~9)
+           ========================================================= */
+        .ice-module {
+            background: linear-gradient(145deg, rgba(252, 251, 248, 0.86) 0%, rgba(234, 243, 250, 0.84) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-line);
+            box-shadow: var(--shadow-card);
+            transition: all 0.5s ease;
+        }
+
+        .ice-sub-node {
+            background: linear-gradient(135deg, rgba(249, 247, 242, 0.88) 0%, rgba(235, 244, 252, 0.88) 100%);
+            border: 1px solid var(--border-line);
+            transition: all 0.45s ease;
+        }
+
+        /* 구조적 모서리 브래킷 장식 */
+        .corner-bracket {
+            position: relative;
+        }
+        .corner-bracket::before,
+        .corner-bracket::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-color: var(--accent-color);
+            pointer-events: none;
+            opacity: 0.75;
+        }
+        .corner-bracket::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid;
+            border-left: 2px solid;
+        }
+        .corner-bracket::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 2px solid;
+            border-right: 2px solid;
+        }
+
+        .text-primary-var { color: var(--text-primary); }
+        .text-secondary-var { color: var(--text-secondary); }
+        .text-muted-var { color: var(--text-muted); }
+        .text-accent-var { color: var(--accent-color); }
+        .border-var { border-color: var(--border-line); }
+
+        .tag-badge {
+            background-color: var(--tag-bg);
+            color: var(--tag-text);
+            border: 1px solid var(--border-line);
+            transition: all 0.45s ease;
+        }
+
+        /* 상단 고정 헤더 및 탭 내비게이션 */
+        .sticky-header {
+            background: linear-gradient(90deg, rgba(248, 245, 238, 0.9) 0%, rgba(242, 245, 246, 0.9) 50%, rgba(234, 243, 250, 0.9) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: background 0.6s ease, border-color 0.5s ease;
+        }
+
+        .tab-btn {
+            position: relative;
+            color: var(--text-secondary);
+            transition: color 0.3s ease, background-color 0.3s ease;
+        }
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+        .tab-btn.active {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2.5px;
+            background-color: var(--accent-color);
+            transition: background-color 0.45s ease;
+        }
+
+        /* 탭 패널 전환 애니메이션 */
+        .tab-panel {
+            display: none;
+            animation: panelFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes panelFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================================
+4. 오프닝 시퀀스 (은제 만년필 펜 손글씨 연출 - 아이보리 & 아이스 블루 블렌드)
+           ========================================================= */
+        #openingOverlay {
+            background-color: #F8F5EE;
+            background-image:
+                radial-gradient(rgba(30, 48, 68, 0.045) 1px, transparent 0),
+                radial-gradient(circle at 82% 22%, rgba(216, 233, 247, 0.85) 0%, rgba(234, 243, 250, 0.45) 42%, transparent 72%),
+                linear-gradient(135deg, #F8F5EE 0%, #F4F5F2 48%, #EAF3FA 82%, #D8E9F7 100%);
+            background-size: 18px 18px, 100% 100%, 100% 100%;
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
+        }
+        #openingOverlay.hidden-overlay {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* 오프닝 서명 서체 (본문 명조 계열로 통일) */
+        .pen-handwriting-text {
+            font-family: 'Noto Serif KR', 'Gowun Batang', serif;
+            font-size: 52px;
+            font-weight: 700;
+            fill: #1A2836;
+            letter-spacing: 0.12em;
+        }
+
+        .pen-guide-path {
+            fill: none;
+            stroke: transparent;
+        }
+
+        #penNibGroup {
+            transition: opacity 0.4s ease;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col relative">
+
+    <!-- 배경 질감 레이어 -->
+    <div class="bg-texture-overlay"></div>
+
+    <!-- =========================================================
+1. 오프닝 시퀀스: 낡은 은제 만년필 손글씨 인트로
+         ========================================================= -->
+    <div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 select-none cursor-pointer" onclick="enterMainArchive(event)">
+        <div class="max-w-md w-full flex flex-col items-center text-center">
+            <!-- 상단 고정 스페인어 문구 -->
+            <p class="text-xs sm:text-sm text-[#43576B] font-serif italic tracking-[0.08em] mb-5">
+                Donde el agua se congela, permanece la calma
+            </p>
+
+            <!-- 은제 만년필 & '김찬미' 펜 손글씨 SVG -->
+            <div class="relative w-full max-w-[360px] h-[145px] flex items-center justify-center mb-5">
+                <svg id="writingSvg" viewBox="0 0 360 145" class="w-full h-full overflow-visible">
+                    <defs>
+                        <linearGradient id="silverPenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#F8FAFC" />
+                            <stop offset="35%" stop-color="#94A3B8" />
+                            <stop offset="70%" stop-color="#E2E8F0" />
+                            <stop offset="100%" stop-color="#475569" />
+                        </linearGradient>
+                        <linearGradient id="openingLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#D8D0C1" />
+                            <stop offset="50%" stop-color="#C6D4DE" />
+                            <stop offset="100%" stop-color="#B8D4E8" />
+                        </linearGradient>
+                        <clipPath id="inkRevealClip">
+                            <rect id="inkClipRect" x="65" y="15" width="0" height="100" />
+                        </clipPath>
+                    </defs>
+                    <line x1="60" y1="108" x2="300" y2="108" stroke="url(#openingLineGrad)" stroke-width="1" />
+
+                    <!-- 펜 명조체 서명: '김찬미' -->
+                    <g clip-path="url(#inkRevealClip)">
+                        <text x="180" y="88" text-anchor="middle" class="pen-handwriting-text">
+                            김찬미
+                        </text>
+                    </g>
+
+                    <!-- 은제 만년필 촉이 글자 획 위를 지나가는 필기 경로 -->
+                    <path id="penMotionPath" class="pen-guide-path"
+                          d="M 112,60 C 121,54 128,72 122,83 C 119,90 135,88 149,70 C 159,56 172,53 179,65 C 184,75 175,91 188,88 C 198,85 211,58 223,57 C 233,56 230,84 240,84 C 248,84 252,74 260,75" />
+
+                    <!-- 은제 만년필 촉 -->
+                    <g id="penNibGroup" transform="translate(112, 60)">
+                        <g transform="rotate(32)">
+                            <rect x="-4.5" y="-44" width="9" height="16" rx="1.5" fill="#334155" stroke="#1E293B" stroke-width="0.8" />
+                            <rect x="-5" y="-30" width="10" height="2.2" fill="#CBD5E1" />
+                            <path d="M 0,0 L -6,-15 L -4,-28 L 4,-28 L 6,-15 Z" fill="url(#silverPenGrad)" stroke="#475569" stroke-width="0.9" />
+                            <line x1="0" y1="0" x2="0" y2="-15" stroke="#1E242B" stroke-width="0.85" />
+                            <circle cx="0" cy="-15.5" r="1.2" fill="#1E242B" />
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- 상태 안내 & 입장 버튼 -->
+            <div class="h-20 flex flex-col items-center justify-center">
+                <p id="writingStatusText" class="text-xs text-[#64748B] tracking-widest font-serif transition-opacity duration-500">
+                    기록을 불러오는 중입니다...
+                </p>
+
+                <button id="enterArchiveBtn" onclick="enterMainArchive(event)" class="opacity-0 pointer-events-none translate-y-2 transition-all duration-700 px-7 py-2.5 rounded-full border border-[#2B6CB0]/35 bg-white/80 backdrop-blur-sm hover:bg-[#1E3A5F] text-[#1E242B] hover:text-[#F8F5EE] text-xs sm:text-sm font-serif tracking-[0.18em] shadow-sm cursor-pointer">
+                    기록 열람
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+2. 상단 고정 헤더 & 9개 독립 탭 내비게이션
+         ========================================================= -->
+    <div class="sticky top-0 z-30 sticky-header border-b border-var">
+        <div class="max-w-4xl w-full mx-auto px-4 sm:px-8 pt-5 sm:pt-7">
+            <!-- 캐릭터 타이틀 헤더 -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4">
+                <div>
+                    <div class="flex items-baseline gap-3">
+                        <h1 id="headerMainTitle" class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-primary-var transition-all duration-300">
+                            프로필
+                        </h1>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 9개 독립 탭 메뉴 -->
+            <nav aria-label="아카이브 섹션 탭" class="overflow-x-auto no-scrollbar -mb-[1px]">
+                <div class="flex items-center min-w-max gap-1 sm:gap-2">
+                    <button onclick="switchTab('profile')" data-tab="profile" class="tab-btn active px-3.5 sm:px-4 py-3 text-xs sm:text-sm tracking-wide cursor-pointer">
+                        프로필
+                    </button>
+                    <button onclick="switchTab('narrative')" data-tab="narrative" class="tab-btn px-3.5 sm:px-4 py-3 text-xs sm:text-sm tracking-wide cursor-pointer">
+                        서사
+                    </button>
+                    <button onclick="switchTab('inner')" data-tab="inner" class="tab-btn px-3.5 sm:px-4 py-3 text-xs sm:text-sm tracking-wide cursor-pointer">
+                        내면
+                    </button>
+                    <button onclick="switchTab('changyeon')" data-tab="changyeon" class="tab-btn px-3.5 sm:px-4 py-3 text-xs sm:text-sm tracking-wide cursor-pointer">
+                        창연
+                    </button>
+                    <button onclick="switchTab('ability')" data-tab="ability" class="tab-btn px-3.5 sm:px-4 py-3 text-xs sm:text-sm tracking-wide cursor-pointer">
+                        능력
+                    </button>
+                    <button onclick="switchTab('dosaeng')" data-tab="dosaeng" class="tab-btn px-3.5 sm:px-4 py-3 text-xs sm:text-sm tracking-wide cursor-pointer">
+                        도생
+                    </button>
+                    <button onclick="switchTab('relationships')" data-tab="relationships" class="tab-btn px-3.5 sm:px-4 py-3 text-xs sm:text-sm tracking-wide cursor-pointer">
+                        관계성
+                    </button>
+                    <button onclick="switchTab('music')" data-tab="music" class="tab-btn px-3.5 sm:px-4 py-3 text-xs sm:text-sm tracking-wide cursor-pointer">
+                        음악
+                    </button>
+                    <button onclick="switchTab('messenger')" data-tab="messenger" class="tab-btn px-3.5 sm:px-4 py-3 text-xs sm:text-sm tracking-wide cursor-pointer">
+                        메신저
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- =========================================================
+3. 본문 콘텐츠 영역
+         ========================================================= -->
+    <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-4 sm:px-8 pt-7 sm:pt-9 pb-16">
+
+<!-- [TAB 1: 프로필] -->
+        <section id="panel-profile" class="tab-panel active">
+            <div class="medical-sheet rounded-md overflow-hidden">
+                <div class="medical-header-cell border-b px-5 sm:px-7 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                    <span>CHART NO. CM-028</span>
+                    <span>DEPT. 정신건강의학과</span>
+                </div>
+
+                <div class="p-5 sm:p-8 space-y-6">
+                    <div class="flex items-baseline justify-between border-b border-var pb-3">
+                        <h2 class="font-serif text-lg sm:text-xl font-bold text-primary-var">인적 사항</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-4 border-t border-l border-var text-sm">
+                        <div class="medical-header-cell border-r border-b px-4 py-3 font-medium text-xs flex items-center">
+                            이름 (Name)
+                        </div>
+                        <div class="medical-cell border-r border-b px-4 py-3 font-serif font-semibold text-primary-var">
+                            김찬미
+                        </div>
+                        <div class="medical-header-cell border-r border-b px-4 py-3 font-medium text-xs flex items-center">
+                            태어난 계절
+                        </div>
+                        <div class="medical-cell border-r border-b px-4 py-3 font-serif font-semibold text-primary-var">
+                            겨울
+                        </div>
+                        <div class="medical-header-cell border-r border-b px-4 py-3 font-medium text-xs flex items-center">
+                            직업 및 직책
+                        </div>
+                        <div class="medical-cell border-r border-b px-4 py-3 font-serif font-semibold text-primary-var">
+                            정신의학자, 호위
+                        </div>
+                        <div class="medical-header-cell border-r border-b px-4 py-3 font-medium text-xs flex items-center">
+                            가족 (Family)
+                        </div>
+                        <div class="medical-cell border-r border-b px-4 py-3 font-serif font-semibold text-primary-var">
+                            부모님
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="border border-var rounded-sm overflow-hidden">
+                            <div class="medical-header-cell border-b px-4 py-2.5 flex items-center justify-between">
+                                <span class="font-serif text-xs font-bold text-primary-var">외형 (Appearance)</span>
+                            </div>
+                            <div class="p-4 text-sm text-secondary-var leading-relaxed medical-cell">
+                                검은 긴 생머리와 고양이를 닮은 이목구비, 갈색 눈매와 하얀 피부, 차가운 손발을 가지고 있음. 또한 차분하고 정돈된 인상의 소유자이며, 표정 변화와 말수가 적은 편임.
+                            </div>
+                        </div>
+
+                        <div class="border border-var rounded-sm overflow-hidden">
+                            <div class="medical-header-cell border-b px-4 py-2.5 flex items-center justify-between">
+                                <span class="font-serif text-xs font-bold text-primary-var">복장 (Attire)</span>
+                            </div>
+                            <div class="p-4 text-sm text-secondary-var leading-relaxed medical-cell">
+                                창연에서는 헤드폰을 목에 걸고 두툼한 후드티와 트레이닝 팬츠를 착용하며, 병원에서는 후드티 위에 가운을 더 걸침. 외출할 때도 편안한 복장을 선호하며 늘 가방을 메고 다님.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- [TAB 2: 서사] -->
+        <section id="panel-narrative" class="tab-panel">
+            <div class="medical-sheet rounded-md overflow-hidden">
+                <div class="medical-header-cell border-b px-5 sm:px-7 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                    <span>CHART NO. CM-028</span>
+                    <span>DEPT. 정신건강의학과</span>
+                </div>
+
+                <div class="p-5 sm:p-8">
+                    <div class="flex items-baseline justify-between border-b border-var pb-3 mb-7">
+                        <h2 class="font-serif text-lg sm:text-xl font-bold text-primary-var">생애 연표</h2>
+                    </div>
+
+                    <div class="relative border-l-2 border-[#2B547E]/30 ml-2.5 sm:ml-4 pl-6 sm:pl-8 space-y-7">
+                        <!-- 어린 시절 -->
+                        <article class="relative">
+                            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-[#2B547E] ring-4 ring-[#F8F5EE]"></span>
+                            <div class="inline-block medical-header-cell border px-2.5 py-0.5 rounded text-xs font-mono font-bold text-accent-var mb-2">
+                                어린 시절
+                            </div>
+                            <div class="medical-cell border rounded-sm p-4 sm:p-5">
+                                <h3 class="font-serif text-base font-bold text-primary-var mb-2">겨울의 시작과 빙결 능력</h3>
+                                <p class="text-sm text-secondary-var leading-relaxed">
+                                    추위를 많이 타고 손발도 차가워 '얼음공주'라는 별명으로 불리기도 했음. 5살 때 손에 들고 있던 컵 속의 물이 얼음으로 변하는 일을 처음 겪었음. 당시에는 그게 능력이라는 걸 알지 못했지만, 자라면서 물을 얼음으로 바꾸거나 다시 물로 되돌릴 수 있다는 걸 알게 됐고, 이후 조금씩 조절하는 법을 익혔음.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 중3 봄~가을 -->
+                        <article class="relative">
+                            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-[#2B547E] ring-4 ring-[#F8F5EE]"></span>
+                            <div class="inline-block medical-header-cell border px-2.5 py-0.5 rounded text-xs font-mono font-bold text-accent-var mb-2">
+                                중3 봄~가을
+                            </div>
+                            <div class="medical-cell border rounded-sm p-4 sm:p-5">
+                                <h3 class="font-serif text-base font-bold text-primary-var mb-2">친구와의 일화</h3>
+                                <p class="text-sm text-secondary-var leading-relaxed">
+                                    진학 문제로 힘들어하던 단짝 친구를 돕기 위해 함께 공부하고 해야 할 일을 정리해 줌. 하지만 가을에 친구가 바랐던 건 해결 방법보다 이야기를 들어주는 일이었음. 이 경험을 통해 찬미가 생각하는 도움이 항상 상대에게 필요한 도움은 아닐 수 있다는 걸 알게 됨.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 고교~대학 -->
+                        <article class="relative">
+                            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-[#2B547E] ring-4 ring-[#F8F5EE]"></span>
+                            <div class="inline-block medical-header-cell border px-2.5 py-0.5 rounded text-xs font-mono font-bold text-accent-var mb-2">
+                                고교~대학
+                            </div>
+                            <div class="medical-cell border rounded-sm p-4 sm:p-5">
+                                <h3 class="font-serif text-base font-bold text-primary-var mb-2">심리학과 철학, 의대 진학</h3>
+                                <p class="text-sm text-secondary-var leading-relaxed">
+                                    사람마다 감정과 행동이 다른 이유와 회복 속도의 차이에 관심을 갖고 심리학과 철학을 탐구함. 의대 진학 후에도 환자마다 치료를 받아들이는 태도와 걱정하는 부분이 다르다는 점에 주목했고, 정신건강의학과를 선택함.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 22살 -->
+                        <article class="relative">
+                            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-[#2B547E] ring-4 ring-[#F8F5EE]"></span>
+                            <div class="inline-block medical-header-cell border px-2.5 py-0.5 rounded text-xs font-mono font-bold text-accent-var mb-2">
+                                22살
+                            </div>
+                            <div class="medical-cell border rounded-sm p-4 sm:p-5">
+                                <h3 class="font-serif text-base font-bold text-primary-var mb-2">물살을 막아내다</h3>
+                                <p class="text-sm text-secondary-var leading-relaxed">
+                                    갑작스레 물의 흐름이 변해 사람들이 위험해진 현장에서 주변의 물을 얼려 위험한 물살을 막고 사람들이 안전하게 빠져나갈 수 있도록 도움. 이 일을 계기로 현장을 정리하러 온 창연을 처음 알게 됨.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 24살 -->
+                        <article class="relative">
+                            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-[#2B547E] ring-4 ring-[#F8F5EE]"></span>
+                            <div class="inline-block medical-header-cell border px-2.5 py-0.5 rounded text-xs font-mono font-bold text-accent-var mb-2">
+                                24살
+                            </div>
+                            <div class="medical-cell border rounded-sm p-4 sm:p-5">
+                                <h3 class="font-serif text-base font-bold text-primary-var mb-2">창연 입단과 호위 활동</h3>
+                                <p class="text-sm text-secondary-var leading-relaxed">
+                                    정식으로 창연에 입단하여 호위를 활동하기 시작함.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 28살 -->
+                        <article class="relative">
+                            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-[#2B547E] ring-4 ring-[#F8F5EE]"></span>
+                            <div class="inline-block medical-header-cell border px-2.5 py-0.5 rounded text-xs font-mono font-bold text-accent-var mb-2">
+                                28살
+                            </div>
+                            <div class="medical-cell border rounded-sm p-4 sm:p-5">
+                                <h3 class="font-serif text-base font-bold text-primary-var mb-2">정신의학자가 되다</h3>
+                                <p class="text-sm text-secondary-var leading-relaxed">
+                                    호위로 활동하면서도 의학의 길을 놓지 않고 수련을 마쳐 28살에 정식으로 정신의학자가 됨. 현재는 창연의 호위이자 정신의학자로 일하고 있음.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+     
+        <!-- [TAB 3: 내면] -->
+        <section id="panel-inner" class="tab-panel">
+            <div class="medical-sheet rounded-md overflow-hidden">
+                <div class="medical-header-cell border-b px-5 sm:px-7 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                    <span>CHART NO. CH-028</span>
+                    <span>DEPT. 정신건강의학과</span>
+                </div>
+
+                <div class="p-5 sm:p-8">
+                    <div class="flex items-baseline justify-between border-b border-var pb-3 mb-6">
+                        <h2 class="font-serif text-lg sm:text-xl font-bold text-primary-var">내면과 심리</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-var">
+                        <article class="medical-cell border-r border-b flex flex-col">
+                            <div class="medical-header-cell border-b px-5 py-3 flex items-center justify-between">
+                                <h3 class="font-serif text-sm font-bold text-primary-var">1. 성격 및 습관</h3>
+                            </div>
+                            <div class="p-5 text-sm text-secondary-var leading-relaxed flex-1">
+                                차분하고 조용하며 상대의 이야기를 먼저 듣는 편이고, 혼자 음악을 듣거나 멍하니 시간을 보내는 것을 좋아함. 카페에서 커피를 마시며 이야기 나누는 것도 좋아함. 경쟁과 비교를 선호하지 않으며 자신만의 가치관을 지키는 것을 중요하게 생각함.
+                            </div>
+                        </article>
+
+                        <article class="medical-cell border-r border-b flex flex-col">
+                            <div class="medical-header-cell border-b px-5 py-3 flex items-center justify-between">
+                                <h3 class="font-serif text-sm font-bold text-primary-var">2. 가치관</h3>
+                            </div>
+                            <div class="p-5 text-sm text-secondary-var leading-relaxed flex-1">
+                                도움은 자신의 방식대로 무언가를 해주는 것이 아니라 상대에게 필요한 것을 살피는 일이라고 생각함. 보호한다는 이유로 상대의 선택까지 대신하지 않음. 사람마다 감정과 회복 속도가 다르므로 각자의 과정을 존중함. 맡은 일에는 책임을 다하고, 해야 할 일을 마친 뒤 여유를 즐기는 것을 중요하게 여김.
+                            </div>
+                        </article>
+
+                        <article class="medical-cell border-r border-b flex flex-col">
+                            <div class="medical-header-cell border-b px-5 py-3 flex items-center justify-between">
+                                <h3 class="font-serif text-sm font-bold text-primary-var">3. 강점</h3>
+                            </div>
+                            <div class="p-5 text-sm text-secondary-var leading-relaxed flex-1">
+                                책임감과 꾸준함을 가지고 있고 상대의 감정과 입장을 살피는 태도를 지님. 개인적인 감정과 공적인 업무를 구분하는 능력이 있으며, 상황에 따라 자신의 행동을 조절하는 유연함.
+                            </div>
+                        </article>
+
+                        <article class="medical-cell border-r border-b flex flex-col">
+                            <div class="medical-header-cell border-b px-5 py-3 flex items-center justify-between">
+                                <h3 class="font-serif text-sm font-bold text-primary-var">4. 약점 및 두려움</h3>
+                            </div>
+                            <div class="p-5 text-sm text-secondary-var leading-relaxed flex-1">
+                                자신이 어떻게 할 수 없는 상황을 두려워하며, 갑작스럽거나 예측하기 어려운 상황에서 쉽게 긴장함. 소중한 사람을 지키지 못하거나 맡은 일을 충분히 해내지 못했을 때 오래 마음에 담아두고, 할 수 있었던 일을 하지 않았다는 생각을 쉽게 넘기지 못함.
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- [TAB 4: 창연] -->
+        <section id="panel-changyeon" class="tab-panel space-y-6">
+            <!-- 소속, 입단 나이 및 직책 헤더 -->
+            <div class="ice-module corner-bracket rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-secondary-var">
+                <span class="font-semibold text-accent-var">소속: 창연</span>
+                <span class="font-semibold text-secondary-var">입단 나이: 24살</span>
+                <span class="font-semibold text-primary-var">직책: 호위</span>
+            </div>
+
+            <!-- Block 1: 호위 직책을 가지게 된 이유 -->
+            <div class="ice-module rounded-xl p-6 sm:p-7">
+                <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
+                    <div class="flex items-center gap-2.5">
+                        <h2 class="font-serif text-lg font-bold text-primary-var">호위 직책을 가지게 된 이유</h2>
+                    </div>
+                </div>
+
+                <div class="ice-sub-node corner-bracket rounded-lg p-5">
+                    <p class="text-sm sm:text-base text-primary-var leading-relaxed">
+                  22살 사고 현장에서 주변의 물을 얼려 위험한 물살을 막고 사람들을 안전하게 대피시킨 일을 계기로 24살 입단과 함께 호위 직책을 맡게 됨.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Block 2: 조직 내 생활 방식 -->
+            <div class="ice-module rounded-xl p-6 sm:p-7">
+                <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
+                    <div class="flex items-center gap-2.5">
+                        <h2 class="font-serif text-lg font-bold text-primary-var">조직 내 생활 방식</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="ice-sub-node rounded-lg p-5 flex items-start gap-3.5">
+                        <span class="font-mono text-xs font-bold text-accent-var mt-0.5">01</span>
+                        <p class="text-sm text-primary-var leading-relaxed">
+                            헤드폰을 쓰고 다니며, 쉴 때는 본인의 방에서 여유를 즐김
+                        </p>
+                    </div>
+
+                    <div class="ice-sub-node rounded-lg p-5 flex items-start gap-3.5">
+                        <span class="font-mono text-xs font-bold text-accent-var mt-0.5">02</span>
+                        <p class="text-sm text-primary-var leading-relaxed">
+                            동료들과 적당한 거리를 유지하지만 상담이나 도움을 요청받으면 자리를 내어주고, 맡은 역할과 책임을 중요하게 생각함.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block 3: 주요 인물 인식 구조 -->
+            <div class="ice-module rounded-xl p-6 sm:p-7">
+                <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
+                    <div class="flex items-center gap-2.5">
+                        <h3 class="font-serif text-lg font-bold text-primary-var">총령과 무위총관에 대한 인식</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="ice-sub-node corner-bracket rounded-lg p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono font-bold uppercase tracking-wider text-accent-var">총령에 대한 인식</span>
+                            <i data-lucide="shield" class="w-4 h-4 text-accent-var"></i>
+                        </div>
+                        <p class="text-sm sm:text-base text-primary-var leading-relaxed">
+                            비바람을 막아주는 커다란 나무처럼, 존재만으로도 힘이 되고 든든한 총령.
+                        </p>
+                    </div>
+
+                    <div class="ice-sub-node corner-bracket rounded-lg p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono font-bold uppercase tracking-wider text-accent-var">무위총관에 대한 인식</span>
+                            <i data-lucide="compass" class="w-4 h-4 text-accent-var"></i>
+                        </div>
+                        <p class="text-sm sm:text-base text-primary-var leading-relaxed">
+                            낯선 길의 이정표처럼, 곁에서 조직 생활을 하나씩 알려주는 멘토 같은 무위총관.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+     
+                  
+
+        <!-- [TAB 5: 능력] -->
+        <section id="panel-ability" class="tab-panel space-y-6">
+            <div class="ice-module corner-bracket rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-secondary-var">
+                <span class="font-semibold text-accent-var">물 능력 개요</span>
+            </div>
+
+            <div class="ice-module rounded-xl p-6 sm:p-7 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="ice-sub-node rounded-lg p-5 border-l-4" style="border-left-color: #2B6CB0;">
+                        <div class="text-[11px] font-mono text-muted-var uppercase mb-1">능력</div>
+                        <div class="font-serif text-xl sm:text-2xl font-bold text-primary-var flex items-center gap-2.5">
+                            <i data-lucide="snowflake" class="w-5 h-5 text-accent-var"></i>
+                            <span>빙결</span>
+                        </div>
+                    </div>
+
+                    <div class="ice-sub-node rounded-lg p-5 border-l-4" style="border-left-color: #4A90E2;">
+                        <div class="text-[11px] font-mono text-muted-var uppercase mb-1">계열</div>
+                        <div class="font-serif text-xl sm:text-2xl font-bold text-primary-var">
+                            제류계
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ice-sub-node rounded-lg p-5 sm:p-6">
+                    <div class="text-xs font-mono font-semibold text-accent-var uppercase tracking-wider mb-2">
+                        능력 설명
+                    </div>
+                    <p class="text-base sm:text-lg text-primary-var font-medium leading-relaxed">
+                        주변의 물을 얼음으로 바꾸거나 얼음을 다시 물로 되돌릴 수 있음.
+                    </p>
+                </div>
+            </div>
+
+            <div class="ice-module rounded-xl p-6 sm:p-7">
+                <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
+                    <h3 class="font-serif text-lg font-bold text-primary-var">장비</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="ice-sub-node corner-bracket rounded-lg p-5 flex items-start justify-between gap-3">
+                        <div>
+                            <div class="font-serif text-lg font-bold text-primary-var mb-1.5">완압주</div>
+                            <p class="text-xs sm:text-sm text-secondary-var leading-relaxed">
+                                주로 사용하는 장비임.
+                            </p>
+                        </div>
+                        <div class="w-9 h-9 shrink-0 rounded-lg bg-[#DCEBF7] flex items-center justify-center text-[#1E4E8C] font-mono text-xs font-bold">
+                            01
+                        </div>
+                    </div>
+
+                    <div class="ice-sub-node corner-bracket rounded-lg p-5 flex items-start justify-between gap-3">
+                        <div>
+                            <div class="font-serif text-lg font-bold text-primary-var mb-1.5">호생포</div>
+                            <p class="text-xs sm:text-sm text-secondary-var leading-relaxed">
+                                필요한 상황에만 사용하는 보조 장비임.
+                            </p>
+                        </div>
+                        <div class="w-9 h-9 shrink-0 rounded-lg bg-[#DCEBF7] flex items-center justify-center text-[#1E4E8C] font-mono text-xs font-bold">
+                            02
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- [TAB 6: 도생] -->
+        <section id="panel-dosaeng" class="tab-panel space-y-6">
+            <!-- 도생 인물 개요 헤더 -->
+            <div class="ice-module corner-bracket rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex flex-wrap items-baseline gap-2.5">
+                    <span class="font-serif text-lg sm:text-xl font-bold text-primary-var">도생자: 윌리엄 오슬러</span>
+                    <span class="text-xs font-serif text-secondary-var tracking-wider">William Osler (1849 – 1919)</span>
+                </div>
+                <span class="tag-badge text-xs px-2.5 py-0.5 rounded font-mono self-start sm:self-auto">현대 의학 교육의 아버지</span>
+            </div>
+
+            <!-- 정박이 핵심 모듈 -->
+            <div class="ice-module corner-bracket rounded-xl p-6 sm:p-7 border-l-4" style="border-left-color: #2B6CB0;">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-var">
+                    <span class="text-xs font-mono font-bold tracking-wider uppercase text-accent-var">
+                        정박이
+                    </span>
+                </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-primary-var mb-2">낡은 은제 만년필</h2>
+                <p class="text-sm sm:text-base text-secondary-var leading-relaxed">
+                    자신의 정체성과 본래의 자리, 무엇을 남겨야 하는지를 떠올리게 해주는 물건임.
+                </p>
+            </div>
+
+            <!-- 첫 도생 계기 모듈 -->
+            <div class="ice-module rounded-xl p-6 sm:p-7">
+                <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
+                    <h3 class="font-serif text-lg font-bold text-primary-var">첫 도생 계기</h3>
+                </div>
+                <div class="ice-sub-node corner-bracket rounded-lg p-5 sm:p-6">
+                    <p class="text-sm sm:text-base text-primary-var leading-relaxed">
+                        방에서 만년필을 이용해 글을 쓰던 중 낡은 은제 만년필에서 나오는 빛에 도생이 시작됨.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 윌리엄 오슬러의 일생 (모바일·PC 공통 가로 연표) -->
+            <div class="ice-module rounded-xl p-6 sm:p-7">
+                <div class="flex items-center justify-between border-b border-var pb-3.5 mb-6">
+                    <h3 class="font-serif text-lg font-bold text-primary-var">윌리엄 오슬러의 일생</h3>
+                </div>
+
+                <div class="overflow-x-auto no-scrollbar pb-1">
+                    <div class="relative min-w-[540px] sm:min-w-0">
+                        <!-- 가로 연결선 -->
+                        <div class="absolute top-[5px] left-0 right-0 h-[2px] bg-[#2B6CB0]/25"></div>
+
+                        <div class="grid grid-cols-4 gap-4">
+                            <!-- 1849 -->
+                            <div class="relative pt-5">
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#2B6CB0] ring-4 ring-white/70"></span>
+                                <div class="text-xs font-mono font-bold text-accent-var mb-1">1849</div>
+                                <p class="text-xs sm:text-sm text-primary-var leading-relaxed">
+                                    캐나다 온타리오주 출생.
+                                </p>
+                            </div>
+
+                            <!-- 1872 -->
+                            <div class="relative pt-5">
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#2B6CB0] ring-4 ring-white/70"></span>
+                                <div class="text-xs font-mono font-bold text-accent-var mb-1">1872</div>
+                                <p class="text-xs sm:text-sm text-primary-var leading-relaxed">
+                                    맥길 대학교 의과대학 졸업 후 의학자·교육자로 활동 시작.
+                                </p>
+                            </div>
+
+                            <!-- 1889 – 1905 -->
+                            <div class="relative pt-5">
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#2B6CB0] ring-4 ring-white/70"></span>
+                                <div class="text-xs font-mono font-bold text-accent-var mb-1">1889 – 1905</div>
+                                <p class="text-xs sm:text-sm text-primary-var leading-relaxed">
+                                    존스 홉킨스 병원·의과대학과 옥스퍼드 대학교에서 병상 임상 교육을 정착시킴.
+                                </p>
+                            </div>
+
+                            <!-- 1919 -->
+                            <div class="relative pt-5">
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#2B6CB0] ring-4 ring-white/70"></span>
+                                <div class="text-xs font-mono font-bold text-accent-var mb-1">1919</div>
+                                <p class="text-xs sm:text-sm text-primary-var leading-relaxed">
+                                    영국 옥스퍼드에서 별세.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 도생 연대기 모듈 -->
+            <div class="ice-module rounded-xl p-6 sm:p-7">
+                <div class="flex items-center justify-between border-b border-var pb-3.5 mb-6">
+                    <h3 class="font-serif text-lg font-bold text-primary-var">도생 연대기 (1884 – 1919)</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <article class="ice-sub-node rounded-lg p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="tag-badge text-xs font-mono font-semibold px-2.5 py-0.5 rounded">1884 - 1889</span>
+                            </div>
+                            <h4 class="font-serif text-base font-bold text-primary-var mb-2.5">존스 홉킨스 병원 개원</h4>
+                            <p class="text-sm text-secondary-var leading-relaxed">
+                                병원 개원 후 환자를 직접 살피고 학생들을 가르침. 관찰하고 경청하는 과정 속에서 책 속의 지식보다 눈앞의 사람을 먼저 바라보게 됨.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="ice-sub-node rounded-lg p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="tag-badge text-xs font-mono font-semibold px-2.5 py-0.5 rounded">1892</span>
+                            </div>
+                            <h4 class="font-serif text-base font-bold text-primary-var mb-2.5">『내과학의 원리와 실제』 초판 출간</h4>
+                            <p class="text-sm text-secondary-var leading-relaxed">
+                                환자를 보고 학생들을 가르치며 쌓은 지식과 경험을 책으로 정리해 남김. 현장에서 얻은 배움에서 머무르지 않고, 더 많은 이들에게 전해질 수 있도록 했음.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="ice-sub-node rounded-lg p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="tag-badge text-xs font-mono font-semibold px-2.5 py-0.5 rounded">1893</span>
+                            </div>
+                            <h4 class="font-serif text-base font-bold text-primary-var mb-2.5">존스 홉킨스 의과대학 개교</h4>
+                            <p class="text-sm text-secondary-var leading-relaxed">
+                                의과대학에서도 학생들을 가르치는 일에 매진함. 가르치는 과정이란 곧 스스로를 돌아보는 일임을 깨달으며, 설명하고 질문을 받는 순환 속에서 지식을 더욱 단단하게 다듬음.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="ice-sub-node rounded-lg p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="tag-badge text-xs font-mono font-semibold px-2.5 py-0.5 rounded">1898</span>
+                            </div>
+                            <h4 class="font-serif text-base font-bold text-primary-var mb-2.5">왕립 학회 회원 선출</h4>
+                            <p class="text-sm text-secondary-var leading-relaxed">
+                                학술적 성취와 연구의 깊이를 인정받아 왕립 학회 회원으로 선출됨. 현장 진료와 교육을 병행하면서도 연구와 저술의 끈을 놓지 않음.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="ice-sub-node rounded-lg p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="tag-badge text-xs font-mono font-semibold px-2.5 py-0.5 rounded">1905</span>
+                            </div>
+                            <h4 class="font-serif text-base font-bold text-primary-var mb-2.5">옥스퍼드 대학교 왕립 석좌교수 부임</h4>
+                            <p class="text-sm text-secondary-var leading-relaxed">
+                                존스 홉킨스를 떠나 옥스퍼드 대학교 의학 왕립 석좌교수로 자리를 옮김. 새로운 환경과 사람들을 마주하는 적응의 과정 속에서도 학생들을 가르치고 연구를 이어가는 본질은 변하지 않음.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="ice-sub-node rounded-lg p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="tag-badge text-xs font-mono font-semibold px-2.5 py-0.5 rounded">1911 - 1919</span>
+                            </div>
+                            <h4 class="font-serif text-base font-bold text-primary-var mb-2.5">준 남작 작위 수여와 영원한 안식</h4>
+                            <p class="text-sm text-secondary-var leading-relaxed">
+                                1911년 준남작 작위를 받고, 1919년 옥스퍼드에서 세상을 떠날 때까지 환자를 돌보고, 학생들을 가르치며 기록을 남김. 자신이 쌓은 지식과 경험이 다음 세대에도 이어질 수 있도록 끊임없이 배움을 전함.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- [TAB 7: 관계성] -->
+        <section id="panel-relationships" class="tab-panel space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <article class="ice-module corner-bracket rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-primary-var mb-3">최산과의 관계</h3>
+                        <div class="flex items-center justify-end pb-3 mb-4 border-b border-var">
+                            <span class="tag-badge text-xs px-2.5 py-0.5 rounded font-medium">쌍방구원</span>
+                        </div>
+                        <p class="text-sm text-secondary-var leading-relaxed">
+                            서로에게 힘이 되어 주는 관계. 한쪽이 일방적으로 상대를 이끄는 것이 아니라, 각자의 상황을 이해하고 필요한 순간에 곁을 내어줌.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="ice-module corner-bracket rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-primary-var mb-3">나오이 레이와의 관계</h3>
+                        <div class="flex items-center justify-end pb-3 mb-4 border-b border-var">
+                            <span class="tag-badge text-xs px-2.5 py-0.5 rounded font-medium">동료</span>
+                        </div>
+                        <p class="text-sm text-secondary-var leading-relaxed">
+                            평소에는 서로의 일상을 챙기고 편하게 지내는 동료. 현장에서는 각자 맡은 역할에 집중하고, 필요한 순간에는 서로를 믿고 의지함.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="ice-module corner-bracket rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-primary-var mb-3">김형서와의 관계</h3>
+                        <div class="flex items-center justify-end pb-3 mb-4 border-b border-var">
+                            <span class="tag-badge text-xs px-2.5 py-0.5 rounded font-medium">정신의학자와 환자 → 언니 동생</span>
+                        </div>
+                        <p class="text-sm text-secondary-var leading-relaxed">
+                            정신의학자와 환자로 처음 만난 사이. 치료가 끝난 뒤에도 인연을 이어가며 가까워졌고, 현재는 서로 편하게 지내는 친한 언니 동생 사이임. 형서는 청하를 유일하게 '언니'라고 부름.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+<!-- [TAB 8: 음악] -->
+        <section id="panel-music" class="tab-panel space-y-6">
+            <style>
+                .mp3-vertical-body {
+                    width: 256px;
+                    background: linear-gradient(160deg, #FBF9F4 0%, #E6EFF7 55%, #D6E6F4 100%);
+                    border: 1.5px solid #B6C9D8;
+                    border-radius: 28px;
+                    box-shadow:
+                        0 16px 32px -10px rgba(26, 40, 54, 0.18),
+                        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+                        inset 0 -4px 8px rgba(43, 84, 126, 0.08);
+                }
+                .mp3-lcd-screen {
+                    background: linear-gradient(180deg, #E8F1F8 0%, #D5E4F0 100%);
+                    border: 1.5px solid #96B0C4;
+                    box-shadow: inset 0 2px 6px rgba(26, 40, 54, 0.15);
+                }
+                .mp3-track-scroll::-webkit-scrollbar {
+                    width: 4px;
+                }
+                .mp3-track-scroll::-webkit-scrollbar-track {
+                    background: rgba(155, 182, 200, 0.25);
+                    border-radius: 9999px;
+                }
+                .mp3-track-scroll::-webkit-scrollbar-thumb {
+                    background: rgba(43, 84, 126, 0.45);
+                    border-radius: 9999px;
+                }
+                .mp3-btn-round {
+                    background: linear-gradient(145deg, #FFFFFF 0%, #E7EFF6 100%);
+                    border: 1.5px solid #B8C9D7;
+                    box-shadow:
+                        0 4px 8px -2px rgba(43, 84, 126, 0.16),
+                        inset 0 1px 2px rgba(255, 255, 255, 0.95);
+                    transition: transform 0.12s ease;
+                }
+                .mp3-btn-round:active {
+                    transform: scale(0.93);
+                }
+                .mp3-btn-play {
+                    background: linear-gradient(145deg, #2B547E 0%, #1E3A5F 100%);
+                    border: 1.5px solid #1E3A5F;
+                    color: #F8F5EE;
+                    box-shadow:
+                        0 6px 12px -3px rgba(30, 58, 95, 0.35),
+                        inset 0 1px 2px rgba(255, 255, 255, 0.25);
+                    transition: transform 0.12s ease;
+                }
+                .mp3-btn-play:active {
+                    transform: scale(0.93);
+                }
+                @keyframes eqBounce {
+                    0%, 100% { height: 4px; }
+                    50% { height: 10px; }
+                }
+                .eq-bar {
+                    width: 2.5px;
+                    background-color: #2B547E;
+                    border-radius: 1px;
+                    animation: eqBounce 0.9s ease-in-out infinite;
+                }
+                .mp3-paused .eq-bar {
+                    animation-play-state: paused;
+                    height: 4px !important;
+                }
+            </style>
+
+            <div class="ice-module rounded-xl p-6 sm:p-8" style="background: linear-gradient(145deg, rgba(252, 251, 248, 0.88) 0%, rgba(234, 243, 250, 0.84) 100%);">
+                <div class="flex items-center justify-between border-b border-var pb-3.5 mb-6">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="music" class="w-4 h-4 text-accent-var"></i>
+                        <h2 class="font-serif text-lg sm:text-xl font-bold text-primary-var">음악</h2>
+                    </div>
+                    <span class="text-[11px] font-mono text-muted-var">MP3 PLAYER</span>
+                </div>
+
+                <!-- 중앙 정렬 세로형 MP3 플레이어 + 줄 이어폰 -->
+                <div class="flex flex-col items-center select-none py-2">
+                    <!-- 상단 줄 이어폰 (세로 기기 폭 256px에 맞춘 SVG) -->
+                    <div class="w-[256px] h-[88px] overflow-hidden">
+                        <svg viewBox="0 0 256 88" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- 왼쪽 이어폰 유닛 -->
+                            <g transform="translate(30, 12) rotate(-18)">
+                                <rect x="0" y="5" width="13" height="11" rx="3.5" fill="#F8F5EE" stroke="#9FB6C8" stroke-width="1.5" />
+                                <ellipse cx="13" cy="10.5" rx="5.5" ry="7.5" fill="#DCE8F2" stroke="#7E9BB2" stroke-width="1.5" />
+                                <rect x="-5" y="9" width="6" height="3.5" rx="1.5" fill="#B6C9D8" />
+                            </g>
+                            <!-- 오른쪽 이어폰 유닛 -->
+                            <g transform="translate(92, 8) rotate(14)">
+                                <rect x="0" y="5" width="13" height="11" rx="3.5" fill="#F8F5EE" stroke="#9FB6C8" stroke-width="1.5" />
+                                <ellipse cx="13" cy="10.5" rx="5.5" ry="7.5" fill="#DCE8F2" stroke="#7E9BB2" stroke-width="1.5" />
+                                <rect x="-5" y="9" width="6" height="3.5" rx="1.5" fill="#B6C9D8" />
+                            </g>
+
+                            <!-- 좌우 선 -> Y 분기점 -->
+                            <path d="M 27 21 C 10 32, 24 55, 68 50" stroke="#F8F5EE" stroke-width="3.8" stroke-linecap="round" />
+                            <path d="M 27 21 C 10 32, 24 55, 68 50" stroke="#9FB6C8" stroke-width="1.4" stroke-linecap="round" />
+
+                            <path d="M 89 17 C 106 28, 94 50, 68 50" stroke="#F8F5EE" stroke-width="3.8" stroke-linecap="round" />
+                            <path d="M 89 17 C 106 28, 94 50, 68 50" stroke="#9FB6C8" stroke-width="1.4" stroke-linecap="round" />
+
+                            <!-- Y 분기 슬리브 -->
+                            <rect x="63" y="46" width="10" height="6.5" rx="3" fill="#DCE8F2" stroke="#7E9BB2" stroke-width="1.3" />
+
+                            <!-- 메인 케이블 -> 우측 상단 이어폰 플러그 -->
+                            <path d="M 68 52.5 C 74 72, 166 36, 194 66" stroke="#F8F5EE" stroke-width="4.2" stroke-linecap="round" />
+                            <path d="M 68 52.5 C 74 72, 166 36, 194 66" stroke="#8FA8BC" stroke-width="1.5" stroke-linecap="round" />
+
+                            <!-- 3.5mm 플러그 -->
+                            <rect x="189" y="65" width="10" height="14" rx="2.5" fill="#F8F5EE" stroke="#7E9BB2" stroke-width="1.5" />
+                            <rect x="191" y="79" width="6" height="5" rx="1" fill="#43576B" />
+                            <rect x="186" y="84" width="16" height="4" rx="1.5" fill="#9FB6C8" />
+                        </svg>
+                    </div>
+
+                    <!-- 세로형 MP3 플레이어 본체 -->
+                    <div id="mp3Player" class="mp3-vertical-body p-4 flex flex-col justify-between">
+                        <!-- 기기 상단 바 -->
+                        <div class="flex items-center justify-between px-1.5 mb-2.5 text-[9px] font-mono text-muted-var">
+                            <span class="tracking-widest font-semibold">CM-AUDIO</span>
+                            <div class="flex items-center gap-1">
+                                <span>PHONES</span>
+                                <span class="inline-block w-2 h-2 rounded-full bg-[#2B547E]"></span>
+                            </div>
+                        </div>
+
+                        <!-- 액정 화면 (현재 재생 곡 제목/아티스트 + 트랙리스트) -->
+                        <div class="mp3-lcd-screen rounded-2xl p-3.5 mb-5">
+                            <!-- 액정 상태 표시줄 -->
+                            <div class="flex items-center justify-between text-[9px] font-mono text-[#43576B] border-b border-[#9FB6C8]/50 pb-1.5 mb-2.5">
+                                <div class="flex items-center gap-1">
+                                    <span id="mp3PlayStateIcon" class="font-bold text-[#2B547E]">▶</span>
+                                    <span id="mp3PlayStateLabel" class="font-bold text-[#2B547E]">PLAYING</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <div class="flex items-end gap-[2px] h-2.5">
+                                        <span class="eq-bar" style="animation-delay: 0s;"></span>
+                                        <span class="eq-bar" style="animation-delay: 0.2s;"></span>
+                                        <span class="eq-bar" style="animation-delay: 0.4s;"></span>
+                                    </div>
+                                    <span id="mp3TrackCounter">1/7</span>
+                                </div>
+                            </div>
+
+                            <!-- 현재 재생 중인 곡 제목 & 아티스트 -->
+                            <div class="bg-white/65 rounded-xl px-3 py-2.5 border border-[#9FB6C8]/55 mb-3">
+                                <div class="text-[9px] font-mono text-[#43576B] uppercase tracking-wider mb-0.5">
+                                    Now Playing
+                                </div>
+                                <div id="mp3CurrentTitle" class="font-serif text-sm font-bold text-[#1A2836] leading-snug break-words">
+                                    Back to life
+                                </div>
+                                <div id="mp3CurrentArtist" class="text-xs font-serif text-[#2B547E] font-medium mt-0.5 break-words">
+                                    한 (Stray Kids)
+                                </div>
+                            </div>
+
+                            <!-- 트랙리스트 -->
+                            <div>
+                                <div class="text-[9px] font-mono font-bold text-[#43576B] tracking-wider mb-1.5 px-0.5">
+                                    TRACKLIST
+                                </div>
+                                <div id="mp3TrackList" class="mp3-track-scroll max-h-36 overflow-y-auto pr-1 space-y-1.5">
+                                    <button type="button" onclick="selectMp3Track(0)"
+                                        class="mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-[#2B547E] text-[#F8F5EE] transition-colors cursor-pointer">
+                                        <div class="font-bold leading-tight">01. Back to life</div>
+                                        <div class="text-[10px] opacity-85 mt-0.5">한 (Stray Kids)</div>
+                                    </button>
+                                    <button type="button" onclick="selectMp3Track(1)"
+                                        class="mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-white/55 text-[#1A2836] hover:bg-white/85 transition-colors cursor-pointer">
+                                        <div class="font-bold leading-tight">02. Reply</div>
+                                        <div class="text-[10px] text-[#43576B] mt-0.5">YUJU</div>
+                                    </button>
+                                    <button type="button" onclick="selectMp3Track(2)"
+                                        class="mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-white/55 text-[#1A2836] hover:bg-white/85 transition-colors cursor-pointer">
+                                        <div class="font-bold leading-tight">03. Sea Of Love</div>
+                                        <div class="text-[10px] text-[#43576B] mt-0.5">Fly To The Sky</div>
+                                    </button>
+                                    <button type="button" onclick="selectMp3Track(3)"
+                                        class="mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-white/55 text-[#1A2836] hover:bg-white/85 transition-colors cursor-pointer">
+                                        <div class="font-bold leading-tight">04. 바람이 불어오는 곳</div>
+                                        <div class="text-[10px] text-[#43576B] mt-0.5">김광석</div>
+                                    </button>
+                                    <button type="button" onclick="selectMp3Track(4)"
+                                        class="mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-white/55 text-[#1A2836] hover:bg-white/85 transition-colors cursor-pointer">
+                                        <div class="font-bold leading-tight">05. Hurricane</div>
+                                        <div class="text-[10px] text-[#43576B] mt-0.5">Eric Benét</div>
+                                    </button>
+                                    <button type="button" onclick="selectMp3Track(5)"
+                                        class="mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-white/55 text-[#1A2836] hover:bg-white/85 transition-colors cursor-pointer">
+                                        <div class="font-bold leading-tight">06. CRASH</div>
+                                        <div class="text-[10px] text-[#43576B] mt-0.5">ALLDAY PROJECT</div>
+                                    </button>
+                                    <button type="button" onclick="selectMp3Track(6)"
+                                        class="mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-white/55 text-[#1A2836] hover:bg-white/85 transition-colors cursor-pointer">
+                                        <div class="font-bold leading-tight">07. 월하미인 (LUNA)</div>
+                                        <div class="text-[10px] text-[#43576B] mt-0.5">ONEUS</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 액정 아래 조작 버튼 (이전곡 / 재생 / 다음곡) -->
+                        <div class="flex items-center justify-center gap-3.5 pt-1 pb-2">
+                            <button type="button" onclick="stepMp3Track(-1)" aria-label="이전 곡"
+                                class="mp3-btn-round w-11 h-11 rounded-full flex items-center justify-center text-[#2B547E] text-xs font-bold cursor-pointer">
+                                ⏮
+                            </button>
+                            <button type="button" id="mp3MainPlayBtn" onclick="toggleMp3Play()" aria-label="재생 및 일시정지"
+                                class="mp3-btn-play w-[52px] h-[52px] rounded-full flex items-center justify-center text-sm font-bold cursor-pointer">
+                                ❚❚
+                            </button>
+                            <button type="button" onclick="stepMp3Track(1)" aria-label="다음 곡"
+                                class="mp3-btn-round w-11 h-11 rounded-full flex items-center justify-center text-[#2B547E] text-xs font-bold cursor-pointer">
+                                ⏭
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                const MP3_TRACKS = [
+                    { counter: '1/7', title: 'Back to life', artist: '한 (Stray Kids)' },
+                    { counter: '2/7', title: 'Reply', artist: 'YUJU' },
+                    { counter: '3/7', title: 'Sea Of Love', artist: 'Fly To The Sky' },
+                    { counter: '4/7', title: '바람이 불어오는 곳', artist: '김광석' },
+                    { counter: '5/7', title: 'Hurricane', artist: 'Eric Benét' },
+                    { counter: '6/7', title: 'CRASH', artist: 'ALLDAY PROJECT' },
+                    { counter: '7/7', title: '월하미인 (LUNA)', artist: 'ONEUS' }
+                ];
+                let currentMp3Index = 0;
+                let isMp3Playing = true;
+
+                function selectMp3Track(index) {
+                    currentMp3Index = index;
+                    const track = MP3_TRACKS[index];
+                    if (!track) return;
+
+                    document.getElementById('mp3TrackCounter').textContent = track.counter;
+                    document.getElementById('mp3CurrentTitle').textContent = track.title;
+                    document.getElementById('mp3CurrentArtist').textContent = track.artist;
+
+                    const items = document.querySelectorAll('.mp3-track-item');
+                    items.forEach((btn, idx) => {
+                        const artistEl = btn.querySelectorAll('div')[1];
+                        if (idx === index) {
+                            btn.className = 'mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-[#2B547E] text-[#F8F5EE] transition-colors cursor-pointer';
+                            if (artistEl) artistEl.className = 'text-[10px] opacity-85 mt-0.5';
+                            btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                        } else {
+                            btn.className = 'mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-white/55 text-[#1A2836] hover:bg-white/85 transition-colors cursor-pointer';
+                            if (artistEl) artistEl.className = 'text-[10px] text-[#43576B] mt-0.5';
+                        }
+                    });
+
+                    if (!isMp3Playing) toggleMp3Play();
+                }
+
+                function stepMp3Track(dir) {
+                    const next = (currentMp3Index + dir + MP3_TRACKS.length) % MP3_TRACKS.length;
+                    selectMp3Track(next);
+                }
+
+                function toggleMp3Play() {
+                    isMp3Playing = !isMp3Playing;
+                    const player = document.getElementById('mp3Player');
+                    const icon = document.getElementById('mp3PlayStateIcon');
+                    const label = document.getElementById('mp3PlayStateLabel');
+                    const mainBtn = document.getElementById('mp3MainPlayBtn');
+
+                    if (isMp3Playing) {
+                        player.classList.remove('mp3-paused');
+                        icon.textContent = '▶';
+                        label.textContent = 'PLAYING';
+                        mainBtn.textContent = '❚❚';
+                    } else {
+                        player.classList.add('mp3-paused');
+                        icon.textContent = '❚❚';
+                        label.textContent = 'PAUSED';
+                        mainBtn.textContent = '▶';
+                    }
+                }
+            </script>
+        </section>
+
+        <!-- [TAB 9: 메신저] -->
+        <section id="panel-messenger" class="tab-panel space-y-6">
+            <div class="ice-module rounded-xl p-6 sm:p-8" style="background: linear-gradient(145deg, rgba(252, 251, 248, 0.88) 0%, rgba(234, 243, 250, 0.84) 100%);">
+                <div class="flex items-center justify-between border-b border-var pb-3.5 mb-6">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="message-square" class="w-4 h-4 text-accent-var"></i>
+                        <h2 class="font-serif text-lg sm:text-xl font-bold text-primary-var">메신저 (Messenger)</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <a href="https://www.postype.com/@sorbet-i73k" target="_blank" rel="noopener noreferrer"
+                       class="ice-sub-node corner-bracket rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4 hover:shadow-md transition-all group"
+                       style="background: linear-gradient(135deg, rgba(248, 245, 238, 0.92) 0%, rgba(238, 245, 251, 0.92) 100%);">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-mono text-accent-var">CHANNEL 01</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted-var group-hover:text-accent-var group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
+                        <h3 class="font-serif text-base sm:text-lg font-bold text-primary-var">
+                            포스타입
+                        </h3>
+                    </a>
+
+                    <a href="https://curious.quizby.me/5waNUS/m" target="_blank" rel="noopener noreferrer"
+                       class="ice-sub-node corner-bracket rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4 hover:shadow-md transition-all group"
+                       style="background: linear-gradient(135deg, rgba(245, 246, 249, 0.92) 0%, rgba(232, 242, 250, 0.92) 100%);">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-mono text-accent-var">CHANNEL 02</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted-var group-hover:text-accent-var group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
+                        <h3 class="font-serif text-base sm:text-lg font-bold text-primary-var">
+                            사담
+                        </h3>
+                    </a>
+
+                    <a href="https://curious.quizby.me/AYx89E/m" target="_blank" rel="noopener noreferrer"
+                       class="ice-sub-node corner-bracket rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4 hover:shadow-md transition-all group"
+                       style="background: linear-gradient(135deg, rgba(242, 247, 251, 0.92) 0%, rgba(224, 238, 249, 0.92) 100%);">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-mono text-accent-var">CHANNEL 03</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted-var group-hover:text-accent-var group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
+                        <h3 class="font-serif text-base sm:text-lg font-bold text-primary-var">
+                            과몰입
+                        </h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+4. 스크립트: 오프닝 만년필 손글씨 엔진 & 탭 전환 (안전장치 포함)
+         ========================================================= -->
+    <script>
+        try {
+            if (window.lucide) lucide.createIcons();
+        } catch (e) {}
+
+        const TAB_TITLES = {
+            profile: '프로필',
+            narrative: '서사',
+            inner: '내면',
+            changyeon: '창연',
+            ability: '능력',
+            dosaeng: '도생',
+            relationships: '관계성',
+            music: '음악',
+            messenger: '메신저'
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabId);
+            });
+
+            const headerTitle = document.getElementById('headerMainTitle');
+            const nextTitle = TAB_TITLES[tabId];
+            if (headerTitle && nextTitle && headerTitle.textContent.trim() !== nextTitle) {
+                headerTitle.style.opacity = '0';
+                headerTitle.style.transform = 'translateY(4px)';
+                setTimeout(() => {
+                    headerTitle.textContent = nextTitle;
+                    headerTitle.style.opacity = '1';
+                    headerTitle.style.transform = 'translateY(0)';
+                }, 150);
+            }
+
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            const targetPanel = document.getElementById(`panel-${tabId}`);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+        }
+
+        let writingAnimFrame = null;
+        let isWritingDone = false;
+
+        function finishOpeningUI() {
+            const nib = document.getElementById('penNibGroup');
+            const clipRect = document.getElementById('inkClipRect');
+            const statusText = document.getElementById('writingStatusText');
+            const enterBtn = document.getElementById('enterArchiveBtn');
+
+            if (clipRect) clipRect.setAttribute('width', '240');
+            isWritingDone = true;
+
+            if (nib) nib.style.opacity = '0';
+            if (statusText) {
+                statusText.style.opacity = '0';
+                setTimeout(() => { statusText.style.display = 'none'; }, 250);
+            }
+            if (enterBtn) {
+                enterBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            }
+        }
+
+        function playPenWriting() {
+            if (writingAnimFrame) cancelAnimationFrame(writingAnimFrame);
+            isWritingDone = false;
+
+            const path = document.getElementById('penMotionPath');
+            const nib = document.getElementById('penNibGroup');
+            const clipRect = document.getElementById('inkClipRect');
+            const statusText = document.getElementById('writingStatusText');
+            const enterBtn = document.getElementById('enterArchiveBtn');
+
+            setTimeout(finishOpeningUI, 2500);
+
+            if (!path || !nib || !clipRect) {
+                finishOpeningUI();
+                return;
+            }
+
+            try {
+                const totalLength = path.getTotalLength();
+                clipRect.setAttribute('width', '0');
+                nib.style.opacity = '1';
+
+                if (statusText) {
+                    statusText.style.opacity = '1';
+                    statusText.style.display = 'block';
+                }
+                if (enterBtn) {
+                    enterBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+                }
+
+                const duration = 2200;
+                let startTime = null;
+
+                function step(timestamp) {
+                    if (!startTime) startTime = timestamp;
+                    const elapsed = timestamp - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+
+                    const easeProgress = progress < 0.5
+                        ? 2 * progress * progress
+                        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+                    const point = path.getPointAtLength(easeProgress * totalLength);
+                    nib.setAttribute('transform', `translate(${point.x}, ${point.y})`);
+
+                    const revealedWidth = Math.max(0, (point.x - 65) + 18);
+                    clipRect.setAttribute('width', revealedWidth.toString());
+
+                    if (progress < 1) {
+                        writingAnimFrame = requestAnimationFrame(step);
+                    } else {
+                        setTimeout(finishOpeningUI, 200);
+                    }
+                }
+
+                writingAnimFrame = requestAnimationFrame(step);
+            } catch (err) {
+                finishOpeningUI();
+            }
+        }
+
+        function enterMainArchive(event) {
+            if (event) event.stopPropagation();
+            if (writingAnimFrame) cancelAnimationFrame(writingAnimFrame);
+            const overlay = document.getElementById('openingOverlay');
+            if (overlay) overlay.classList.add('hidden-overlay');
+        }
+
+        window.addEventListener('DOMContentLoaded', playPenWriting);
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            playPenWriting();
+        }
+    </script>
+</body>
+</html>
