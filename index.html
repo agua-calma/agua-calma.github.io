@@ -967,7 +967,7 @@
             </div>
         </section>
 
-        <!-- [TAB 8: 음악] -->
+               <!-- [TAB 8: 음악] -->
         <section id="panel-music" class="tab-panel space-y-6">
             <style>
                 .mp3-horizontal-body {
@@ -1101,7 +1101,98 @@
                             </div>
 
                             <!-- 트랙리스트 -->
-                            <div class="sm:col-span-7
+                            <div class="sm:col-span-7 flex flex-col justify-center">
+                                <div class="text-[9px] font-mono font-bold text-[#43576B] tracking-wider mb-1.5 px-0.5">
+                                    TRACKLIST
+                                </div>
+                                <div id="mp3TrackList" class="mp3-track-scroll max-h-40 overflow-y-auto pr-1 space-y-1.5">
+                                    <button type="button" onclick="selectMp3Track(0)"
+                                        class="mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-[#2B547E] text-[#F8F5EE] transition-colors cursor-pointer">
+                                        <div class="font-bold leading-tight">01. Streetlight (Feat. 방찬)</div>
+                                        <div class="text-[10px] opacity-85 mt-0.5">창빈 (Stray Kids)</div>
+                                    </button>
+                                    <button type="button" onclick="selectMp3Track(1)"
+                                        class="mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-white/55 text-[#1A2836] hover:bg-white/85 transition-colors cursor-pointer">
+                                        <div class="font-bold leading-tight">02. 바람개비</div>
+                                        <div class="text-[10px] text-[#43576B] mt-0.5">SEVENTEEN(세븐틴)</div>
+                                    </button>
+                                    <button type="button" onclick="selectMp3Track(2)"
+                                        class="mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-white/55 text-[#1A2836] hover:bg-white/85 transition-colors cursor-pointer">
+                                        <div class="font-bold leading-tight">03. 이별, 하루 전</div>
+                                        <div class="text-[10px] text-[#43576B] mt-0.5">Fly To The Sky</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 액정 아래 조작 버튼 (이전곡 / 재생 / 다음곡) -->
+                        <div class="flex items-center justify-center gap-3.5 pt-0.5 pb-1">
+                            <button type="button" onclick="stepMp3Track(-1)" aria-label="이전 곡"
+                                class="mp3-btn-round w-11 h-11 rounded-full flex items-center justify-center text-[#2B547E] text-xs font-bold cursor-pointer">
+                                ⏮
+                            </button>
+                            <button type="button" id="mp3MainPlayBtn" onclick="toggleMp3Play()" aria-label="재생 및 일시정지"
+                                class="mp3-btn-play w-[52px] h-[52px] rounded-full flex items-center justify-center text-sm font-bold cursor-pointer">
+                                ❚❚
+                            </button>
+                            <button type="button" onclick="stepMp3Track(1)" aria-label="다음 곡"
+                                class="mp3-btn-round w-11 h-11 rounded-full flex items-center justify-center text-[#2B547E] text-xs font-bold cursor-pointer">
+                                ⏭
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                (function () {
+                    const MP3_TRACKS = [
+                        { title: 'Streetlight (Feat. 방찬)', artist: '창빈 (Stray Kids)' },
+                        { title: '바람개비', artist: 'SEVENTEEN(세븐틴)' },
+                        { title: '이별, 하루 전', artist: 'Fly To The Sky' }
+                    ];
+                    let currentMp3Index = 0;
+                    let isMp3Playing = true;
+
+                    window.selectMp3Track = function (index) {
+                        currentMp3Index = index;
+                        const track = MP3_TRACKS[index];
+                        if (!track) return;
+
+                        document.getElementById('mp3CurrentTitle').textContent = track.title;
+                        document.getElementById('mp3CurrentArtist').textContent = track.artist;
+
+                        const items = document.querySelectorAll('#panel-music .mp3-track-item');
+                        items.forEach((btn, idx) => {
+                            const artistEl = btn.querySelectorAll('div')[1];
+                            if (idx === index) {
+                                btn.className = 'mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-[#2B547E] text-[#F8F5EE] transition-colors cursor-pointer';
+                                if (artistEl) artistEl.className = 'text-[10px] opacity-85 mt-0.5';
+                                btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                            } else {
+                                btn.className = 'mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-white/55 text-[#1A2836] hover:bg-white/85 transition-colors cursor-pointer';
+                                if (artistEl) artistEl.className = 'text-[10px] text-[#43576B] mt-0.5';
+                            }
+                        });
+
+                        if (!isMp3Playing) {
+                            window.toggleMp3Play();
+                        }
+                    };
+
+                    window.stepMp3Track = function (dir) {
+                        const next = (currentMp3Index + dir + MP3_TRACKS.length) % MP3_TRACKS.length;
+                        window.selectMp3Track(next);
+                    };
+
+                    window.toggleMp3Play = function () {
+                        isMp3Playing = !isMp3Playing;
+                        const mainBtn = document.getElementById('mp3MainPlayBtn');
+                        mainBtn.textContent = isMp3Playing ? '❚❚' : '▶';
+                    };
+                })();
+            </script>
+        </section>
         
         <!-- [TAB 9: 메신저] -->
         <section id="panel-messenger" class="tab-panel space-y-6">
