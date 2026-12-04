@@ -967,67 +967,8 @@
             </div>
         </section>
 
-               <!-- [TAB 8: 음악] -->
+             <!-- [TAB 8: 음악] -->
         <section id="panel-music" class="tab-panel space-y-6">
-            <style>
-                .mp3-horizontal-body {
-                    width: 100%;
-                    max-width: 560px;
-                    background: linear-gradient(155deg, #FBF9F4 0%, #E6EFF7 55%, #D6E6F4 100%);
-                    border: 1.5px solid #B6C9D8;
-                    border-radius: 26px;
-                    box-shadow:
-                        0 16px 32px -10px rgba(26, 40, 54, 0.18),
-                        inset 0 2px 3px rgba(255, 255, 255, 0.95),
-                        inset 0 -4px 8px rgba(43, 84, 126, 0.08);
-                    touch-action: manipulation;
-                }
-                .mp3-lcd-screen {
-                    background: linear-gradient(180deg, #E8F1F8 0%, #D5E4F0 100%);
-                    border: 1.5px solid #96B0C4;
-                    box-shadow: inset 0 2px 6px rgba(26, 40, 54, 0.15);
-                }
-                .mp3-track-scroll::-webkit-scrollbar {
-                    width: 4px;
-                }
-                .mp3-track-scroll::-webkit-scrollbar-track {
-                    background: rgba(155, 182, 200, 0.25);
-                    border-radius: 9999px;
-                }
-                .mp3-track-scroll::-webkit-scrollbar-thumb {
-                    background: rgba(43, 84, 126, 0.45);
-                    border-radius: 9999px;
-                }
-                .mp3-btn-round,
-                .mp3-btn-play,
-                .mp3-track-item {
-                    touch-action: manipulation;
-                }
-                .mp3-btn-round {
-                    background: linear-gradient(145deg, #FFFFFF 0%, #E7EFF6 100%);
-                    border: 1.5px solid #B8C9D7;
-                    box-shadow:
-                        0 4px 8px -2px rgba(43, 84, 126, 0.16),
-                        inset 0 1px 2px rgba(255, 255, 255, 0.95);
-                    transition: transform 0.12s ease;
-                }
-                .mp3-btn-round:active {
-                    transform: scale(0.93);
-                }
-                .mp3-btn-play {
-                    background: linear-gradient(145deg, #2B547E 0%, #1E3A5F 100%);
-                    border: 1.5px solid #1E3A5F;
-                    color: #F8F5EE;
-                    box-shadow:
-                        0 6px 12px -3px rgba(30, 58, 95, 0.35),
-                        inset 0 1px 2px rgba(255, 255, 255, 0.25);
-                    transition: transform 0.12s ease;
-                }
-                .mp3-btn-play:active {
-                    transform: scale(0.93);
-                }
-            </style>
-
             <div class="ice-module rounded-xl p-6 sm:p-8" style="background: linear-gradient(145deg, rgba(252, 251, 248, 0.88) 0%, rgba(234, 243, 250, 0.84) 100%);">
                 <div class="flex items-center justify-between border-b border-var pb-3.5 mb-6">
                     <div class="flex items-center gap-2.5">
@@ -1036,164 +977,22 @@
                     </div>
                 </div>
 
-                <!-- 중앙 정렬 가로형 MP3 플레이어 + 유선 헤드셋 -->
-                <div class="flex flex-col items-center select-none py-2">
-                    <!-- 상단 유선 헤드셋 SVG -->
-                    <div class="w-[320px] h-[96px] overflow-hidden pointer-events-none">
-                        <svg viewBox="0 0 320 96" class="w-full h-full block" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- 헤드밴드 외곽 & 쿠션 -->
-                            <path d="M 56 54 C 56 12, 174 12, 174 54" stroke="#9FB6C8" stroke-width="10" stroke-linecap="round" />
-                            <path d="M 56 54 C 56 12, 174 12, 174 54" stroke="#F8F5EE" stroke-width="6.5" stroke-linecap="round" />
-                            <path d="M 94 18 C 108 14, 122 14, 136 18" stroke="#DCE8F2" stroke-width="5" stroke-linecap="round" />
-
-                            <!-- 좌측 슬라이더 & 이어컵 -->
-                            <rect x="50" y="44" width="9" height="13" rx="3" fill="#DCE8F2" stroke="#7E9BB2" stroke-width="1.4" />
-                            <rect x="42" y="41" width="12" height="30" rx="6" fill="#FBF9F4" stroke="#8FA8BC" stroke-width="1.6" />
-                            <rect x="54" y="45" width="8" height="22" rx="4" fill="#2B547E" stroke="#1E3A5F" stroke-width="1.4" />
-
-                            <!-- 우측 슬라이더 & 이어컵 -->
-                            <rect x="171" y="44" width="9" height="13" rx="3" fill="#DCE8F2" stroke="#7E9BB2" stroke-width="1.4" />
-                            <rect x="176" y="41" width="12" height="30" rx="6" fill="#FBF9F4" stroke="#8FA8BC" stroke-width="1.6" />
-                            <rect x="168" y="45" width="8" height="22" rx="4" fill="#2B547E" stroke="#1E3A5F" stroke-width="1.4" />
-
-                            <!-- 양쪽 이어컵 선 -> Y 분기점 -->
-                            <path d="M 48 71 C 46 84, 88 86, 115 74" stroke="#F8F5EE" stroke-width="3.6" stroke-linecap="round" />
-                            <path d="M 48 71 C 46 84, 88 86, 115 74" stroke="#9FB6C8" stroke-width="1.4" stroke-linecap="round" />
-
-                            <path d="M 182 71 C 184 84, 142 86, 115 74" stroke="#F8F5EE" stroke-width="3.6" stroke-linecap="round" />
-                            <path d="M 182 71 C 184 84, 142 86, 115 74" stroke="#9FB6C8" stroke-width="1.4" stroke-linecap="round" />
-
-                            <!-- Y 분기 슬리브 -->
-                            <rect x="110" y="70.5" width="10" height="6.5" rx="3" fill="#DCE8F2" stroke="#7E9BB2" stroke-width="1.3" />
-
-                            <!-- 메인 케이블 -> 우측 3.5mm 플러그 -->
-                            <path d="M 120 74 C 154 78, 224 44, 256 72" stroke="#F8F5EE" stroke-width="4.2" stroke-linecap="round" />
-                            <path d="M 120 74 C 154 78, 224 44, 256 72" stroke="#8FA8BC" stroke-width="1.5" stroke-linecap="round" />
-
-                            <!-- 3.5mm 플러그 -->
-                            <rect x="251" y="73" width="10" height="13" rx="2.5" fill="#F8F5EE" stroke="#7E9BB2" stroke-width="1.5" />
-                            <rect x="253" y="86" width="6" height="5" rx="1" fill="#43576B" />
-                            <rect x="248" y="91" width="16" height="4" rx="1.5" fill="#9FB6C8" />
-                        </svg>
-                    </div>
-
-                    <!-- 가로형 MP3 플레이어 본체 -->
-                    <div id="mp3Player" class="mp3-horizontal-body p-4 sm:p-5 flex flex-col gap-4">
-                        <!-- 기기 상단 바 -->
-                        <div class="flex items-center justify-between px-1.5 text-[9px] font-mono text-muted-var">
-                            <span class="tracking-widest font-semibold"></span>
-                            <div class="flex items-center gap-1">
-                                <span></span>
-                                <span class="inline-block w-2 h-2 rounded-full bg-[#2B547E]"></span>
-                            </div>
-                        </div>
-
-                        <!-- 액정 화면 (좌측 현재 곡 카드 / 우측 트랙리스트) -->
-                        <div class="mp3-lcd-screen rounded-2xl p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch">
-                            <!-- 현재 재생 중인 곡 제목 & 아티스트 -->
-                            <div class="sm:col-span-5 bg-white/65 rounded-xl px-3.5 py-3 border border-[#9FB6C8]/55 flex flex-col justify-center">
-                                <div id="mp3CurrentTitle" class="font-serif text-sm font-bold text-[#1A2836] leading-snug break-words">
-                                    Streetlight (Feat. 방찬)
-                                </div>
-                                <div id="mp3CurrentArtist" class="text-xs font-serif text-[#2B547E] font-medium mt-1 break-words">
-                                    창빈 (Stray Kids)
-                                </div>
-                            </div>
-
-                            <!-- 트랙리스트 -->
-                            <div class="sm:col-span-7 flex flex-col justify-center">
-                                <div class="text-[9px] font-mono font-bold text-[#43576B] tracking-wider mb-1.5 px-0.5">
-                                    TRACKLIST
-                                </div>
-                                <div id="mp3TrackList" class="mp3-track-scroll max-h-40 overflow-y-auto pr-1 space-y-1.5">
-                                    <button type="button" onclick="selectMp3Track(0)"
-                                        class="mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-[#2B547E] text-[#F8F5EE] transition-colors cursor-pointer">
-                                        <div class="font-bold leading-tight">01. Streetlight (Feat. 방찬)</div>
-                                        <div class="text-[10px] opacity-85 mt-0.5">창빈 (Stray Kids)</div>
-                                    </button>
-                                    <button type="button" onclick="selectMp3Track(1)"
-                                        class="mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-white/55 text-[#1A2836] hover:bg-white/85 transition-colors cursor-pointer">
-                                        <div class="font-bold leading-tight">02. 바람개비</div>
-                                        <div class="text-[10px] text-[#43576B] mt-0.5">SEVENTEEN(세븐틴)</div>
-                                    </button>
-                                    <button type="button" onclick="selectMp3Track(2)"
-                                        class="mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-white/55 text-[#1A2836] hover:bg-white/85 transition-colors cursor-pointer">
-                                        <div class="font-bold leading-tight">03. 이별, 하루 전</div>
-                                        <div class="text-[10px] text-[#43576B] mt-0.5">Fly To The Sky</div>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 액정 아래 조작 버튼 (이전곡 / 재생 / 다음곡) -->
-                        <div class="flex items-center justify-center gap-3.5 pt-0.5 pb-1">
-                            <button type="button" onclick="stepMp3Track(-1)" aria-label="이전 곡"
-                                class="mp3-btn-round w-11 h-11 rounded-full flex items-center justify-center text-[#2B547E] text-xs font-bold cursor-pointer">
-                                ⏮
-                            </button>
-                            <button type="button" id="mp3MainPlayBtn" onclick="toggleMp3Play()" aria-label="재생 및 일시정지"
-                                class="mp3-btn-play w-[52px] h-[52px] rounded-full flex items-center justify-center text-sm font-bold cursor-pointer">
-                                ❚❚
-                            </button>
-                            <button type="button" onclick="stepMp3Track(1)" aria-label="다음 곡"
-                                class="mp3-btn-round w-11 h-11 rounded-full flex items-center justify-center text-[#2B547E] text-xs font-bold cursor-pointer">
-                                ⏭
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                <ul class="divide-y divide-var font-serif">
+                    <li class="py-3.5 flex items-baseline justify-between gap-4">
+                        <span class="text-xs sm:text-sm text-muted-var shrink-0">창빈 (Stray Kids)</span>
+                        <span class="font-bold text-sm sm:text-base text-primary-var text-right">Streetlight (Feat. 방찬)</span>
+                    </li>
+                    <li class="py-3.5 flex items-baseline justify-between gap-4">
+                        <span class="text-xs sm:text-sm text-muted-var shrink-0">SEVENTEEN(세븐틴)</span>
+                        <span class="font-bold text-sm sm:text-base text-primary-var text-right">바람개비</span>
+                    </li>
+                    <li class="py-3.5 flex items-baseline justify-between gap-4">
+                        <span class="text-xs sm:text-sm text-muted-var shrink-0">Fly To The Sky</span>
+                        <span class="font-bold text-sm sm:text-base text-primary-var text-right">이별, 하루 전</span>
+                    </li>
+                </ul>
             </div>
-
-            <script>
-                (function () {
-                    const MP3_TRACKS = [
-                        { title: 'Streetlight (Feat. 방찬)', artist: '창빈 (Stray Kids)' },
-                        { title: '바람개비', artist: 'SEVENTEEN(세븐틴)' },
-                        { title: '이별, 하루 전', artist: 'Fly To The Sky' }
-                    ];
-                    let currentMp3Index = 0;
-                    let isMp3Playing = true;
-
-                    window.selectMp3Track = function (index) {
-                        currentMp3Index = index;
-                        const track = MP3_TRACKS[index];
-                        if (!track) return;
-
-                        document.getElementById('mp3CurrentTitle').textContent = track.title;
-                        document.getElementById('mp3CurrentArtist').textContent = track.artist;
-
-                        const items = document.querySelectorAll('#panel-music .mp3-track-item');
-                        items.forEach((btn, idx) => {
-                            const artistEl = btn.querySelectorAll('div')[1];
-                            if (idx === index) {
-                                btn.className = 'mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-[#2B547E] text-[#F8F5EE] transition-colors cursor-pointer';
-                                if (artistEl) artistEl.className = 'text-[10px] opacity-85 mt-0.5';
-                                btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-                            } else {
-                                btn.className = 'mp3-track-item w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-serif bg-white/55 text-[#1A2836] hover:bg-white/85 transition-colors cursor-pointer';
-                                if (artistEl) artistEl.className = 'text-[10px] text-[#43576B] mt-0.5';
-                            }
-                        });
-
-                        if (!isMp3Playing) {
-                            window.toggleMp3Play();
-                        }
-                    };
-
-                    window.stepMp3Track = function (dir) {
-                        const next = (currentMp3Index + dir + MP3_TRACKS.length) % MP3_TRACKS.length;
-                        window.selectMp3Track(next);
-                    };
-
-                    window.toggleMp3Play = function () {
-                        isMp3Playing = !isMp3Playing;
-                        const mainBtn = document.getElementById('mp3MainPlayBtn');
-                        mainBtn.textContent = isMp3Playing ? '❚❚' : '▶';
-                    };
-                })();
-            </script>
         </section>
-        
         <!-- [TAB 9: 메신저] -->
         <section id="panel-messenger" class="tab-panel space-y-6">
             <div class="ice-module rounded-xl p-6 sm:p-8" style="background: linear-gradient(145deg, rgba(252, 251, 248, 0.88) 0%, rgba(234, 243, 250, 0.84) 100%);">
