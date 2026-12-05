@@ -36,22 +36,22 @@
   - 바랜 진료 기록지 웜 아이보리(#F7F2E8) + 커피·앰버 우드 온기(#8C5E3C, #C49A6C)
            ========================================================= */
         :root {
-            --bg-main: #E4F2F4;
-            --bg-gradient: linear-gradient(135deg, #D5EFF4 0%, #E3F4F7 44%, #DCECF9 100%);
-            --bg-surface: rgba(248, 253, 255, 0.90);
-            --bg-sub: rgba(235, 248, 252, 0.92);
-            --text-primary: #141B22;
-            --text-secondary: #263B47;
-            --text-muted: #536D7C;
-            --border-line: #B3D4E0;
-            --border-strong: #141B22;
-            --accent-color: #166C6B;
-            --pastel-blue: #65A7DC;
-            --emerald-tint: #2A8C82;
-            --ink-black: #141B22;
-            --tag-bg: linear-gradient(90deg, rgba(182, 232, 226, 0.72) 0%, rgba(190, 224, 248, 0.72) 100%);
-            --tag-text: #141B22;
-            --shadow-card: 0 10px 26px -8px rgba(22, 108, 107, 0.14), 0 4px 12px -4px rgba(101, 167, 220, 0.16);
+            --bg-main: #DFEEFD;
+            --bg-gradient: linear-gradient(135deg, #D8EAFC 0%, #EBF4FE 50%, #C5DEF9 100%);
+            --bg-surface: rgba(248, 252, 255, 0.92);
+            --bg-sub: rgba(235, 245, 255, 0.94);
+            --text-primary: #122338;
+            --text-secondary: #254161;
+            --text-muted: #4E7096;
+            --border-line: #B2D0F0;
+            --border-strong: #23558C;
+            --accent-color: #2563EB;
+            --pastel-blue: #8EC0F8;
+            --emerald-tint: #4A8FE7;
+            --ink-black: #172B44;
+            --tag-bg: linear-gradient(90deg, rgba(186, 218, 252, 0.85) 0%, rgba(128, 178, 242, 0.76) 100%);
+            --tag-text: #122338;
+            --shadow-card: 0 10px 26px -8px rgba(37, 99, 235, 0.12), 0 4px 12px -4px rgba(128, 178, 242, 0.22);
         }
 
         body {
@@ -70,8 +70,8 @@
             pointer-events: none;
             z-index: 0;
             background-image:
-                radial-gradient(circle at 14% 18%, rgba(133, 214, 204, 0.36) 0%, transparent 45%),
-                radial-gradient(circle at 86% 80%, rgba(138, 196, 244, 0.38) 0%, transparent 48%),
+                radial-gradient(circle at 16% 18%, rgba(154, 202, 252, 0.45) 0%, transparent 48%),
+                radial-gradient(circle at 84% 80%, rgba(59, 130, 246, 0.24) 0%, transparent 50%),
                 radial-gradient(rgba(20, 27, 34, 0.04) 1px, transparent 0);
             background-size: 100% 100%, 100% 100%, 22px 22px;
         }
@@ -80,7 +80,7 @@
 2. PART A: 진료차트 스타일 (Tabs 1~3)
            ========================================================= */
         .medical-sheet {
-            background: linear-gradient(150deg, rgba(244, 252, 253, 0.93) 0%, rgba(238, 248, 254, 0.92) 100%);
+            background: linear-gradient(150deg, rgba(248, 252, 255, 0.95) 0%, rgba(224, 239, 254, 0.93) 100%);
             border: 1px solid var(--border-line);
             border-top: 4px solid var(--border-strong);
             box-shadow: var(--shadow-card);
@@ -93,7 +93,7 @@
         }
 
         .medical-header-cell {
-            background: linear-gradient(90deg, rgba(206, 238, 234, 0.78) 0%, rgba(212, 234, 250, 0.82) 100%);
+            background: linear-gradient(90deg, rgba(205, 228, 252, 0.88) 0%, rgba(174, 208, 248, 0.86) 100%);
             border-color: var(--border-line);
             color: var(--text-secondary);
         }
@@ -102,14 +102,14 @@
 3. PART B: 구조 모듈 (Tabs 4~9)
            ========================================================= */
         .ice-module {
-            background: linear-gradient(150deg, rgba(244, 252, 253, 0.92) 0%, rgba(237, 248, 254, 0.91) 100%);
+            background: linear-gradient(150deg, rgba(247, 251, 255, 0.95) 0%, rgba(222, 238, 254, 0.93) 100%);
             border: 1px solid var(--border-line);
             box-shadow: var(--shadow-card);
             transition: all 0.4s ease;
         }
 
         .ice-sub-node {
-            background: linear-gradient(145deg, rgba(250, 254, 255, 0.94) 0%, rgba(232, 246, 252, 0.90) 100%);
+            background: linear-gradient(145deg, rgba(250, 252, 255, 0.96) 0%, rgba(225, 240, 254, 0.92) 100%);
             border: 1px solid var(--border-line);
             transition: all 0.35s ease;
         }
@@ -155,7 +155,7 @@
 
         /* 상단 고정 헤더 및 탭 내비게이션 — 파스텔 블루 & 블랙 블렌드 */
         .sticky-header {
-            background: linear-gradient(90deg, rgba(208, 239, 235, 0.94) 0%, rgba(224, 243, 250, 0.94) 55%, rgba(210, 232, 249, 0.94) 100%);
+            background: linear-gradient(90deg, rgba(203, 227, 252, 0.95) 0%, rgba(222, 238, 254, 0.95) 55%, rgba(185, 215, 248, 0.95) 100%);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             transition: background 0.6s ease, border-color 0.5s ease;
@@ -208,11 +208,11 @@
 4. 오프닝 시퀀스 (은제 만년필 펜 손글씨 연출 - 아이보리 & 아이스 블루 블렌드)
            ========================================================= */
         #openingOverlay {
-            background-color: #DFF2F4;
+            background-color: #DFEEFD;
             background-image:
-                radial-gradient(circle at 20% 22%, rgba(102, 206, 194, 0.42) 0%, transparent 48%),
-                radial-gradient(circle at 80% 78%, rgba(114, 184, 240, 0.45) 0%, transparent 50%),
-                linear-gradient(135deg, #D2EFEF 0%, #E3F4F6 48%, #D6E9F8 100%);
+                radial-gradient(circle at 20% 22%, rgba(154, 202, 252, 0.48) 0%, transparent 48%),
+                radial-gradient(circle at 80% 78%, rgba(59, 130, 246, 0.28) 0%, transparent 50%),
+                linear-gradient(135deg, #D4E7FC 0%, #EAF3FE 48%, #C3DDF9 100%);
             transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
         }
 
