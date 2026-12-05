@@ -35,23 +35,26 @@
   - 차가운 겨울 새벽 슬레이트(#1D2936, #283644) + 만년필 은빛(#B8C4D0)
   - 바랜 진료 기록지 웜 아이보리(#F7F2E8) + 커피·앰버 우드 온기(#8C5E3C, #C49A6C)
            ========================================================= */
-        :root {
-            --bg-main: #DFEEFD;
-            --bg-gradient: linear-gradient(135deg, #D8EAFC 0%, #EBF4FE 50%, #C5DEF9 100%);
-            --bg-surface: rgba(248, 252, 255, 0.92);
-            --bg-sub: rgba(235, 245, 255, 0.94);
-            --text-primary: #122338;
-            --text-secondary: #254161;
-            --text-muted: #4E7096;
-            --border-line: #B2D0F0;
-            --border-strong: #23558C;
-            --accent-color: #2563EB;
-            --pastel-blue: #8EC0F8;
-            --emerald-tint: #4A8FE7;
-            --ink-black: #172B44;
-            --tag-bg: linear-gradient(90deg, rgba(186, 218, 252, 0.85) 0%, rgba(128, 178, 242, 0.76) 100%);
-            --tag-text: #122338;
-            --shadow-card: 0 10px 26px -8px rgba(37, 99, 235, 0.12), 0 4px 12px -4px rgba(128, 178, 242, 0.22);
+                                                :root {
+            --bg-main: #F3F6F9;
+            --bg-gradient: radial-gradient(ellipse at 18% 14%, rgba(196, 224, 253, 0.52) 0%, transparent 52%),
+                           radial-gradient(ellipse at 82% 22%, rgba(196, 226, 224, 0.46) 0%, transparent 54%),
+                           radial-gradient(ellipse at 50% 88%, rgba(173, 210, 248, 0.40) 0%, transparent 60%),
+                           linear-gradient(150deg, #FAFBFD 0%, #F0F4F8 52%, #E5EEF6 100%);
+            --bg-surface: rgba(255, 255, 255, 0.78);
+            --bg-sub: rgba(242, 247, 251, 0.80);
+            --text-primary: #182330;
+            --text-secondary: #37485A;
+            --text-muted: #687D91;
+            --border-line: rgba(164, 194, 222, 0.58);
+            --border-strong: #2B4863;
+            --accent-color: #487B87;
+            --pastel-blue: #9EC8F8;
+            --emerald-tint: #6D9FA3;
+            --ink-black: #1A2634;
+            --tag-bg: linear-gradient(90deg, rgba(198, 226, 253, 0.68) 0%, rgba(198, 225, 223, 0.72) 100%);
+            --tag-text: #1B303D;
+            --shadow-card: 0 14px 34px -10px rgba(72, 123, 135, 0.12), 0 6px 18px -6px rgba(158, 200, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.75);
         }
 
         body {
@@ -70,30 +73,80 @@
             pointer-events: none;
             z-index: 0;
             background-image:
-                radial-gradient(circle at 16% 18%, rgba(154, 202, 252, 0.45) 0%, transparent 48%),
-                radial-gradient(circle at 84% 80%, rgba(59, 130, 246, 0.24) 0%, transparent 50%),
-                radial-gradient(rgba(20, 27, 34, 0.04) 1px, transparent 0);
-            background-size: 100% 100%, 100% 100%, 22px 22px;
+                radial-gradient(circle at 22% 20%, rgba(255, 255, 255, 0.65) 0%, transparent 50%),
+                radial-gradient(circle at 80% 76%, rgba(158, 200, 248, 0.24) 0%, transparent 52%),
+                radial-gradient(rgba(24, 35, 48, 0.025) 1px, transparent 0);
+            background-size: 100% 100%, 100% 100%, 24px 24px;
         }
+        @keyframes dreamDriftSlow {
+            0%, 100% {
+                transform: translate3d(0px, 0px, 0px) scale(1);
+                opacity: 0.78;
+            }
+            50% {
+                transform: translate3d(18px, -14px, 0px) scale(1.04);
+                opacity: 0.96;
+            }
+        }
+
+        @keyframes dreamDriftReverse {
+            0%, 100% {
+                transform: translate3d(0px, 0px, 0px) scale(1);
+                opacity: 0.72;
+            }
+            50% {
+                transform: translate3d(-16px, 12px, 0px) scale(1.03);
+                opacity: 0.92;
+            }
+        }
+
+        .bg-texture-overlay::before,
+        .bg-texture-overlay::after {
+            content: '';
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(56px);
+            pointer-events: none;
+        }
+        .bg-texture-overlay::before {
+            width: 380px;
+            height: 380px;
+            top: 8%;
+            left: 8%;
+            background: radial-gradient(circle, rgba(158, 200, 248, 0.36) 0%, rgba(158, 200, 248, 0) 70%);
+            animation: dreamDriftSlow 14s ease-in-out infinite;
+        }
+        .bg-texture-overlay::after {
+            width: 420px;
+            height: 420px;
+            bottom: 8%;
+            right: 8%;
+            background: radial-gradient(circle, rgba(141, 184, 182, 0.34) 0%, rgba(141, 184, 182, 0) 70%);
+            animation: dreamDriftReverse 17s ease-in-out infinite;
+        }
+
 
         /* =========================================================
 2. PART A: 진료차트 스타일 (Tabs 1~3)
            ========================================================= */
         .medical-sheet {
-            background: linear-gradient(150deg, rgba(248, 252, 255, 0.95) 0%, rgba(224, 239, 254, 0.93) 100%);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(235, 245, 253, 0.76) 55%, rgba(226, 240, 239, 0.74) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border-line);
-            border-top: 4px solid var(--border-strong);
+            border-top: 3px solid var(--border-strong);
             box-shadow: var(--shadow-card);
-            transition: all 0.4s ease;
+            transition: all 0.45s ease;
         }
 
         .medical-cell {
-            background-color: rgba(255, 255, 255, 0.84);
+            background-color: rgba(255, 255, 255, 0.66);
+            backdrop-filter: blur(8px);
             border-color: var(--border-line);
         }
 
         .medical-header-cell {
-            background: linear-gradient(90deg, rgba(205, 228, 252, 0.88) 0%, rgba(174, 208, 248, 0.86) 100%);
+            background: linear-gradient(90deg, rgba(215, 234, 252, 0.62) 0%, rgba(215, 234, 233, 0.66) 100%);
             border-color: var(--border-line);
             color: var(--text-secondary);
         }
@@ -102,16 +155,19 @@
 3. PART B: 구조 모듈 (Tabs 4~9)
            ========================================================= */
         .ice-module {
-            background: linear-gradient(150deg, rgba(247, 251, 255, 0.95) 0%, rgba(222, 238, 254, 0.93) 100%);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(235, 245, 253, 0.74) 55%, rgba(226, 240, 239, 0.72) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border-line);
             box-shadow: var(--shadow-card);
-            transition: all 0.4s ease;
+            transition: all 0.45s ease;
         }
 
         .ice-sub-node {
-            background: linear-gradient(145deg, rgba(250, 252, 255, 0.96) 0%, rgba(225, 240, 254, 0.92) 100%);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(224, 240, 253, 0.56) 55%, rgba(222, 238, 236, 0.60) 100%);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border-line);
-            transition: all 0.35s ease;
+            transition: all 0.4s ease;
         }
 
         /* 구조적 모서리 브래킷 장식 (검은색 + 파스텔 블루) */
@@ -155,9 +211,9 @@
 
         /* 상단 고정 헤더 및 탭 내비게이션 — 파스텔 블루 & 블랙 블렌드 */
         .sticky-header {
-            background: linear-gradient(90deg, rgba(203, 227, 252, 0.95) 0%, rgba(222, 238, 254, 0.95) 55%, rgba(185, 215, 248, 0.95) 100%);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            background: linear-gradient(90deg, rgba(250, 252, 255, 0.82) 0%, rgba(225, 240, 253, 0.78) 52%, rgba(220, 237, 235, 0.80) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             transition: background 0.6s ease, border-color 0.5s ease;
         }
 
@@ -207,13 +263,14 @@
         /* =========================================================
 4. 오프닝 시퀀스 (은제 만년필 펜 손글씨 연출 - 아이보리 & 아이스 블루 블렌드)
            ========================================================= */
-        #openingOverlay {
-            background-color: #DFEEFD;
+                                                #openingOverlay {
+            background-color: #F2F6FA;
             background-image:
-                radial-gradient(circle at 20% 22%, rgba(154, 202, 252, 0.48) 0%, transparent 48%),
-                radial-gradient(circle at 80% 78%, rgba(59, 130, 246, 0.28) 0%, transparent 50%),
-                linear-gradient(135deg, #D4E7FC 0%, #EAF3FE 48%, #C3DDF9 100%);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
+                radial-gradient(circle at 22% 22%, rgba(158, 200, 248, 0.38) 0%, transparent 52%),
+                radial-gradient(circle at 80% 76%, rgba(141, 184, 182, 0.34) 0%, transparent 52%),
+                linear-gradient(145deg, #FAFBFD 0%, #EAF3FC 50%, #E1ECEB 100%);
+            backdrop-filter: blur(12px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
         }
 
         @keyframes crystalPulse {
