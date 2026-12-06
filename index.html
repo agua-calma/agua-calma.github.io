@@ -31,41 +31,38 @@
 
     <style>
         /* =========================================================
-           1. 통합 테마 — 아이보리(Ivory) × 파스텔 블루(Pastel Blue)
+           1. 통합 테마 — 고요한 겨울 · 차가운 수면과 은빛 만년필 (Chanmi)
            ========================================================= */
         :root {
-            --bg-main: #F8F9FA;
-            --bg-gradient: linear-gradient(135deg,
-                #FFFFFF 0%,
-                #F8F9FA 42%,
-                #F1F3F5 76%,
-                #E9ECEF 100%
+            --bg-main: #F5F8FA;
+            --bg-gradient: linear-gradient(150deg,
+                #FCFDFE 0%,
+                #F3F7FA 48%,
+                #E8EFF5 100%
             );
-            --text-primary: #181A1F;
-            --text-secondary: #3F444E;
-            --text-muted: #6C737F;
-            --border-line: rgba(148, 163, 184, 0.34);
-            --border-ivory: #E2E6EC;
-            --border-pastel-blue: #CBD5E1;
-            --accent-pastel-blue: #334155;
-            --accent-ivory: #64748B;
-            --ivory-soft: #FFFFFF;
-            --pastel-blue-soft: #F1F5F9;
-            --ink-charcoal: #181A1F;
-            --tag-bg: linear-gradient(115deg,
+            --text-primary: #1A232E;
+            --text-secondary: #3E4C5E;
+            --text-muted: #6B7B8E;
+            --border-line: rgba(140, 165, 190, 0.34);
+            --border-ivory: #DCE4EC;
+            --border-pastel-blue: #B8CEE0;
+            --accent-pastel-blue: #3A648A;
+            --accent-ivory: #5C6F82;
+            --ivory-soft: #FCFDFE;
+            --pastel-blue-soft: #EEF4F9;
+            --ink-charcoal: #1A232E;
+            --tag-bg: linear-gradient(135deg,
                 rgba(255, 255, 255, 0.96) 0%,
-                rgba(248, 250, 252, 0.96) 55%,
-                rgba(241, 245, 249, 0.94) 100%
+                rgba(226, 234, 242, 0.90) 52%,
+                rgba(241, 246, 251, 0.95) 100%
             );
-            --tag-text: #181A1F;
-            --shadow-card: 0 18px 42px -12px rgba(15, 23, 42, 0.08),
-                           0 6px 18px -8px rgba(71, 85, 105, 0.06),
-                           inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-                           inset 0 -1px 0 rgba(203, 213, 225, 0.45);
-            --shadow-card-hover: 0 22px 48px -12px rgba(15, 23, 42, 0.12),
-                                 0 10px 24px -8px rgba(71, 85, 105, 0.08),
-                                 inset 0 1.5px 0 rgba(255, 255, 255, 1),
-                                 inset 0 -1px 0 rgba(148, 163, 184, 0.55);
+            --tag-text: #2C4C68;
+            --shadow-card: 0 14px 34px -14px rgba(42, 72, 102, 0.11),
+                           0 4px 14px -6px rgba(58, 100, 138, 0.07),
+                           inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            --shadow-card-hover: 0 18px 40px -14px rgba(42, 72, 102, 0.16),
+                                 0 6px 18px -6px rgba(58, 100, 138, 0.10),
+                                 inset 0 1px 0 rgba(255, 255, 255, 1);
         }
 
         body {
@@ -74,25 +71,23 @@
             background-image: var(--bg-gradient);
             background-attachment: fixed;
             color: var(--text-primary);
-            line-height: 1.72;
+            line-height: 1.75;
             letter-spacing: -0.008em;
             transition: background-color 0.4s ease, color 0.4s ease;
             overflow-x: hidden;
         }
 
-        /* 미세한 종이 섬유/결 질감 & 따뜻한 아이보리·파스텔 블루 깊이 레이어 */
+        /* 차분한 겨울 공기 & 얇은 얼음결 레이어 */
         .bg-texture-overlay {
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 0;
             background-image:
-                radial-gradient(ellipse at 18% 16%, rgba(255, 255, 255, 0.95) 0%, transparent 54%),
-                radial-gradient(ellipse at 82% 78%, rgba(203, 213, 225, 0.28) 0%, transparent 58%),
-                repeating-linear-gradient(0deg, rgba(100, 116, 139, 0.016) 0px, rgba(100, 116, 139, 0.016) 1px, transparent 1px, transparent 4px),
-                repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.014) 0px, rgba(148, 163, 184, 0.014) 1px, transparent 1px, transparent 6px),
-                radial-gradient(rgba(100, 116, 139, 0.025) 1px, transparent 0);
-            background-size: 100% 100%, 100% 100%, 100% 12px, 18px 100%, 20px 20px;
+                radial-gradient(ellipse at 16% 14%, rgba(255, 255, 255, 0.92) 0%, transparent 56%),
+                radial-gradient(ellipse at 84% 80%, rgba(184, 212, 234, 0.24) 0%, transparent 60%),
+                repeating-linear-gradient(0deg, rgba(58, 100, 138, 0.015) 0px, rgba(58, 100, 138, 0.015) 1px, transparent 1px, transparent 7px);
+            background-size: 100% 100%, 100% 100%, 100% 14px;
         }
 
         .gradient-mist-layer {
@@ -101,20 +96,20 @@
             pointer-events: none;
             z-index: 0;
             background: linear-gradient(135deg,
-                rgba(255, 255, 255, 0.72) 0%,
-                rgba(248, 250, 252, 0.60) 52%,
-                rgba(226, 232, 240, 0.42) 100%
+                rgba(255, 255, 255, 0.65) 0%,
+                rgba(241, 247, 252, 0.45) 55%,
+                rgba(214, 229, 242, 0.30) 100%
             );
         }
 
         @keyframes mistFloatIvory {
             0%, 100% { transform: translate3d(-2%, -2%, 0) scale(1); }
-            50% { transform: translate3d(3%, 2%, 0) scale(1.06); }
+            50% { transform: translate3d(3%, 2%, 0) scale(1.05); }
         }
 
         @keyframes mistFloatPastelBlue {
             0%, 100% { transform: translate3d(2%, 2%, 0) scale(1); }
-            50% { transform: translate3d(-3%, -2%, 0) scale(1.05); }
+            50% { transform: translate3d(-3%, -2%, 0) scale(1.04); }
         }
 
         .gradient-mist-layer::before {
@@ -122,16 +117,16 @@
             position: absolute;
             width: 72vw;
             height: 72vw;
-            top: -16%;
-            left: -12%;
+            top: -18%;
+            left: -14%;
             border-radius: 9999px;
             background: radial-gradient(circle,
-                rgba(255, 255, 255, 0.90) 0%,
-                rgba(226, 232, 240, 0.42) 56%,
+                rgba(255, 255, 255, 0.85) 0%,
+                rgba(216, 232, 245, 0.34) 58%,
                 transparent 78%
             );
-            filter: blur(44px);
-            animation: mistFloatIvory 16s ease-in-out infinite;
+            filter: blur(46px);
+            animation: mistFloatIvory 17s ease-in-out infinite;
         }
 
         .gradient-mist-layer::after {
@@ -140,32 +135,32 @@
             width: 74vw;
             height: 74vw;
             bottom: -18%;
-            right: -12%;
+            right: -14%;
             border-radius: 9999px;
             background: radial-gradient(circle,
-                rgba(203, 213, 225, 0.38) 0%,
-                rgba(241, 245, 249, 0.42) 56%,
+                rgba(179, 209, 232, 0.30) 0%,
+                rgba(238, 245, 250, 0.35) 58%,
                 transparent 78%
             );
-            filter: blur(44px);
-            animation: mistFloatPastelBlue 18s ease-in-out infinite;
+            filter: blur(46px);
+            animation: mistFloatPastelBlue 19s ease-in-out infinite;
         }
 
         /* =========================================================
-           2. 정신의학자 프로필 차트 (Tab 1 전용 — 차트 형식 유지)
+           2. 정신의학자 프로필 차트 (Tab 1)
            ========================================================= */
         .medical-sheet {
-            background: linear-gradient(135deg,
+            background: linear-gradient(150deg,
                 rgba(255, 255, 255, 0.94) 0%,
-                rgba(248, 250, 252, 0.91) 55%,
-                rgba(241, 245, 249, 0.89) 100%
+                rgba(247, 250, 253, 0.91) 60%,
+                rgba(236, 244, 250, 0.88) 100%
             );
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border-line);
-            border-top: 3.5px solid #94A3B8;
+            border-top: 3px solid #94A8BA;
             box-shadow: var(--shadow-card);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
         }
 
         .medical-sheet:hover {
@@ -173,30 +168,24 @@
         }
 
         .medical-cell {
-            background: linear-gradient(145deg,
-                rgba(255, 255, 255, 0.92) 0%,
-                rgba(241, 245, 249, 0.82) 100%
-            );
-            backdrop-filter: blur(8px);
-            border-color: rgba(148, 163, 184, 0.34);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(6px);
+            border-color: rgba(140, 165, 190, 0.28);
         }
 
         .medical-header-cell {
-            background: linear-gradient(105deg,
-                rgba(248, 250, 252, 0.96) 0%,
-                rgba(226, 232, 240, 0.86) 100%
+            background: linear-gradient(90deg,
+                rgba(241, 246, 251, 0.95) 0%,
+                rgba(227, 237, 246, 0.85) 100%
             );
-            border-color: rgba(148, 163, 184, 0.38);
+            border-color: rgba(140, 165, 190, 0.32);
             color: var(--text-secondary);
             letter-spacing: 0.02em;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96);
         }
 
         /* =========================================================
            3. 서사 · 내면 & 모듈 카드 (Tabs 2~9)
            ========================================================= */
-        /* 서사: 세로 연표(Timeline) 형식 */
         .narrative-timeline {
             position: relative;
             padding-left: 1.75rem;
@@ -214,9 +203,9 @@
             left: 0.45rem;
             width: 2px;
             background: linear-gradient(180deg,
-                rgba(148, 163, 184, 0.78) 0%,
-                rgba(203, 213, 225, 0.72) 55%,
-                rgba(148, 163, 184, 0.65) 100%
+                rgba(125, 166, 202, 0.65) 0%,
+                rgba(168, 194, 216, 0.55) 55%,
+                rgba(125, 166, 202, 0.45) 100%
             );
             border-radius: 9999px;
         }
@@ -237,11 +226,10 @@
             width: 12px;
             height: 12px;
             border-radius: 9999px;
-            background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 100%);
-            border: 2.5px solid #64748B;
-            box-shadow: 0 0 0 4px rgba(241, 245, 249, 0.90),
-                        0 2px 6px rgba(71, 85, 105, 0.16);
-            transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+            background: #FFFFFF;
+            border: 2px solid #5B89B2;
+            box-shadow: 0 0 0 4px rgba(232, 241, 248, 0.85);
+            transition: transform 0.28s ease, background 0.28s ease;
         }
         @media (min-width: 640px) {
             .narrative-node-dot {
@@ -253,190 +241,160 @@
         }
 
         .narrative-milestone:hover .narrative-node-dot {
-            transform: scale(1.2);
-            background: linear-gradient(135deg, #8EC5F2 0%, #4A82B5 100%);
-            box-shadow: 0 0 0 5px rgba(154, 196, 232, 0.55),
-                        0 4px 10px rgba(74, 130, 181, 0.32);
+            transform: scale(1.18);
+            background: #D9ECF9;
         }
 
         .narrative-chapter {
             position: relative;
-            background: linear-gradient(125deg,
-                rgba(255, 255, 255, 0.95) 0%,
-                rgba(248, 250, 252, 0.91) 62%,
-                rgba(241, 245, 249, 0.88) 100%
+            background: linear-gradient(135deg,
+                rgba(255, 255, 255, 0.92) 0%,
+                rgba(246, 250, 253, 0.88) 65%,
+                rgba(236, 244, 250, 0.85) 100%
+            );
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-line);
+            border-radius: 22px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+        }
+
+        .narrative-chapter:hover {
+            transform: translateX(4px);
+            border-color: rgba(109, 152, 190, 0.62);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .narrative-period-pill {
+            background: linear-gradient(135deg, #FFFFFF 0%, #E5EFF7 100%);
+            border: 1px solid rgba(154, 174, 192, 0.55);
+        }
+
+        /* 내면: 정돈된 노트 카드 */
+        .inner-note-card {
+            position: relative;
+            background: linear-gradient(150deg,
+                rgba(255, 255, 255, 0.93) 0%,
+                rgba(247, 250, 253, 0.89) 60%,
+                rgba(237, 245, 251, 0.86) 100%
             );
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(148, 163, 184, 0.34);
-            border-radius: 14px;
-            box-shadow: 0 14px 32px -12px rgba(74, 130, 181, 0.14),
-                        0 4px 14px -6px rgba(133, 119, 98, 0.10),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--border-line);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.32s ease,
+                        border-radius 0.32s ease;
+        }
+
+        .inner-note-card:hover {
+            transform: translateY(-2px);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .inner-card-banner {
+            background: linear-gradient(90deg,
+                rgba(243, 248, 252, 0.92) 0%,
+                rgba(227, 238, 247, 0.72) 100%
+            );
+            border-bottom: 1px dashed rgba(125, 166, 202, 0.38);
+        }
+
+        /* 음악: 라디오 프레임 */
+        .music-radio-card {
+            background: linear-gradient(140deg,
+                rgba(255, 255, 255, 0.93) 0%,
+                rgba(246, 250, 253, 0.89) 58%,
+                rgba(236, 244, 250, 0.86) 100%
+            );
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-line);
+            border-radius: 22px;
+            box-shadow: var(--shadow-card);
             transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
                         box-shadow 0.32s ease,
                         border-color 0.32s ease;
         }
 
-        .narrative-chapter:hover {
-            transform: translateX(4px);
-            border-color: rgba(106, 165, 216, 0.78);
-            box-shadow: 0 18px 38px -12px rgba(74, 130, 181, 0.20),
-                        0 6px 18px -6px rgba(133, 119, 98, 0.14),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.98);
-        }
-
-        .narrative-period-pill {
-            background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 100%);
-            border: 1px solid rgba(148, 163, 184, 0.45);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
-                        0 2px 6px -2px rgba(71, 85, 105, 0.10);
-        }
-
-        /* 내면: 비대칭 필로우·노트 카드 형태 */
-        .inner-note-card {
-            position: relative;
-            background: linear-gradient(150deg,
-                rgba(255, 255, 255, 0.95) 0%,
-                rgba(248, 250, 252, 0.91) 58%,
-                rgba(241, 245, 249, 0.88) 100%
-            );
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(148, 163, 184, 0.35);
-            border-radius: 20px 6px 20px 6px;
-            box-shadow: 0 16px 36px -12px rgba(74, 130, 181, 0.15),
-                        0 6px 18px -8px rgba(133, 119, 98, 0.12),
-                        inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.35s ease,
-                        border-radius 0.35s ease;
-        }
-
-        .inner-note-card:hover {
-            transform: translateY(-3px);
-            border-radius: 14px 14px 14px 14px;
-            box-shadow: 0 22px 44px -12px rgba(74, 130, 181, 0.21),
-                        0 8px 22px -8px rgba(133, 119, 98, 0.15),
-                        inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
-        }
-
-        .inner-card-banner {
-            background: linear-gradient(90deg,
-                rgba(248, 250, 252, 0.92) 0%,
-                rgba(226, 232, 240, 0.72) 100%
-            );
-            border-bottom: 1px dashed rgba(148, 163, 184, 0.42);
-        }
-
-        /* 음악: 라디오 카드 프레임 */
-        .music-radio-card {
-            background: linear-gradient(135deg,
-                rgba(255, 255, 255, 0.95) 0%,
-                rgba(248, 250, 252, 0.91) 56%,
-                rgba(241, 245, 249, 0.88) 100%
-            );
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(148, 163, 184, 0.35);
-            border-radius: 18px;
-            box-shadow: 0 16px 36px -12px rgba(74, 130, 181, 0.15),
-                        0 6px 18px -8px rgba(133, 119, 98, 0.11),
-                        inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.35s ease,
-                        border-color 0.35s ease;
-        }
-
         .music-radio-card:hover {
             transform: translateY(-2px);
-            border-color: rgba(106, 165, 216, 0.72);
-            box-shadow: 0 20px 42px -12px rgba(74, 130, 181, 0.19),
-                        0 8px 20px -8px rgba(133, 119, 98, 0.14),
-                        inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+            border-color: rgba(109, 152, 190, 0.58);
+            box-shadow: var(--shadow-card-hover);
         }
 
         .music-radio-deck {
-            background: linear-gradient(145deg,
-                rgba(248, 250, 252, 0.92) 0%,
-                rgba(226, 232, 240, 0.74) 100%
+            background: linear-gradient(150deg,
+                rgba(245, 249, 252, 0.90) 0%,
+                rgba(227, 238, 247, 0.72) 100%
             );
-            border: 1px solid rgba(148, 163, 184, 0.32);
-            border-radius: 14px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(140, 165, 190, 0.30);
+            border-radius: 22px;
         }
 
         .music-dial-knob {
-            background: linear-gradient(145deg, #FFFFFF 0%, #E2E8F0 100%);
-            border: 1px solid rgba(148, 163, 184, 0.45);
-            box-shadow: 0 3px 8px -3px rgba(74, 130, 181, 0.18),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+            background: linear-gradient(145deg, #FFFFFF 0%, #E2ECF4 100%);
+            border: 1px solid rgba(154, 174, 192, 0.55);
+            box-shadow: 0 2px 6px -2px rgba(42, 72, 102, 0.14);
         }
 
         .music-track-row {
             position: relative;
-            background: linear-gradient(90deg,
-                rgba(255, 255, 255, 0.86) 0%,
-                rgba(241, 245, 249, 0.72) 100%
-            );
-            border: 1px solid rgba(148, 163, 184, 0.32);
-            transition: background 0.28s ease, padding-left 0.28s ease, border-color 0.28s ease;
+            background: rgba(255, 255, 255, 0.76);
+            border: 1px solid rgba(140, 165, 190, 0.28);
+            transition: background 0.25s ease, padding-left 0.25s ease, border-color 0.25s ease;
         }
 
         .music-track-row:hover {
-            background: linear-gradient(90deg,
-                rgba(255, 255, 255, 0.99) 0%,
-                rgba(226, 232, 240, 0.86) 100%
-            );
-            border-color: rgba(100, 116, 139, 0.48);
-            padding-left: 1.2rem;
+            background: rgba(255, 255, 255, 0.96);
+            border-color: rgba(109, 152, 190, 0.52);
+            padding-left: 1.15rem;
         }
 
         .music-track-num {
-            background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 100%);
-            border: 1px solid rgba(148, 163, 184, 0.45);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            background: linear-gradient(135deg, #FFFFFF 0%, #E1EEF8 100%);
+            border: 1px solid rgba(154, 174, 192, 0.55);
         }
 
         .ice-module {
-            background: linear-gradient(135deg,
-                rgba(255, 255, 255, 0.94) 0%,
-                rgba(248, 250, 252, 0.90) 54%,
-                rgba(241, 245, 249, 0.88) 100%
+            background: linear-gradient(145deg,
+                rgba(255, 255, 255, 0.92) 0%,
+                rgba(247, 250, 253, 0.89) 56%,
+                rgba(237, 245, 251, 0.86) 100%
             );
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border-line);
             box-shadow: var(--shadow-card);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
         }
 
         .ice-module:hover {
             transform: translateY(-2px);
             box-shadow: var(--shadow-card-hover);
-            border-color: rgba(112, 158, 198, 0.66);
+            border-color: rgba(109, 152, 190, 0.58);
         }
 
         .ice-sub-node {
-            background: linear-gradient(135deg,
-                rgba(255, 255, 255, 0.94) 0%,
-                rgba(241, 245, 249, 0.82) 100%
-            );
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(148, 163, 184, 0.34);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
-                        0 6px 16px -6px rgba(74, 130, 181, 0.14);
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(140, 165, 190, 0.30);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
         }
 
         .ice-sub-node:hover {
-            transform: translateY(-1.5px);
-            border-color: rgba(98, 148, 192, 0.72);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98),
-                        0 10px 20px -8px rgba(74, 130, 181, 0.18);
+            transform: translateY(-1px);
+            border-color: rgba(109, 152, 190, 0.56);
+            box-shadow: 0 6px 16px -6px rgba(42, 72, 102, 0.12);
         }
 
-        /* 모서리 브래킷: 아이보리·파스텔 블루 정밀 프레임 */
+        /* 모서리 브래킷: 섬세한 빙결·은빛 포인트 */
         .corner-bracket {
             position: relative;
         }
@@ -444,28 +402,30 @@
         .corner-bracket::after {
             content: '';
             position: absolute;
-            width: 12px;
-            height: 12px;
+            width: 14px;
+            height: 14px;
             pointer-events: none;
-            opacity: 0.96;
-            transition: width 0.3s ease, height 0.3s ease;
+            opacity: 0.55;
+            transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
         }
         .corner-bracket::before {
-            top: -1px;
-            left: -1px;
-            border-top: 2px solid #94A3B8;
-            border-left: 2px solid #CBD5E1;
+            top: 0;
+            left: 0;
+            border-top: 1.5px solid #9CBAD4;
+            border-left: 1.5px solid #9CBAD4;
+            border-top-left-radius: 16px;
         }
         .corner-bracket::after {
-            bottom: -1px;
-            right: -1px;
-            border-bottom: 2px solid #64748B;
-            border-right: 2px solid #94A3B8;
+            bottom: 0;
+            right: 0;
+            border-bottom: 1.5px solid #9CBAD4;
+            border-right: 1.5px solid #9CBAD4;
+            border-bottom-right-radius: 16px;
         }
         .corner-bracket:hover::before,
         .corner-bracket:hover::after {
-            width: 15px;
-            height: 15px;
+            width: 14px;
+            height: 14px;
         }
 
         .text-primary-var { color: var(--text-primary); }
@@ -477,78 +437,70 @@
         .tag-badge {
             background: var(--tag-bg);
             color: var(--tag-text);
-            border: 1px solid rgba(148, 163, 184, 0.45);
+            border: 1px solid rgba(154, 174, 192, 0.55);
             letter-spacing: 0.02em;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
-                        0 3px 8px -3px rgba(74, 130, 181, 0.16);
-            transition: all 0.35s ease;
+            transition: all 0.3s ease;
         }
 
-        /* 상단 고정 배너 — 아이보리 메인 & 파스텔 블루 포인트 이중 라인 프레임 */
+        /* 상단 고정 헤더 */
         .sticky-header {
-            background: linear-gradient(95deg,
-                rgba(255, 255, 255, 0.97) 0%,
-                rgba(248, 250, 252, 0.97) 58%,
-                rgba(241, 245, 249, 0.97) 100%
+            background: linear-gradient(180deg,
+                rgba(255, 255, 255, 0.95) 0%,
+                rgba(244, 249, 252, 0.94) 100%
             );
-            border-bottom: 1px solid rgba(203, 213, 225, 0.75);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            box-shadow: 0 6px 22px -8px rgba(15, 23, 42, 0.08),
-                        0 2px 0 0 rgba(226, 232, 240, 0.55),
-                        inset 0 -1px 0 rgba(255, 255, 255, 0.94);
-            transition: background 0.6s ease, border-color 0.5s ease;
+            border-bottom: 1px solid rgba(140, 165, 190, 0.36);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 4px 18px -8px rgba(42, 72, 102, 0.09);
+            transition: background 0.5s ease, border-color 0.4s ease;
         }
 
         .header-motif {
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
         }
         .header-motif:hover {
-            transform: scale(1.12);
-            filter: drop-shadow(0 0 5px rgba(108, 168, 220, 0.45));
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 5px rgba(108, 168, 220, 0.42));
         }
 
         .tab-btn {
             position: relative;
             color: var(--text-secondary);
             letter-spacing: 0.015em;
-            border-radius: 6px 6px 0 0;
-            transition: color 0.28s ease, background-color 0.28s ease;
+            border-radius: 12px 12px 0 0;
+            transition: color 0.25s ease, background-color 0.25s ease;
         }
         .tab-btn:hover {
             color: var(--text-primary);
-            background-color: rgba(241, 245, 249, 0.72);
+            background-color: rgba(232, 242, 249, 0.65);
         }
         .tab-btn.active {
             color: var(--text-primary);
             font-weight: 600;
-            background-color: rgba(255, 255, 255, 0.85);
+            background-color: rgba(255, 255, 255, 0.78);
         }
-        /* 활성 탭 선택 줄 — 라이트 실버 포인트 라인 */
         .tab-btn::after {
             content: '';
             position: absolute;
             bottom: -1px;
             left: 50%;
             right: 50%;
-            height: 2.5px;
-            background: linear-gradient(90deg, #CBD5E1 0%, #64748B 50%, #CBD5E1 100%);
-            box-shadow: 0 0 8px rgba(148, 163, 184, 0.35);
+            height: 2px;
+            background: linear-gradient(90deg, #9EC5E4 0%, #4A7FA8 50%, #9EC5E4 100%);
             opacity: 0;
-            transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                        right 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+            transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        right 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                         opacity 0.25s ease;
         }
         .tab-btn.active::after {
-            left: 4px;
-            right: 4px;
+            left: 6px;
+            right: 6px;
             opacity: 1;
         }
 
-        /* 탭 패널 전환 애니메이션 */
         .tab-panel {
             display: none;
-            animation: panelFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: panelFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         .tab-panel.active {
             display: block;
@@ -557,7 +509,7 @@
         @keyframes panelFadeIn {
             from {
                 opacity: 0;
-                transform: translateY(8px);
+                transform: translateY(7px);
             }
             to {
                 opacity: 1;
@@ -566,19 +518,19 @@
         }
 
         /* =========================================================
-           4. 오프닝 시퀀스 (아이보리 × 파스텔 블루)
+           4. 오프닝 시퀀스 — 고요한 겨울 공기 & 은제 만년필
            ========================================================= */
         #openingOverlay {
-            background-color: #F8F9FA;
+            background-color: #F4F8FB;
             background-image:
-                radial-gradient(ellipse at 22% 20%, rgba(255, 255, 255, 0.92) 0%, transparent 54%),
-                radial-gradient(ellipse at 78% 76%, rgba(203, 213, 225, 0.28) 0%, transparent 58%),
-                linear-gradient(135deg,
-                    #FFFFFF 0%,
-                    #F4F6F8 48%,
-                    #E9ECEF 100%
+                radial-gradient(ellipse at 22% 18%, rgba(255, 255, 255, 0.96) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 78%, rgba(182, 212, 235, 0.28) 0%, transparent 60%),
+                linear-gradient(155deg,
+                    #FCFDFE 0%,
+                    #EFF5F9 52%,
+                    #E2ECF4 100%
                 );
-            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
         }
 
         #openingOverlay.hidden-overlay {
@@ -591,7 +543,7 @@
             font-family: 'Noto Serif KR', 'Gowun Batang', serif;
             font-size: 52px;
             font-weight: 700;
-            fill: #1F2933;
+            fill: #1A232E;
             letter-spacing: 0.12em;
         }
 
@@ -613,6 +565,7 @@
         }
 
     </style>
+</style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col relative">
 
@@ -650,15 +603,22 @@
                 <svg id="writingSvg" viewBox="0 0 360 145" class="w-full h-full overflow-visible">
                     <defs>
                         <linearGradient id="silverPenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#F8FAFC" />
-                            <stop offset="35%" stop-color="#94A3B8" />
-                            <stop offset="70%" stop-color="#E2E8F0" />
-                            <stop offset="100%" stop-color="#475569" />
+                            <stop offset="0%" stop-color="#FFFFFF" />
+                            <stop offset="28%" stop-color="#CBD5E1" />
+                            <stop offset="56%" stop-color="#F8FAFC" />
+                            <stop offset="82%" stop-color="#64748B" />
+                            <stop offset="100%" stop-color="#334155" />
+                        </linearGradient>
+                        <linearGradient id="silverInkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#334155" />
+                            <stop offset="35%" stop-color="#0F172A" />
+                            <stop offset="68%" stop-color="#475569" />
+                            <stop offset="100%" stop-color="#1E293B" />
                         </linearGradient>
                         <linearGradient id="openingLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#8EC5F2" />
-                            <stop offset="50%" stop-color="#6AA5D8" />
-                            <stop offset="100%" stop-color="#334E68" />
+                            <stop offset="0%" stop-color="#E2E8F0" />
+                            <stop offset="50%" stop-color="#94A3B8" />
+                            <stop offset="100%" stop-color="#475569" />
                         </linearGradient>
                         <clipPath id="inkRevealClip">
                             <rect id="inkClipRect" x="65" y="15" width="0" height="100" />
@@ -695,7 +655,7 @@
                     기록을 불러오는 중입니다...
                 </p>
 
-                <button id="enterArchiveBtn" onclick="enterMainArchive(event)" class="opacity-0 pointer-events-none translate-y-2 transition-all duration-700 px-7 py-2.5 rounded-full border border-[#94A3B8] bg-[#FFFFFF]/95 dark:bg-transparent backdrop-blur-sm hover:bg-[#F1F5F9] text-primary-var text-xs sm:text-sm font-serif tracking-[0.18em] shadow-sm cursor-pointer">
+                <button id="enterArchiveBtn" onclick="enterMainArchive(event)" class="opacity-0 pointer-events-none translate-y-2 transition-all duration-700 px-7 py-2.5 rounded-full border border-[#8EB4D4] bg-white/85 backdrop-blur-sm hover:bg-[#EAF3FA] text-[#1A232E] text-xs sm:text-sm font-serif tracking-[0.18em] shadow-sm cursor-pointer">
                     들어가기
                 </button>
             </div>
@@ -763,68 +723,49 @@
          ========================================================= -->
     <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-20">
 
-        <!-- [TAB 1: 프로필 — 차트 형식 유지] -->
-        <section id="panel-profile" class="tab-panel active">
-            <div class="medical-sheet rounded-md overflow-hidden">
-                <div class="medical-header-cell border-b px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-                    <span class="text-primary-var font-semibold tracking-wider">CHART NO. CM-028</span>
-                    <span class="text-secondary-var tracking-wide">DEPT. 정신건강의학과</span>
-                </div>
-
-                <div class="p-5 sm:p-8 space-y-7">
-                    <div class="grid grid-cols-1 sm:grid-cols-4 border-t border-l border-var text-sm">
-                        <div class="medical-header-cell border-r border-b px-4 py-3.5 font-medium text-xs flex items-center">
-                            이름 (Name)
-                        </div>
-                        <div class="medical-cell border-r border-b px-4 py-3.5 font-serif font-semibold text-primary-var">
+        <!-- [TAB 1: 프로필 — 차트 없이 부드러운 에세이 카드형] -->
+        <section id="panel-profile" class="tab-panel active space-y-6">
+            <!-- 상단 인물 소개 카드 -->
+            <div class="ice-module rounded-3xl p-6 sm:p-9">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-serif italic text-accent-var tracking-wider mb-1.5">
+                            En la calma está la fuerza.
+                        </p>
+                        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-primary-var tracking-tight">
                             김찬미
-                        </div>
-                        <div class="medical-header-cell border-r border-b px-4 py-3.5 font-medium text-xs flex items-center">
-                            태어난 계절
-                        </div>
-                        <div class="medical-cell border-r border-b px-4 py-3.5 font-serif font-semibold text-primary-var">
-                            겨울
-                        </div>
-                        <div class="medical-header-cell border-r border-b px-4 py-3.5 font-medium text-xs flex items-center">
-                            직업 및 직책
-                        </div>
-                        <div class="medical-cell border-r border-b px-4 py-3.5 font-serif font-semibold text-primary-var">
-                            정신의학자, 호위
-                        </div>
-                        <div class="medical-header-cell border-r border-b px-4 py-3.5 font-medium text-xs flex items-center">
-                            가족 (Family)
-                        </div>
-                        <div class="medical-cell border-r border-b px-4 py-3.5 font-serif font-semibold text-primary-var">
-                            부모님
-                        </div>
-                        <div class="medical-header-cell border-r border-b px-4 py-3.5 font-medium text-xs flex items-center">
-                            좌우명 (Motto)
-                        </div>
-                        <div class="sm:col-span-3 medical-cell border-r border-b px-4 py-3.5 font-serif font-semibold text-primary-var">
-                            <span class="italic">En la calma está la fuerza.</span>
-                        </div>
+                        </h1>
                     </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                        <div class="border border-var rounded-sm overflow-hidden shadow-sm">
-                            <div class="medical-header-cell border-b px-4 py-2.5 flex items-center justify-between">
-                                <span class="font-serif text-xs font-bold text-primary-var tracking-wide">외형 (Appearance)</span>
-                            </div>
-                            <div class="p-4 sm:p-5 text-sm text-secondary-var leading-[1.78] medical-cell">
-                                검은 긴 생머리 그리고 여우와 고양이를 닮은 이목구비, 갈색 눈매와 하얀 피부, 차가운 손발을 가지고 있음. 또한 차분하고 정돈된 인상의 소유자이며, 표정 변화와 말수가 적은 편임.
-                            </div>
-                        </div>
-
-                        <div class="border border-var rounded-sm overflow-hidden shadow-sm">
-                            <div class="medical-header-cell border-b px-4 py-2.5 flex items-center justify-between">
-                                <span class="font-serif text-xs font-bold text-primary-var tracking-wide">복장 (Attire)</span>
-                            </div>
-                            <div class="p-4 sm:p-5 text-sm text-secondary-var leading-[1.78] medical-cell">
-                                창연에서는 헤드폰을 목에 걸고 두툼한 후드티와 트레이닝 팬츠를 착용하며, 병원에서는 후드티 위에 가운을 더 걸침. 외출할 때도 편안한 복장을 선호하며 늘 가방을 메고 다님.
-                            </div>
-                        </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag-badge px-3.5 py-1 rounded-full text-xs font-medium">정신의학자</span>
+                        <span class="tag-badge px-3.5 py-1 rounded-full text-xs font-medium">창연 호위</span>
                     </div>
                 </div>
+            </div>
+
+            <!-- 외형 & 복장 스토리 카드 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <article class="ice-module rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <h2 class="font-serif text-base sm:text-lg font-bold text-primary-var mb-3">
+                            외형
+                        </h2>
+                        <p class="text-sm text-secondary-var leading-[1.85]">
+                            검은 긴 생머리 그리고 여우와 고양이를 닮은 이목구비, 갈색 눈매와 하얀 피부, 차가운 손발을 가지고 있음. 또한 차분하고 정돈된 인상의 소유자이며, 표정 변화와 말수가 적은 편임.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="ice-module rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <h2 class="font-serif text-base sm:text-lg font-bold text-primary-var mb-3">
+                            복장
+                        </h2>
+                        <p class="text-sm text-secondary-var leading-[1.85]">
+                            창연에서는 헤드폰을 목에 걸고 두툼한 후드티와 트레이닝 팬츠를 착용하며, 병원에서는 후드티 위에 가운을 더 걸침. 외출할 때도 편안한 복장을 선호하며 늘 가방을 메고 다님.
+                        </p>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -1018,14 +959,14 @@
             </div>
 
             <!-- Block 1: 호위 직책을 가지게 된 이유 -->
-            <div class="ice-module rounded-xl p-6 sm:p-7">
+            <div class="ice-module rounded-2xl p-6 sm:p-7">
                 <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
                     <div class="flex items-center gap-2.5">
                         <h2 class="font-serif text-lg font-bold text-primary-var">호위 직책을 가지게 된 이유</h2>
                     </div>
                 </div>
 
-                <div class="ice-sub-node corner-bracket rounded-lg p-5">
+                <div class="ice-sub-node corner-bracket rounded-2xl p-5">
                     <p class="text-sm sm:text-base text-primary-var leading-[1.78]">
                         22살 사고 현장에서 주변의 물을 얼려 위험한 물살을 막고 사람들을 안전하게 대피시킨 일을 계기로 24살 입단과 함께 호위 직책을 맡게 됨.
                     </p>
@@ -1033,7 +974,7 @@
             </div>
 
             <!-- Block 2: 조직 내 생활 방식 -->
-            <div class="ice-module rounded-xl p-6 sm:p-7">
+            <div class="ice-module rounded-2xl p-6 sm:p-7">
                 <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
                     <div class="flex items-center gap-2.5">
                         <h2 class="font-serif text-lg font-bold text-primary-var">조직 내 생활 방식</h2>
@@ -1041,15 +982,13 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="ice-sub-node rounded-lg p-5 flex items-start gap-3.5">
-                        <span class="font-mono text-xs font-bold text-accent-var mt-0.5">01</span>
+                    <div class="ice-sub-node rounded-2xl p-5">
                         <p class="text-sm text-primary-var leading-[1.75]">
                             헤드폰을 쓰고 다니며, 쉴 때는 본인의 방에서 여유를 즐김
                         </p>
                     </div>
 
-                    <div class="ice-sub-node rounded-lg p-5 flex items-start gap-3.5">
-                        <span class="font-mono text-xs font-bold text-accent-var mt-0.5">02</span>
+                    <div class="ice-sub-node rounded-2xl p-5">
                         <p class="text-sm text-primary-var leading-[1.75]">
                             동료들과 적당한 거리를 유지하지만 상담이나 도움을 요청받으면 자리를 내어주고, 맡은 역할과 책임을 중요하게 생각함.
                         </p>
@@ -1058,7 +997,7 @@
             </div>
 
             <!-- Block 3: 주요 인물 인식 구조 -->
-            <div class="ice-module rounded-xl p-6 sm:p-7">
+            <div class="ice-module rounded-2xl p-6 sm:p-7">
                 <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
                     <div class="flex items-center gap-2.5">
                         <h3 class="font-serif text-lg font-bold text-primary-var">총령과 무위총관에 대한 인식</h3>
@@ -1066,7 +1005,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div class="ice-sub-node corner-bracket rounded-lg p-5">
+                    <div class="ice-sub-node corner-bracket rounded-2xl p-5">
                         <div class="flex items-center justify-between mb-3">
                             <span class="text-xs font-mono font-bold uppercase tracking-wider text-accent-var">총령에 대한 인식</span>
                             <i data-lucide="shield" class="w-4 h-4 text-accent-var"></i>
@@ -1076,7 +1015,7 @@
                         </p>
                     </div>
 
-                    <div class="ice-sub-node corner-bracket rounded-lg p-5">
+                    <div class="ice-sub-node corner-bracket rounded-2xl p-5">
                         <div class="flex items-center justify-between mb-3">
                             <span class="text-xs font-mono font-bold uppercase tracking-wider text-accent-var">무위총관에 대한 인식</span>
                             <i data-lucide="compass" class="w-4 h-4 text-accent-var"></i>
@@ -1095,9 +1034,9 @@
                 <span class="font-semibold text-accent-var">물 능력 개요</span>
             </div>
 
-            <div class="ice-module rounded-xl p-6 sm:p-7 space-y-6">
+            <div class="ice-module rounded-2xl p-6 sm:p-7 space-y-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="ice-sub-node ability-accent-left rounded-lg p-5 border-l-4" style="border-left-color: #64748B;">
+                    <div class="ice-sub-node ability-accent-left rounded-2xl p-5 border-l-4" style="border-left-color: #64748B;">
                         <div class="text-[11px] font-mono text-muted-var uppercase mb-1">능력</div>
                         <div class="font-serif text-xl sm:text-2xl font-bold text-primary-var flex items-center gap-2.5">
                             <i data-lucide="snowflake" class="w-5 h-5 text-accent-var"></i>
@@ -1105,7 +1044,7 @@
                         </div>
                     </div>
 
-                    <div class="ice-sub-node ability-accent-left-soft rounded-lg p-5 border-l-4" style="border-left-color: #94A3B8;">
+                    <div class="ice-sub-node ability-accent-left-soft rounded-2xl p-5 border-l-4" style="border-left-color: #94A3B8;">
                         <div class="text-[11px] font-mono text-muted-var uppercase mb-1">계열</div>
                         <div class="font-serif text-xl sm:text-2xl font-bold text-primary-var">
                             제류계
@@ -1113,7 +1052,7 @@
                     </div>
                 </div>
 
-                <div class="ice-sub-node rounded-lg p-5 sm:p-6">
+                <div class="ice-sub-node rounded-2xl p-5 sm:p-6">
                     <div class="text-xs font-mono font-semibold text-accent-var uppercase tracking-wider mb-2">
                         능력 설명
                     </div>
@@ -1123,13 +1062,13 @@
                 </div>
             </div>
 
-            <div class="ice-module rounded-xl p-6 sm:p-7">
+            <div class="ice-module rounded-2xl p-6 sm:p-7">
                 <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
                     <h3 class="font-serif text-lg font-bold text-primary-var">장비</h3>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="ice-sub-node corner-bracket rounded-lg p-5 flex items-start justify-between gap-3">
+                    <div class="ice-sub-node corner-bracket rounded-2xl p-5 flex items-start justify-between gap-3">
                         <div>
                             <div class="font-serif text-lg font-bold text-primary-var mb-1.5">완압주</div>
                             <p class="text-xs sm:text-sm text-secondary-var leading-[1.72]">
@@ -1141,7 +1080,7 @@
                         </div>
                     </div>
 
-                    <div class="ice-sub-node corner-bracket rounded-lg p-5 flex items-start justify-between gap-3">
+                    <div class="ice-sub-node corner-bracket rounded-2xl p-5 flex items-start justify-between gap-3">
                         <div>
                             <div class="font-serif text-lg font-bold text-primary-var mb-1.5">호생포</div>
                             <p class="text-xs sm:text-sm text-secondary-var leading-[1.72]">
@@ -1168,7 +1107,7 @@
             </div>
 
             <!-- 정박이 핵심 모듈 -->
-            <div class="ice-module dosaeng-anchor-card corner-bracket rounded-xl p-6 sm:p-7 border-l-4" style="border-left-color: #64748B;">
+            <div class="ice-module dosaeng-anchor-card corner-bracket rounded-2xl p-6 sm:p-7 border-l-4" style="border-left-color: #64748B;">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-var">
                     <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-primary-var">
                         정박이: 낡은 은제 만년필
@@ -1180,7 +1119,7 @@
             </div>
 
             <!-- 첫 도생 계기 모듈 -->
-            <div class="ice-module dosaeng-anchor-card corner-bracket rounded-xl p-6 sm:p-7 border-l-4" style="border-left-color: #64748B;">
+            <div class="ice-module dosaeng-anchor-card corner-bracket rounded-2xl p-6 sm:p-7 border-l-4" style="border-left-color: #64748B;">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-var">
                     <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-primary-var">
                         첫 도생 계기
@@ -1192,7 +1131,7 @@
             </div>
 
             <!-- 윌리엄 오슬러의 일생 (모바일·PC 공통 가로 연표) -->
-            <div class="ice-module rounded-xl p-6 sm:p-7">
+            <div class="ice-module rounded-2xl p-6 sm:p-7">
                 <div class="flex items-center justify-between border-b border-var pb-3.5 mb-6">
                     <h3 class="font-serif text-lg font-bold text-primary-var">윌리엄 오슬러의 일생</h3>
                 </div>
@@ -1244,13 +1183,13 @@
             </div>
 
             <!-- 도생 연대기 모듈 -->
-            <div class="ice-module rounded-xl p-6 sm:p-7">
+            <div class="ice-module rounded-2xl p-6 sm:p-7">
                 <div class="flex items-center justify-between border-b border-var pb-3.5 mb-6">
                     <h3 class="font-serif text-lg font-bold text-primary-var">도생 연대기 (1884 – 1919)</h3>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <article class="ice-sub-node rounded-lg p-5 flex flex-col justify-between">
+                    <article class="ice-sub-node rounded-2xl p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <span class="tag-badge text-xs font-mono font-semibold px-2.5 py-0.5 rounded">1884 - 1889</span>
@@ -1262,7 +1201,7 @@
                         </div>
                     </article>
 
-                    <article class="ice-sub-node rounded-lg p-5 flex flex-col justify-between">
+                    <article class="ice-sub-node rounded-2xl p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <span class="tag-badge text-xs font-mono font-semibold px-2.5 py-0.5 rounded">1892</span>
@@ -1274,7 +1213,7 @@
                         </div>
                     </article>
 
-                    <article class="ice-sub-node rounded-lg p-5 flex flex-col justify-between">
+                    <article class="ice-sub-node rounded-2xl p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <span class="tag-badge text-xs font-mono font-semibold px-2.5 py-0.5 rounded">1893</span>
@@ -1286,7 +1225,7 @@
                         </div>
                     </article>
 
-                    <article class="ice-sub-node rounded-lg p-5 flex flex-col justify-between">
+                    <article class="ice-sub-node rounded-2xl p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <span class="tag-badge text-xs font-mono font-semibold px-2.5 py-0.5 rounded">1898</span>
@@ -1298,7 +1237,7 @@
                         </div>
                     </article>
 
-                    <article class="ice-sub-node rounded-lg p-5 flex flex-col justify-between">
+                    <article class="ice-sub-node rounded-2xl p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <span class="tag-badge text-xs font-mono font-semibold px-2.5 py-0.5 rounded">1905</span>
@@ -1310,7 +1249,7 @@
                         </div>
                     </article>
 
-                    <article class="ice-sub-node rounded-lg p-5 flex flex-col justify-between">
+                    <article class="ice-sub-node rounded-2xl p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <span class="tag-badge text-xs font-mono font-semibold px-2.5 py-0.5 rounded">1911 - 1919</span>
@@ -1328,7 +1267,7 @@
         <!-- [TAB 7: 관계성] -->
         <section id="panel-relationships" class="tab-panel space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <article class="ice-module corner-bracket rounded-xl p-6 flex flex-col justify-between">
+                <article class="ice-module corner-bracket rounded-2xl p-6 flex flex-col justify-between">
                     <div>
                         <h3 class="font-serif text-lg font-bold text-primary-var mb-3">최산과의 관계</h3>
                         <div class="flex items-center justify-end pb-3 mb-4 border-b border-var">
@@ -1340,7 +1279,7 @@
                     </div>
                 </article>
 
-                <article class="ice-module corner-bracket rounded-xl p-6 flex flex-col justify-between">
+                <article class="ice-module corner-bracket rounded-2xl p-6 flex flex-col justify-between">
                     <div>
                         <h3 class="font-serif text-lg font-bold text-primary-var mb-3">나오이 레이와의 관계</h3>
                         <div class="flex items-center justify-end pb-3 mb-4 border-b border-var">
@@ -1352,7 +1291,7 @@
                     </div>
                 </article>
 
-                <article class="ice-module corner-bracket rounded-xl p-6 flex flex-col justify-between">
+                <article class="ice-module corner-bracket rounded-2xl p-6 flex flex-col justify-between">
                     <div>
                         <h3 class="font-serif text-lg font-bold text-primary-var mb-3">김형서와의 관계</h3>
                         <div class="flex items-center justify-end pb-3 mb-4 border-b border-var">
@@ -1426,10 +1365,10 @@
 
         <!-- [TAB 9: 메신저] -->
         <section id="panel-messenger" class="tab-panel space-y-6">
-            <div class="ice-module corner-bracket rounded-xl p-6 sm:p-8">
+            <div class="ice-module corner-bracket rounded-2xl p-6 sm:p-8">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <a href="https://www.postype.com/@sorbet-i73k" target="_blank" rel="noopener noreferrer"
-                       class="ice-sub-node corner-bracket rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4 hover:shadow-md transition-all group">
+                       class="ice-sub-node corner-bracket rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 hover:shadow-md transition-all group">
                         <div class="flex items-center justify-between">
                             <span class="text-[11px] font-mono text-accent-var tracking-wider">CHANNEL 01</span>
                             <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted-var group-hover:text-accent-var group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
@@ -1440,7 +1379,7 @@
                     </a>
 
                     <a href="https://curious.quizby.me/5waNUS/m" target="_blank" rel="noopener noreferrer"
-                       class="ice-sub-node corner-bracket rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4 hover:shadow-md transition-all group">
+                       class="ice-sub-node corner-bracket rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 hover:shadow-md transition-all group">
                         <div class="flex items-center justify-between">
                             <span class="text-[11px] font-mono text-accent-var tracking-wider">CHANNEL 02</span>
                             <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted-var group-hover:text-accent-var group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
@@ -1451,7 +1390,7 @@
                     </a>
 
                     <a href="https://curious.quizby.me/AYx89E/m" target="_blank" rel="noopener noreferrer"
-                       class="ice-sub-node corner-bracket rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4 hover:shadow-md transition-all group">
+                       class="ice-sub-node corner-bracket rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 hover:shadow-md transition-all group">
                         <div class="flex items-center justify-between">
                             <span class="text-[11px] font-mono text-accent-var tracking-wider">CHANNEL 03</span>
                             <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted-var group-hover:text-accent-var group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
