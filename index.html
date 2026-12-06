@@ -578,7 +578,6 @@
                     #F3ECE0 48%,
                     #DCECFB 100%
                 );
-            backdrop-filter: blur(12px);
             transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
         }
 
@@ -936,7 +935,7 @@
         }
 
         body.dark-mode .opening-ink-line {
-            stroke: #7CE0CE;
+            stroke: #7CE0CE !important;
         }
 
         body.dark-mode .opening-motif-stroke {
@@ -1004,7 +1003,7 @@
         }
 
         body.dark-mode .opening-ink-line {
-            stroke: #7CE0CE;
+            stroke: #7CE0CE !important;
         }
     </style>
 </head>
@@ -1058,7 +1057,6 @@
                             <rect id="inkClipRect" x="65" y="15" width="0" height="100" />
                         </clipPath>
                     </defs>
-                    <line x1="60" y1="108" x2="300" y2="108" stroke="url(#openingLineGrad)" stroke-width="1.1" class="opening-ink-line" />
 
                     <!-- 펜 명조체 서명: '김찬미' -->
                     <g clip-path="url(#inkRevealClip)">
@@ -2033,8 +2031,9 @@
             applyColorMode(savedDark);
         })();
 
-        window.addEventListener('DOMContentLoaded', playPenWriting);
-        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', playPenWriting, { once: true });
+        } else {
             playPenWriting();
         }
     </script>
