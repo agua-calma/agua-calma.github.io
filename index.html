@@ -81,17 +81,6 @@
             overflow-x: hidden;
         }
 
-        #panel-relationships .relationship-title {
-            font-size: 1.35rem;
-            line-height: 1.35;
-        }
-
-        @media (min-width: 640px) {
-            #panel-relationships .relationship-title {
-                font-size: 1.55rem;
-            }
-        }
-
         .bg-texture-overlay {
             position: fixed;
             inset: 0;
@@ -224,6 +213,77 @@
             grid-template-rows: 1fr;
             opacity: 1;
             border-top-color: rgba(148, 163, 184, 0.38);
+        }
+
+        /* 관계성 작은 아코디언 카드 */
+        .rel-mini-card {
+            position: relative;
+            background: linear-gradient(148deg,
+                rgba(255, 255, 255, 0.96) 0%,
+                rgba(238, 243, 248, 0.91) 50%,
+                rgba(220, 229, 238, 0.89) 82%,
+                rgba(245, 248, 251, 0.94) 100%
+            );
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.56);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s ease,
+                        border-color 0.28s ease;
+        }
+
+        .rel-mini-card:hover {
+            transform: translateY(-2px);
+            border-color: #64748B;
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .rel-mini-card.is-open {
+            border-color: #64748B;
+        }
+
+        .rel-mini-header {
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            background: linear-gradient(90deg,
+                rgba(219, 234, 254, 0.72) 0%,
+                rgba(248, 250, 252, 0.96) 50%,
+                rgba(203, 213, 225, 0.82) 100%
+            );
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: background 0.25s ease;
+        }
+
+        .rel-mini-chevron {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .rel-mini-card.is-open .rel-mini-chevron {
+            transform: rotate(180deg);
+        }
+
+        .rel-mini-body {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            border-top: 1px solid transparent;
+            transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.24s ease,
+                        border-color 0.24s ease;
+        }
+
+        .rel-mini-body-inner {
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .rel-mini-card.is-open .rel-mini-body {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            border-top-color: rgba(148, 163, 184, 0.52);
         }
 
         .narrative-period-pill {
@@ -1060,7 +1120,7 @@
             <!-- 도생 연대기 모듈 (제목 클릭 시 펼쳐진 카드 일괄 닫기) -->
             <div class="ice-module rounded-2xl p-6 sm:p-7">
                 <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
-                    <h3 onclick="collapseDosaengChronicle(event, this)" title="클릭하면 열린 카드를 모두 닫습니다"
+                    <h3 onclick="collapseRecordModule(event, this)" title="클릭하면 열린 카드를 모두 닫습니다"
                         class="font-serif text-lg font-bold text-primary-var cursor-pointer hover:text-accent-var transition-colors select-none">
                         도생 연대기 (1884 – 1919)
                     </h3>
@@ -1191,41 +1251,59 @@
         </section>
 
         <!-- [TAB 7: 관계성] -->
-        <section id="panel-relationships" class="tab-panel space-y-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <article class="ice-module corner-bracket rounded-2xl p-6 flex flex-col justify-between">
-                    <div>
-                        <h3 class="relationship-title font-serif font-bold text-primary-var mb-3">최산과의 관계</h3>
-                        <div class="flex items-center justify-end pb-3 mb-4 border-b border-var">
-                            <span class="tag-badge text-xs px-2.5 py-0.5 rounded font-medium">쌍방구원</span>
+        <section id="panel-relationships" class="tab-panel">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                <article class="rel-mini-card overflow-hidden">
+                    <button type="button" onclick="toggleRelMiniCard(this)" aria-expanded="false"
+                            class="rel-mini-header px-5 py-3.5 flex items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2 min-w-0">
+                            <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">최산과의 관계</h3>
+                            <span class="tag-badge px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0">쌍방구원</span>
                         </div>
-                        <p class="text-sm text-secondary-var leading-[1.75]">
-                            서로에게 힘이 되어 주는 관계. 한쪽이 일방적으로 상대를 이끄는 것이 아니라, 각자의 상황을 이해하고 필요한 순간에 곁을 내어줌.
-                        </p>
+                        <i data-lucide="chevron-down" class="rel-mini-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                    </button>
+                    <div class="rel-mini-body">
+                        <div class="rel-mini-body-inner">
+                            <div class="px-5 py-4 text-sm text-secondary-var leading-[1.82]">
+                                서로에게 힘이 되어 주는 관계. 한쪽이 일방적으로 상대를 이끄는 것이 아니라, 각자의 상황을 이해하고 필요한 순간에 곁을 내어줌.
+                            </div>
+                        </div>
                     </div>
                 </article>
 
-                <article class="ice-module corner-bracket rounded-2xl p-6 flex flex-col justify-between">
-                    <div>
-                        <h3 class="relationship-title font-serif font-bold text-primary-var mb-3">나오이 레이와의 관계</h3>
-                        <div class="flex items-center justify-end pb-3 mb-4 border-b border-var">
-                            <span class="tag-badge text-xs px-2.5 py-0.5 rounded font-medium">동료</span>
+                <article class="rel-mini-card overflow-hidden">
+                    <button type="button" onclick="toggleRelMiniCard(this)" aria-expanded="false"
+                            class="rel-mini-header px-5 py-3.5 flex items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2 min-w-0">
+                            <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">나오이 레이와의 관계</h3>
+                            <span class="tag-badge px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0">동료</span>
                         </div>
-                        <p class="text-sm text-secondary-var leading-[1.75]">
-                            평소에는 서로의 일상을 챙기고 편하게 지내는 동료. 현장에서는 각자 맡은 역할에 집중하고, 필요한 순간에는 서로를 믿고 의지함.
-                        </p>
+                        <i data-lucide="chevron-down" class="rel-mini-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                    </button>
+                    <div class="rel-mini-body">
+                        <div class="rel-mini-body-inner">
+                            <div class="px-5 py-4 text-sm text-secondary-var leading-[1.82]">
+                                평소에는 서로의 일상을 챙기고 편하게 지내는 동료. 현장에서는 각자 맡은 역할에 집중하고, 필요한 순간에는 서로를 믿고 의지함.
+                            </div>
+                        </div>
                     </div>
                 </article>
 
-                <article class="ice-module corner-bracket rounded-2xl p-6 flex flex-col justify-between">
-                    <div>
-                        <h3 class="relationship-title font-serif font-bold text-primary-var mb-3">김형서와의 관계</h3>
-                        <div class="flex items-center justify-end pb-3 mb-4 border-b border-var">
-                            <span class="tag-badge text-xs px-2.5 py-0.5 rounded font-medium">정신의학자와 환자 → 언니 동생</span>
+                <article class="rel-mini-card overflow-hidden">
+                    <button type="button" onclick="toggleRelMiniCard(this)" aria-expanded="false"
+                            class="rel-mini-header px-5 py-3.5 flex items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2 min-w-0">
+                            <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">김형서와의 관계</h3>
+                            <span class="tag-badge px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0">정신의학자와 환자 → 언니 동생</span>
                         </div>
-                        <p class="text-sm text-secondary-var leading-[1.75]">
-                            정신의학자와 환자로 처음 만난 사이. 치료가 끝난 뒤에도 인연을 이어가며 가까워졌고, 현재는 서로 편하게 지내는 친한 언니 동생 사이임. 형서는 찬미를 유일하게 '언니'라고 부름.
-                        </p>
+                        <i data-lucide="chevron-down" class="rel-mini-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                    </button>
+                    <div class="rel-mini-body">
+                        <div class="rel-mini-body-inner">
+                            <div class="px-5 py-4 text-sm text-secondary-var leading-[1.82]">
+                                정신의학자와 환자로 처음 만난 사이. 치료가 끝난 뒤에도 인연을 이어가며 가까워졌고, 현재는 서로 편하게 지내는 친한 언니 동생 사이임. 형서는 찬미를 유일하게 '언니'라고 부름.
+                            </div>
+                        </div>
                     </div>
                 </article>
             </div>
@@ -1472,9 +1550,29 @@
             btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         }
 
-        function collapseDosaengChronicle(event, headingEl) {
+        function toggleRelMiniCard(btn) {
+            const card = btn.closest('.rel-mini-card');
+            if (!card) return;
+            const scope = card.closest('#panel-relationships') || document;
+            const willOpen = !card.classList.contains('is-open');
+
+            if (willOpen) {
+                scope.querySelectorAll('.rel-mini-card.is-open').forEach(otherCard => {
+                    if (otherCard !== card) {
+                        otherCard.classList.remove('is-open');
+                        const otherBtn = otherCard.querySelector('.rel-mini-header');
+                        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+
+            card.classList.toggle('is-open', willOpen);
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        }
+
+        function collapseRecordModule(event, headingEl) {
             if (event) event.stopPropagation();
-            const moduleBox = headingEl ? headingEl.closest('.ice-module') : document.getElementById('panel-dosaeng');
+            const moduleBox = headingEl ? headingEl.closest('.ice-module') : document;
             const scope = moduleBox || document;
             scope.querySelectorAll('.record-card').forEach(card => {
                 card.classList.remove('is-open');
