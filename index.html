@@ -376,11 +376,14 @@
         }
 
         .music-track-row {
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
             position: relative;
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(235, 241, 247, 0.84) 100%);
             border: 1px solid rgba(148, 163, 184, 0.45);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-            transition: background 0.25s ease, padding-left 0.25s ease, border-color 0.25s ease;
+            transition: background 0.25s ease, padding-left 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .music-track-row:hover {
@@ -389,10 +392,10 @@
             padding-left: 1.15rem;
         }
 
-        .music-track-num {
-            background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 100%);
-            border: 1px solid #94A3B8;
-            box-shadow: inset 0 1px 0 #FFFFFF;
+        .music-track-row.is-selected {
+            background: linear-gradient(135deg, #FFFFFF 0%, #E0EEFA 65%, #CBD5E1 100%);
+            border-color: #2F5C85;
+            box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px -4px rgba(47, 92, 133, 0.24);
         }
 
         .ice-module {
@@ -894,7 +897,7 @@
                         <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var">성격 및 습관</h3>
                     </div>
                     <div class="p-6 text-sm text-secondary-var leading-[1.82] flex-1">
-                        차분하고 조용하며 상대의 이야기를 먼저 듣는 편이고, 혼자 음악을 듣거나 멍하니 시간을 보내는 것을 좋아함. 카페에서 커피를 마시며 이야기 나누는 것도 좋아함. 경쟁과 비교를 선호하지 않으며 자신만의 가치관을 지키는 것을 중요하게 생각함.
+                        차분하고 조용하며 경청을 잘함. 음악 감상과 멍하니 쉬는 시간, 카페에서의 커피와 대화를 좋아하고, 비교·경쟁보다 자기 기준을 지킴.
                     </div>
                 </article>
 
@@ -903,7 +906,7 @@
                         <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var">가치관</h3>
                     </div>
                     <div class="p-6 text-sm text-secondary-var leading-[1.82] flex-1">
-                        도움은 자신의 방식대로 무언가를 해주는 것이 아니라 상대에게 필요한 것을 살피는 일이라고 생각함. 보호한다는 이유로 상대의 선택까지 대신하지 않음. 사람마다 감정과 회복 속도가 다르므로 각자의 과정을 존중함. 맡은 일에는 책임을 다하고, 해야 할 일을 마친 뒤 여유를 즐기는 것을 중요하게 여김.
+                        상대에게 필요한 도움을 살피되 선택을 대신하지 않으며, 각자의 회복 속도를 존중함. 맡은 일을 마친 뒤의 여유를 소중히 여김.
                     </div>
                 </article>
 
@@ -912,7 +915,7 @@
                         <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var">강점</h3>
                     </div>
                     <div class="p-6 text-sm text-secondary-var leading-[1.82] flex-1">
-                        책임감과 꾸준함을 가지고 있고 상대의 감정과 입장을 살피는 태도를 지님. 개인적인 감정과 공적인 업무를 구분하는 능력이 있으며, 상황에 따라 자신의 행동을 조절하는 유연함.
+                        책임감과 꾸준함, 타인의 입장을 살피는 태도. 공과 사를 구분하고 상황에 맞춰 유연하게 움직임.
                     </div>
                 </article>
 
@@ -921,7 +924,7 @@
                         <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var">약점 및 두려움</h3>
                     </div>
                     <div class="p-6 text-sm text-secondary-var leading-[1.82] flex-1">
-                        자신이 어떻게 할 수 없는 상황을 두려워하며, 갑작스럽거나 예측하기 어려운 상황에서 쉽게 긴장함. 소중한 사람을 지키지 못하거나 맡은 일을 충분히 해내지 못했을 때 오래 마음에 담아두고, 할 수 있었던 일을 하지 않았다는 생각을 쉽게 넘기지 못함.
+                        통제할 수 없거나 갑작스러운 상황에 긴장함. 소중한 이를 지키지 못하거나 할 일을 놓쳤을 때 오래 마음에 남김.
                     </div>
                 </article>
             </div>
@@ -929,63 +932,34 @@
 
         <!-- [TAB 4: 창연] -->
         <section id="panel-changyeon" class="tab-panel space-y-6">
-            <div class="ice-module corner-bracket rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-secondary-var">
-                <div class="flex items-center gap-2.5">
-                    <span class="font-semibold text-accent-var">소속: 창연</span>
-                </div>
-                <span class="font-semibold text-secondary-var">입단 나이: 24살</span>
-                <span class="font-semibold text-primary-var">직책: 호위</span>
-            </div>
-
-            <div class="ice-module rounded-2xl p-6 sm:p-7">
-                <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
-                    <h2 class="font-serif text-lg font-bold text-primary-var">호위 직책을 가지게 된 이유</h2>
-                </div>
-                <div class="ice-sub-node corner-bracket rounded-2xl p-5">
-                    <p class="text-sm sm:text-base text-primary-var leading-[1.78]">
-                        22살 사고 현장에서 주변의 물을 얼려 위험한 물살을 막고 사람들을 안전하게 대피시킨 일을 계기로 24살 입단과 함께 호위 직책을 맡게 됨.
-                    </p>
-                </div>
-            </div>
-
-            <div class="ice-module rounded-2xl p-6 sm:p-7">
-                <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
-                    <h2 class="font-serif text-lg font-bold text-primary-var">조직 내 생활 방식</h2>
-                </div>
+            <div class="ice-module rounded-2xl p-6 sm:p-8 space-y-4">
+                <h2 class="font-serif text-base sm:text-lg font-bold text-primary-var">조직 내 생활 방식</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="ice-sub-node rounded-2xl p-5">
-                        <p class="text-sm text-primary-var leading-[1.75]">
-                            헤드폰을 쓰고 다니며, 쉴 때는 본인의 방에서 여유를 즐김
+                        <p class="text-sm text-secondary-var leading-[1.82]">
+                            헤드폰을 쓰고 다니며 혼자만의 고요를 지키고, 쉬는 시간에는 본인의 방에서 음악과 함께 여유를 즐김.
                         </p>
                     </div>
                     <div class="ice-sub-node rounded-2xl p-5">
-                        <p class="text-sm text-primary-var leading-[1.75]">
+                        <p class="text-sm text-secondary-var leading-[1.82]">
                             동료들과 적당한 거리를 유지하지만 상담이나 도움을 요청받으면 자리를 내어주고, 맡은 역할과 책임을 중요하게 생각함.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <div class="ice-module rounded-2xl p-6 sm:p-7">
-                <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
-                    <h3 class="font-serif text-lg font-bold text-primary-var">총령과 무위총관에 대한 인식</h3>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div class="ice-sub-node corner-bracket rounded-2xl p-5">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-mono font-bold uppercase tracking-wider text-accent-var">총령에 대한 인식</span>
-                            <i data-lucide="shield" class="w-4 h-4 text-accent-var"></i>
-                        </div>
-                        <p class="text-sm sm:text-base text-primary-var leading-[1.75]">
+            <div class="ice-module rounded-2xl p-6 sm:p-8 space-y-4">
+                <h3 class="font-serif text-base sm:text-lg font-bold text-primary-var">총령과 무위총관에 대한 인식</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="ice-sub-node rounded-2xl p-5 space-y-2">
+                        <div class="text-xs font-mono font-bold text-accent-var">총령</div>
+                        <p class="text-sm text-secondary-var leading-[1.8]">
                             비바람을 막아주는 커다란 나무처럼, 존재만으로도 힘이 되고 든든한 총령.
                         </p>
                     </div>
-                    <div class="ice-sub-node corner-bracket rounded-2xl p-5">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-mono font-bold uppercase tracking-wider text-accent-var">무위총관에 대한 인식</span>
-                            <i data-lucide="compass" class="w-4 h-4 text-accent-var"></i>
-                        </div>
-                        <p class="text-sm sm:text-base text-primary-var leading-[1.75]">
+                    <div class="ice-sub-node rounded-2xl p-5 space-y-2">
+                        <div class="text-xs font-mono font-bold text-accent-var">무위총관</div>
+                        <p class="text-sm text-secondary-var leading-[1.8]">
                             낯선 길의 이정표처럼, 곁에서 조직 생활을 하나씩 알려주는 멘토 같은 무위총관.
                         </p>
                     </div>
@@ -995,10 +969,6 @@
 
         <!-- [TAB 5: 능력] -->
         <section id="panel-ability" class="tab-panel space-y-6">
-            <div class="ice-module corner-bracket rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-secondary-var">
-                <span class="font-semibold text-accent-var">물 능력 개요</span>
-            </div>
-
             <div class="ice-module rounded-2xl p-6 sm:p-7 space-y-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="ice-sub-node rounded-2xl p-5 border-l-4" style="border-left-color: #64748B;">
@@ -1028,33 +998,23 @@
             </div>
 
             <div class="ice-module rounded-2xl p-6 sm:p-7">
-                <div class="flex items-center justify-between border-b border-var pb-3.5 mb-5">
+                <div class="flex items-center justify-between mb-5">
                     <h3 class="font-serif text-lg font-bold text-primary-var">장비</h3>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="ice-sub-node corner-bracket rounded-2xl p-5 flex items-start justify-between gap-3">
-                        <div>
-                            <div class="font-serif text-lg font-bold text-primary-var mb-1.5">완압주</div>
-                            <p class="text-xs sm:text-sm text-secondary-var leading-[1.72]">
-                                주로 사용하는 장비임.
-                            </p>
-                        </div>
-                        <div class="w-9 h-9 shrink-0 rounded-lg bg-[#F1F5F9] flex items-center justify-center text-[#181A1F] border border-[#CBD5E1] font-mono text-xs font-bold">
-                            01
-                        </div>
+                    <div class="ice-sub-node corner-bracket rounded-2xl p-5">
+                        <div class="font-serif text-lg font-bold text-primary-var mb-1.5">완압주</div>
+                        <p class="text-xs sm:text-sm text-secondary-var leading-[1.72]">
+                            주로 사용하는 장비임.
+                        </p>
                     </div>
 
-                    <div class="ice-sub-node corner-bracket rounded-2xl p-5 flex items-start justify-between gap-3">
-                        <div>
-                            <div class="font-serif text-lg font-bold text-primary-var mb-1.5">호생포</div>
-                            <p class="text-xs sm:text-sm text-secondary-var leading-[1.72]">
-                                필요한 상황에만 사용하는 보조 장비임.
-                            </p>
-                        </div>
-                        <div class="w-9 h-9 shrink-0 rounded-lg bg-[#F1F5F9] flex items-center justify-center text-[#181A1F] border border-[#CBD5E1] font-mono text-xs font-bold">
-                            02
-                        </div>
+                    <div class="ice-sub-node corner-bracket rounded-2xl p-5">
+                        <div class="font-serif text-lg font-bold text-primary-var mb-1.5">호생포</div>
+                        <p class="text-xs sm:text-sm text-secondary-var leading-[1.72]">
+                            필요한 상황에만 사용하는 보조 장비임.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -1070,26 +1030,95 @@
                 <span class="tag-badge text-xs px-2.5 py-0.5 rounded font-mono self-start sm:self-auto">현대 의학 교육의 아버지</span>
             </div>
 
-            <div class="ice-module corner-bracket rounded-2xl p-6 sm:p-7 border-l-4" style="border-left-color: #64748B;">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-var">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="ice-module corner-bracket rounded-2xl p-6 sm:p-7 border-l-4 flex flex-col items-start justify-between gap-3.5" style="border-left-color: #64748B;">
                     <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-primary-var">
                         정박이: 낡은 은제 만년필
                     </span>
-                </div>
-                <p class="text-sm sm:text-base text-secondary-var leading-[1.75]">
-                    자신의 정체성과 본래의 자리, 무엇을 남겨야 하는지를 떠올리게 해주는 물건임.
-                </p>
-            </div>
+                    <svg width="88" height="56" viewBox="0 0 112 72" aria-hidden="true" class="self-end drop-shadow-sm">
+                        <defs>
+                            <linearGradient id="openNotebookCoverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#E2E8F0" />
+                                <stop offset="55%" stop-color="#CBD5E1" />
+                                <stop offset="100%" stop-color="#94A3B8" />
+                            </linearGradient>
+                            <linearGradient id="openPageLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFFFF" />
+                                <stop offset="85%" stop-color="#F1F5F9" />
+                                <stop offset="100%" stop-color="#E2E8F0" />
+                            </linearGradient>
+                            <linearGradient id="openPageRightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#F1F5F9" />
+                                <stop offset="25%" stop-color="#FFFFFF" />
+                                <stop offset="100%" stop-color="#E2E8F0" />
+                            </linearGradient>
+                            <linearGradient id="openPenSilverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFFFF" />
+                                <stop offset="32%" stop-color="#CBD5E1" />
+                                <stop offset="65%" stop-color="#F8FAFC" />
+                                <stop offset="100%" stop-color="#475569" />
+                            </linearGradient>
+                            <linearGradient id="openPenTrimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#94A3B8" />
+                                <stop offset="50%" stop-color="#334155" />
+                                <stop offset="100%" stop-color="#1E293B" />
+                            </linearGradient>
+                        </defs>
 
-            <div class="ice-module corner-bracket rounded-2xl p-6 sm:p-7 border-l-4" style="border-left-color: #64748B;">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-var">
-                    <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-primary-var">
+                        <!-- 펼친 노트 외곽 커버 -->
+                        <path d="M 10 22 Q 46 18 56 24 Q 66 18 102 22 L 102 62 Q 66 58 56 64 Q 46 58 10 62 Z"
+                              fill="url(#openNotebookCoverGrad)" stroke="#64748B" stroke-width="1.2" stroke-linejoin="round" />
+
+                        <!-- 펼친 노트 왼쪽 페이지 -->
+                        <path d="M 14 20 Q 46 16 56 23 L 56 61 Q 46 55 14 59 Z"
+                              fill="url(#openPageLeftGrad)" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" />
+
+                        <!-- 펼친 노트 오른쪽 페이지 -->
+                        <path d="M 56 23 Q 66 16 98 20 L 98 59 Q 66 55 56 61 Z"
+                              fill="url(#openPageRightGrad)" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" />
+
+                        <!-- 중앙 제본 접힘선 -->
+                        <path d="M 56 23 L 56 61" stroke="#64748B" stroke-width="1.2" stroke-linecap="round" />
+
+                        <!-- 왼쪽 페이지 줄 -->
+                        <path d="M 21 29 Q 38 27 50 30" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
+                        <path d="M 21 36 Q 38 34 50 37" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
+                        <path d="M 21 43 Q 38 41 50 44" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
+                        <path d="M 21 50 Q 35 48 44 50" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
+
+                        <!-- 오른쪽 페이지 줄 -->
+                        <path d="M 62 30 Q 75 27 91 29" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
+                        <path d="M 62 37 Q 75 34 91 37" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
+                        <path d="M 62 44 Q 75 41 86 43" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
+
+                        <!-- 노트 위에 비스듬히 놓인 은제 만년필 -->
+                        <g transform="translate(68 35) rotate(-36)">
+                            <!-- 만년필 배럴 -->
+                            <rect x="-24" y="-4.5" width="32" height="9" rx="1.8"
+                                  fill="url(#openPenSilverGrad)" stroke="#475569" stroke-width="1.15" />
+                            <!-- 장식 링 -->
+                            <rect x="8" y="-4.8" width="2.4" height="9.6" rx="0.5"
+                                  fill="url(#openPenTrimGrad)" />
+                            <!-- 펜촉 -->
+                            <path d="M 10.4 -4.4 L 17.5 -2.8 L 24 0 L 17.5 2.8 L 10.4 4.4 Z"
+                                  fill="url(#openPenSilverGrad)" stroke="#475569" stroke-width="1.15" stroke-linejoin="round" />
+                            <!-- 펜촉 슬릿 & 브리더 홀 -->
+                            <line x1="16.5" y1="0" x2="23.6" y2="0" stroke="#334155" stroke-width="1.05" stroke-linecap="round" />
+                            <circle cx="15.3" cy="0" r="1.2" fill="#475569" />
+                            <!-- 클립 -->
+                            <path d="M -21 -4.5 L -21 -7.2 L -8 -7.2" fill="none" stroke="#475569" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="ice-module corner-bracket rounded-2xl p-6 sm:p-7 border-l-4 space-y-2.5" style="border-left-color: #64748B;">
+                    <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-primary-var block">
                         첫 도생 계기
                     </span>
+                    <p class="text-sm sm:text-base text-secondary-var leading-[1.75]">
+                        방에서 만년필을 이용해 글을 쓰던 중 낡은 은제 만년필에서 나오는 빛에 도생이 시작됨.
+                    </p>
                 </div>
-                <p class="text-sm sm:text-base text-secondary-var leading-[1.75]">
-                    방에서 만년필을 이용해 글을 쓰던 중 낡은 은제 만년필에서 나오는 빛에 도생이 시작됨.
-                </p>
             </div>
 
             <div class="ice-module rounded-2xl p-6 sm:p-7">
@@ -1323,16 +1352,9 @@
             <div class="music-radio-card corner-bracket p-5 sm:p-7">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch">
                     <div class="md:col-span-4 music-radio-deck p-4 sm:p-5 flex flex-col justify-between gap-5">
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between text-[11px] font-mono text-muted-var">
-                                <span>FM</span>
-                                <span class="text-accent-var font-semibold">96.5</span>
-                                <span>108</span>
-                            </div>
-                            <div class="relative h-1.5 rounded-full bg-[#E2E8F0] overflow-visible">
-                                <div class="h-full w-[48%] rounded-full bg-[#94A3B8]/65"></div>
-                                <div class="absolute left-[48%] -top-1 w-1 h-3.5 rounded-full bg-[#475569]"></div>
-                            </div>
+                        <div id="radioDisplayScreen" class="rounded-xl bg-white/80 border border-[#94A3B8]/60 px-3.5 py-3 shadow-inner min-h-[78px] flex flex-col justify-center text-center space-y-1">
+                            <p id="radioSelectedArtist" class="text-xs text-muted-var truncate">창빈 (Stray Kids)</p>
+                            <p id="radioSelectedTitle" class="font-serif text-base sm:text-lg font-bold text-primary-var truncate">Streetlight (Feat. 방찬)</p>
                         </div>
 
                         <div class="flex items-center justify-around pt-1" aria-hidden="true">
@@ -1347,26 +1369,26 @@
 
                     <div class="md:col-span-8 flex flex-col justify-center">
                         <ol class="space-y-2.5 font-serif">
-                            <li class="music-track-row rounded-xl px-4 py-3.5 flex items-center justify-between gap-4">
-                                <div class="flex items-center gap-3.5 min-w-0">
-                                    <span class="music-track-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold text-accent-var shrink-0">01</span>
+                            <li>
+                                <button type="button" onclick="selectRadioTrack(this, '창빈 (Stray Kids)', 'Streetlight (Feat. 방찬)')"
+                                        class="music-track-row is-selected rounded-xl px-4 py-3.5 flex items-center justify-between gap-4">
                                     <span class="text-xs sm:text-sm text-muted-var truncate">창빈 (Stray Kids)</span>
-                                </div>
-                                <span class="font-bold text-sm sm:text-base text-primary-var text-right shrink-0">Streetlight (Feat. 방찬)</span>
+                                    <span class="font-bold text-sm sm:text-base text-primary-var text-right shrink-0">Streetlight (Feat. 방찬)</span>
+                                </button>
                             </li>
-                            <li class="music-track-row rounded-xl px-4 py-3.5 flex items-center justify-between gap-4">
-                                <div class="flex items-center gap-3.5 min-w-0">
-                                    <span class="music-track-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold text-accent-var shrink-0">02</span>
+                            <li>
+                                <button type="button" onclick="selectRadioTrack(this, 'SEVENTEEN(세븐틴)', '바람개비')"
+                                        class="music-track-row rounded-xl px-4 py-3.5 flex items-center justify-between gap-4">
                                     <span class="text-xs sm:text-sm text-muted-var truncate">SEVENTEEN(세븐틴)</span>
-                                </div>
-                                <span class="font-bold text-sm sm:text-base text-primary-var text-right shrink-0">바람개비</span>
+                                    <span class="font-bold text-sm sm:text-base text-primary-var text-right shrink-0">바람개비</span>
+                                </button>
                             </li>
-                            <li class="music-track-row rounded-xl px-4 py-3.5 flex items-center justify-between gap-4">
-                                <div class="flex items-center gap-3.5 min-w-0">
-                                    <span class="music-track-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold text-accent-var shrink-0">03</span>
+                            <li>
+                                <button type="button" onclick="selectRadioTrack(this, 'Fly To The Sky', '이별, 하루 전')"
+                                        class="music-track-row rounded-xl px-4 py-3.5 flex items-center justify-between gap-4">
                                     <span class="text-xs sm:text-sm text-muted-var truncate">Fly To The Sky</span>
-                                </div>
-                                <span class="font-bold text-sm sm:text-base text-primary-var text-right shrink-0">이별, 하루 전</span>
+                                    <span class="font-bold text-sm sm:text-base text-primary-var text-right shrink-0">이별, 하루 전</span>
+                                </button>
                             </li>
                         </ol>
                     </div>
@@ -1415,6 +1437,22 @@
         try {
             if (window.lucide) lucide.createIcons();
         } catch (e) {}
+
+        function selectRadioTrack(btn, artist, title) {
+            const panel = document.getElementById('panel-music');
+            const artistEl = document.getElementById('radioSelectedArtist');
+            const titleEl = document.getElementById('radioSelectedTitle');
+
+            if (!panel || !artistEl || !titleEl) return;
+
+            panel.querySelectorAll('.music-track-row').forEach(row => {
+                row.classList.remove('is-selected');
+            });
+
+            btn.classList.add('is-selected');
+            artistEl.textContent = artist;
+            titleEl.textContent = title;
+        }
 
         function switchTab(tabId) {
             const container = document.getElementById('tabScrollContainer');
