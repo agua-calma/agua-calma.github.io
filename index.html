@@ -507,7 +507,7 @@
         }
         .header-motif:hover {
             transform: scale(1.12);
-            filter: drop-shadow(0 0 7px rgba(148, 163, 184, 0.85)) drop-shadow(0 1px 2px rgba(43, 91, 132, 0.45));
+            filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.72)) drop-shadow(0 1px 2px rgba(15, 23, 42, 0.35));
         }
 
         .tab-btn {
@@ -623,86 +623,83 @@
     <div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 select-none cursor-pointer" onclick="enterMainArchive(event)">
         <div class="max-w-md w-full flex flex-col items-center text-center">
             <div class="flex items-center gap-2.5 mb-5 text-primary-var">
-                <!-- 메탈릭 실버 프레임 파란나비 (좌) -->
-                <svg width="23" height="23" viewBox="0 0 28 28" aria-hidden="true" class="shrink-0 drop-shadow-[0_1px_1.5px_rgba(15,23,42,0.28)]">
+                <!-- 메탈릭 실버 프레임 + 아이스 블루 빛 6각 눈결정 (좌) -->
+                <svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true" class="shrink-0 drop-shadow-[0_1px_1.5px_rgba(15,23,42,0.26)]">
                     <defs>
-                        <linearGradient id="metallicSilverFrameIntroL" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <radialGradient id="summerIceGlowIntroL" cx="42%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+                            <stop offset="45%" stop-color="#7DD3FC" stop-opacity="0.82" />
+                            <stop offset="100%" stop-color="#0284C7" stop-opacity="0.58" />
+                        </radialGradient>
+                        <linearGradient id="metallicSilverSnowIntroL" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#FFFFFF" />
                             <stop offset="28%" stop-color="#94A3B8" />
-                            <stop offset="52%" stop-color="#F8FAFC" />
-                            <stop offset="78%" stop-color="#475569" />
+                            <stop offset="54%" stop-color="#F8FAFC" />
+                            <stop offset="80%" stop-color="#475569" />
                             <stop offset="100%" stop-color="#1E293B" />
                         </linearGradient>
-                        <linearGradient id="blueButterflyUpperIntroL" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#F0F9FF" />
-                            <stop offset="48%" stop-color="#7DD3FC" />
-                            <stop offset="100%" stop-color="#2B5B84" />
-                        </linearGradient>
-                        <linearGradient id="blueButterflyLowerIntroL" x1="15%" y1="15%" x2="85%" y2="95%">
-                            <stop offset="0%" stop-color="#BAE6FD" />
-                            <stop offset="52%" stop-color="#3B78A8" />
-                            <stop offset="100%" stop-color="#1E3A5F" />
-                        </linearGradient>
                     </defs>
-                    <!-- 윗날개 -->
-                    <path d="M 13.8 11.4 C 10.4 4.8 2.8 4.4 2.8 10.4 C 2.8 14.0 7.4 15.0 13.8 13.3 Z"
-                          fill="url(#blueButterflyUpperIntroL)" stroke="url(#metallicSilverFrameIntroL)" stroke-width="2.1" stroke-linejoin="round" />
-                    <path d="M 14.2 11.4 C 17.6 4.8 25.2 4.4 25.2 10.4 C 25.2 14.0 20.6 15.0 14.2 13.3 Z"
-                          fill="url(#blueButterflyUpperIntroL)" stroke="url(#metallicSilverFrameIntroL)" stroke-width="2.1" stroke-linejoin="round" />
-                    <!-- 아랫날개 -->
-                    <path d="M 13.8 13.7 C 8.2 14.5 5.1 18.0 7.0 21.5 C 8.7 24.4 12.6 22.0 13.9 15.9 Z"
-                          fill="url(#blueButterflyLowerIntroL)" stroke="url(#metallicSilverFrameIntroL)" stroke-width="2.1" stroke-linejoin="round" />
-                    <path d="M 14.2 13.7 C 19.8 14.5 22.9 18.0 21.0 21.5 C 19.3 24.4 15.4 22.0 14.1 15.9 Z"
-                          fill="url(#blueButterflyLowerIntroL)" stroke="url(#metallicSilverFrameIntroL)" stroke-width="2.1" stroke-linejoin="round" />
-                    <!-- 은빛 날개맥 하이라이트 -->
-                    <path d="M 12.2 11.8 L 5.6 9.3 M 15.8 11.8 L 22.4 9.3" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.9" />
-                    <path d="M 12.3 14.8 L 8.6 19.3 M 15.7 14.8 L 19.4 19.3" stroke="#F8FAFC" stroke-width="0.8" stroke-linecap="round" opacity="0.8" />
-                    <!-- 은제 더듬이 & 몸통 -->
-                    <path d="M 13.2 8.6 Q 11.2 5.4 9.2 5.2" fill="none" stroke="url(#metallicSilverFrameIntroL)" stroke-width="1.25" stroke-linecap="round" />
-                    <path d="M 14.8 8.6 Q 16.8 5.4 18.8 5.2" fill="none" stroke="url(#metallicSilverFrameIntroL)" stroke-width="1.25" stroke-linecap="round" />
-                    <ellipse cx="14" cy="14" rx="1.35" ry="6.5" fill="url(#metallicSilverFrameIntroL)" stroke="#1E293B" stroke-width="0.7" />
-                    <line x1="13.65" y1="9" x2="13.65" y2="19" stroke="#FFFFFF" stroke-width="0.65" stroke-linecap="round" />
+                    <!-- 여름 햇살이 스치는 맑은 아이스 블루 후광 -->
+                    <circle cx="14" cy="14" r="9.5" fill="url(#summerIceGlowIntroL)" />
+                    <!-- 6각 결정 가지와 분기 -->
+                    <g stroke="url(#metallicSilverSnowIntroL)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                        <line x1="14" y1="2.5" x2="14" y2="25.5" />
+                        <line x1="4.04" y1="8.25" x2="23.96" y2="19.75" />
+                        <line x1="23.96" y1="8.25" x2="4.04" y2="19.75" />
+                        <!-- 상단 가지 V -->
+                        <path d="M 11.4 5.5 L 14 8.2 L 16.6 5.5" />
+                        <!-- 하단 가지 V -->
+                        <path d="M 11.4 22.5 L 14 19.8 L 16.6 22.5" />
+                        <!-- 좌상단 가지 -->
+                        <path d="M 6.2 6.8 L 8.9 11.0 L 9.8 6.4" />
+                        <!-- 우하단 가지 -->
+                        <path d="M 21.8 21.2 L 19.1 17.0 L 18.2 21.6" />
+                        <!-- 우상단 가지 -->
+                        <path d="M 18.2 6.4 L 19.1 11.0 L 21.8 6.8" />
+                        <!-- 좌하단 가지 -->
+                        <path d="M 9.8 21.6 L 8.9 17.0 L 6.2 21.2" />
+                    </g>
+                    <!-- 중앙 6각 결정 코어 -->
+                    <polygon points="14,10.6 16.95,12.3 16.95,15.7 14,17.4 11.05,15.7 11.05,12.3"
+                             fill="url(#summerIceGlowIntroL)" stroke="url(#metallicSilverSnowIntroL)" stroke-width="1.35" stroke-linejoin="round" />
+                    <circle cx="14" cy="14" r="1.25" fill="#FFFFFF" />
                 </svg>
 
                 <p class="text-xs sm:text-sm font-serif italic tracking-[0.08em] text-primary-var">
                     Donde brilla el verano, permanece la calma
                 </p>
 
-                <!-- 메탈릭 실버 프레임 파란나비 (우) -->
-                <svg width="23" height="23" viewBox="0 0 28 28" aria-hidden="true" class="shrink-0 drop-shadow-[0_1px_1.5px_rgba(15,23,42,0.28)]">
+                <!-- 메탈릭 실버 프레임 + 아이스 블루 빛 6각 눈결정 (우) -->
+                <svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true" class="shrink-0 drop-shadow-[0_1px_1.5px_rgba(15,23,42,0.26)]">
                     <defs>
-                        <linearGradient id="metallicSilverFrameIntroR" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <radialGradient id="summerIceGlowIntroR" cx="42%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+                            <stop offset="45%" stop-color="#7DD3FC" stop-opacity="0.82" />
+                            <stop offset="100%" stop-color="#0284C7" stop-opacity="0.58" />
+                        </radialGradient>
+                        <linearGradient id="metallicSilverSnowIntroR" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#FFFFFF" />
                             <stop offset="28%" stop-color="#94A3B8" />
-                            <stop offset="52%" stop-color="#F8FAFC" />
-                            <stop offset="78%" stop-color="#475569" />
+                            <stop offset="54%" stop-color="#F8FAFC" />
+                            <stop offset="80%" stop-color="#475569" />
                             <stop offset="100%" stop-color="#1E293B" />
                         </linearGradient>
-                        <linearGradient id="blueButterflyUpperIntroR" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#F0F9FF" />
-                            <stop offset="48%" stop-color="#7DD3FC" />
-                            <stop offset="100%" stop-color="#2B5B84" />
-                        </linearGradient>
-                        <linearGradient id="blueButterflyLowerIntroR" x1="15%" y1="15%" x2="85%" y2="95%">
-                            <stop offset="0%" stop-color="#BAE6FD" />
-                            <stop offset="52%" stop-color="#3B78A8" />
-                            <stop offset="100%" stop-color="#1E3A5F" />
-                        </linearGradient>
                     </defs>
-                    <path d="M 13.8 11.4 C 10.4 4.8 2.8 4.4 2.8 10.4 C 2.8 14.0 7.4 15.0 13.8 13.3 Z"
-                          fill="url(#blueButterflyUpperIntroR)" stroke="url(#metallicSilverFrameIntroR)" stroke-width="2.1" stroke-linejoin="round" />
-                    <path d="M 14.2 11.4 C 17.6 4.8 25.2 4.4 25.2 10.4 C 25.2 14.0 20.6 15.0 14.2 13.3 Z"
-                          fill="url(#blueButterflyUpperIntroR)" stroke="url(#metallicSilverFrameIntroR)" stroke-width="2.1" stroke-linejoin="round" />
-                    <path d="M 13.8 13.7 C 8.2 14.5 5.1 18.0 7.0 21.5 C 8.7 24.4 12.6 22.0 13.9 15.9 Z"
-                          fill="url(#blueButterflyLowerIntroR)" stroke="url(#metallicSilverFrameIntroR)" stroke-width="2.1" stroke-linejoin="round" />
-                    <path d="M 14.2 13.7 C 19.8 14.5 22.9 18.0 21.0 21.5 C 19.3 24.4 15.4 22.0 14.1 15.9 Z"
-                          fill="url(#blueButterflyLowerIntroR)" stroke="url(#metallicSilverFrameIntroR)" stroke-width="2.1" stroke-linejoin="round" />
-                    <path d="M 12.2 11.8 L 5.6 9.3 M 15.8 11.8 L 22.4 9.3" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.9" />
-                    <path d="M 12.3 14.8 L 8.6 19.3 M 15.7 14.8 L 19.4 19.3" stroke="#F8FAFC" stroke-width="0.8" stroke-linecap="round" opacity="0.8" />
-                    <path d="M 13.2 8.6 Q 11.2 5.4 9.2 5.2" fill="none" stroke="url(#metallicSilverFrameIntroR)" stroke-width="1.25" stroke-linecap="round" />
-                    <path d="M 14.8 8.6 Q 16.8 5.4 18.8 5.2" fill="none" stroke="url(#metallicSilverFrameIntroR)" stroke-width="1.25" stroke-linecap="round" />
-                    <ellipse cx="14" cy="14" rx="1.35" ry="6.5" fill="url(#metallicSilverFrameIntroR)" stroke="#1E293B" stroke-width="0.7" />
-                    <line x1="13.65" y1="9" x2="13.65" y2="19" stroke="#FFFFFF" stroke-width="0.65" stroke-linecap="round" />
+                    <circle cx="14" cy="14" r="9.5" fill="url(#summerIceGlowIntroR)" />
+                    <g stroke="url(#metallicSilverSnowIntroR)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                        <line x1="14" y1="2.5" x2="14" y2="25.5" />
+                        <line x1="4.04" y1="8.25" x2="23.96" y2="19.75" />
+                        <line x1="23.96" y1="8.25" x2="4.04" y2="19.75" />
+                        <path d="M 11.4 5.5 L 14 8.2 L 16.6 5.5" />
+                        <path d="M 11.4 22.5 L 14 19.8 L 16.6 22.5" />
+                        <path d="M 6.2 6.8 L 8.9 11.0 L 9.8 6.4" />
+                        <path d="M 21.8 21.2 L 19.1 17.0 L 18.2 21.6" />
+                        <path d="M 18.2 6.4 L 19.1 11.0 L 21.8 6.8" />
+                        <path d="M 9.8 21.6 L 8.9 17.0 L 6.2 21.2" />
+                    </g>
+                    <polygon points="14,10.6 16.95,12.3 16.95,15.7 14,17.4 11.05,15.7 11.05,12.3"
+                             fill="url(#summerIceGlowIntroR)" stroke="url(#metallicSilverSnowIntroR)" stroke-width="1.35" stroke-linejoin="round" />
+                    <circle cx="14" cy="14" r="1.25" fill="#FFFFFF" />
                 </svg>
             </div>
 
@@ -765,40 +762,36 @@
         <div class="max-w-4xl w-full mx-auto px-3.5 sm:px-8 pt-3.5 sm:pt-6">
             <nav aria-label="아카이브 섹션 탭" class="flex items-center justify-between gap-1.5 sm:gap-2 -mb-[1px]">
                 <button type="button" onclick="reopenOpeningIntro()" title="인트로 보기" aria-label="인트로 보기" class="shrink-0 header-motif cursor-pointer p-0.5 rounded focus:outline-none">
-                    <svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true">
+                    <svg width="21" height="21" viewBox="0 0 28 28" aria-hidden="true">
                         <defs>
-                            <linearGradient id="metallicSilverFrameNavL" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <radialGradient id="summerIceGlowNavL" cx="42%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+                                <stop offset="45%" stop-color="#7DD3FC" stop-opacity="0.82" />
+                                <stop offset="100%" stop-color="#0284C7" stop-opacity="0.58" />
+                            </radialGradient>
+                            <linearGradient id="metallicSilverSnowNavL" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#FFFFFF" />
                                 <stop offset="28%" stop-color="#94A3B8" />
-                                <stop offset="52%" stop-color="#F8FAFC" />
-                                <stop offset="78%" stop-color="#475569" />
+                                <stop offset="54%" stop-color="#F8FAFC" />
+                                <stop offset="80%" stop-color="#475569" />
                                 <stop offset="100%" stop-color="#1E293B" />
                             </linearGradient>
-                            <linearGradient id="blueButterflyUpperNavL" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#F0F9FF" />
-                                <stop offset="48%" stop-color="#7DD3FC" />
-                                <stop offset="100%" stop-color="#2B5B84" />
-                            </linearGradient>
-                            <linearGradient id="blueButterflyLowerNavL" x1="15%" y1="15%" x2="85%" y2="95%">
-                                <stop offset="0%" stop-color="#BAE6FD" />
-                                <stop offset="52%" stop-color="#3B78A8" />
-                                <stop offset="100%" stop-color="#1E3A5F" />
-                            </linearGradient>
                         </defs>
-                        <path d="M 13.8 11.4 C 10.4 4.8 2.8 4.4 2.8 10.4 C 2.8 14.0 7.4 15.0 13.8 13.3 Z"
-                              fill="url(#blueButterflyUpperNavL)" stroke="url(#metallicSilverFrameNavL)" stroke-width="2.1" stroke-linejoin="round" />
-                        <path d="M 14.2 11.4 C 17.6 4.8 25.2 4.4 25.2 10.4 C 25.2 14.0 20.6 15.0 14.2 13.3 Z"
-                              fill="url(#blueButterflyUpperNavL)" stroke="url(#metallicSilverFrameNavL)" stroke-width="2.1" stroke-linejoin="round" />
-                        <path d="M 13.8 13.7 C 8.2 14.5 5.1 18.0 7.0 21.5 C 8.7 24.4 12.6 22.0 13.9 15.9 Z"
-                              fill="url(#blueButterflyLowerNavL)" stroke="url(#metallicSilverFrameNavL)" stroke-width="2.1" stroke-linejoin="round" />
-                        <path d="M 14.2 13.7 C 19.8 14.5 22.9 18.0 21.0 21.5 C 19.3 24.4 15.4 22.0 14.1 15.9 Z"
-                              fill="url(#blueButterflyLowerNavL)" stroke="url(#metallicSilverFrameNavL)" stroke-width="2.1" stroke-linejoin="round" />
-                        <path d="M 12.2 11.8 L 5.6 9.3 M 15.8 11.8 L 22.4 9.3" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.9" />
-                        <path d="M 12.3 14.8 L 8.6 19.3 M 15.7 14.8 L 19.4 19.3" stroke="#F8FAFC" stroke-width="0.8" stroke-linecap="round" opacity="0.8" />
-                        <path d="M 13.2 8.6 Q 11.2 5.4 9.2 5.2" fill="none" stroke="url(#metallicSilverFrameNavL)" stroke-width="1.25" stroke-linecap="round" />
-                        <path d="M 14.8 8.6 Q 16.8 5.4 18.8 5.2" fill="none" stroke="url(#metallicSilverFrameNavL)" stroke-width="1.25" stroke-linecap="round" />
-                        <ellipse cx="14" cy="14" rx="1.35" ry="6.5" fill="url(#metallicSilverFrameNavL)" stroke="#1E293B" stroke-width="0.7" />
-                        <line x1="13.65" y1="9" x2="13.65" y2="19" stroke="#FFFFFF" stroke-width="0.65" stroke-linecap="round" />
+                        <circle cx="14" cy="14" r="9.5" fill="url(#summerIceGlowNavL)" />
+                        <g stroke="url(#metallicSilverSnowNavL)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                            <line x1="14" y1="2.5" x2="14" y2="25.5" />
+                            <line x1="4.04" y1="8.25" x2="23.96" y2="19.75" />
+                            <line x1="23.96" y1="8.25" x2="4.04" y2="19.75" />
+                            <path d="M 11.4 5.5 L 14 8.2 L 16.6 5.5" />
+                            <path d="M 11.4 22.5 L 14 19.8 L 16.6 22.5" />
+                            <path d="M 6.2 6.8 L 8.9 11.0 L 9.8 6.4" />
+                            <path d="M 21.8 21.2 L 19.1 17.0 L 18.2 21.6" />
+                            <path d="M 18.2 6.4 L 19.1 11.0 L 21.8 6.8" />
+                            <path d="M 9.8 21.6 L 8.9 17.0 L 6.2 21.2" />
+                        </g>
+                        <polygon points="14,10.6 16.95,12.3 16.95,15.7 14,17.4 11.05,15.7 11.05,12.3"
+                                 fill="url(#summerIceGlowNavL)" stroke="url(#metallicSilverSnowNavL)" stroke-width="1.35" stroke-linejoin="round" />
+                        <circle cx="14" cy="14" r="1.25" fill="#FFFFFF" />
                     </svg>
                 </button>
                 <div id="tabScrollContainer" class="flex items-center overflow-x-auto no-scrollbar min-w-0 gap-0.5 sm:gap-2">
@@ -813,40 +806,36 @@
                     <button type="button" onclick="switchTab('messenger')" data-tab="messenger" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">메신저</button>
                 </div>
                 <button type="button" onclick="scrollToTopSmooth()" title="맨 위로 이동" aria-label="맨 위로 이동" class="shrink-0 header-motif cursor-pointer p-0.5 rounded focus:outline-none">
-                    <svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true">
+                    <svg width="21" height="21" viewBox="0 0 28 28" aria-hidden="true">
                         <defs>
-                            <linearGradient id="metallicSilverFrameNavR" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <radialGradient id="summerIceGlowNavR" cx="42%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+                                <stop offset="45%" stop-color="#7DD3FC" stop-opacity="0.82" />
+                                <stop offset="100%" stop-color="#0284C7" stop-opacity="0.58" />
+                            </radialGradient>
+                            <linearGradient id="metallicSilverSnowNavR" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#FFFFFF" />
                                 <stop offset="28%" stop-color="#94A3B8" />
-                                <stop offset="52%" stop-color="#F8FAFC" />
-                                <stop offset="78%" stop-color="#475569" />
+                                <stop offset="54%" stop-color="#F8FAFC" />
+                                <stop offset="80%" stop-color="#475569" />
                                 <stop offset="100%" stop-color="#1E293B" />
                             </linearGradient>
-                            <linearGradient id="blueButterflyUpperNavR" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#F0F9FF" />
-                                <stop offset="48%" stop-color="#7DD3FC" />
-                                <stop offset="100%" stop-color="#2B5B84" />
-                            </linearGradient>
-                            <linearGradient id="blueButterflyLowerNavR" x1="15%" y1="15%" x2="85%" y2="95%">
-                                <stop offset="0%" stop-color="#BAE6FD" />
-                                <stop offset="52%" stop-color="#3B78A8" />
-                                <stop offset="100%" stop-color="#1E3A5F" />
-                            </linearGradient>
                         </defs>
-                        <path d="M 13.8 11.4 C 10.4 4.8 2.8 4.4 2.8 10.4 C 2.8 14.0 7.4 15.0 13.8 13.3 Z"
-                              fill="url(#blueButterflyUpperNavR)" stroke="url(#metallicSilverFrameNavR)" stroke-width="2.1" stroke-linejoin="round" />
-                        <path d="M 14.2 11.4 C 17.6 4.8 25.2 4.4 25.2 10.4 C 25.2 14.0 20.6 15.0 14.2 13.3 Z"
-                              fill="url(#blueButterflyUpperNavR)" stroke="url(#metallicSilverFrameNavR)" stroke-width="2.1" stroke-linejoin="round" />
-                        <path d="M 13.8 13.7 C 8.2 14.5 5.1 18.0 7.0 21.5 C 8.7 24.4 12.6 22.0 13.9 15.9 Z"
-                              fill="url(#blueButterflyLowerNavR)" stroke="url(#metallicSilverFrameNavR)" stroke-width="2.1" stroke-linejoin="round" />
-                        <path d="M 14.2 13.7 C 19.8 14.5 22.9 18.0 21.0 21.5 C 19.3 24.4 15.4 22.0 14.1 15.9 Z"
-                              fill="url(#blueButterflyLowerNavR)" stroke="url(#metallicSilverFrameNavR)" stroke-width="2.1" stroke-linejoin="round" />
-                        <path d="M 12.2 11.8 L 5.6 9.3 M 15.8 11.8 L 22.4 9.3" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.9" />
-                        <path d="M 12.3 14.8 L 8.6 19.3 M 15.7 14.8 L 19.4 19.3" stroke="#F8FAFC" stroke-width="0.8" stroke-linecap="round" opacity="0.8" />
-                        <path d="M 13.2 8.6 Q 11.2 5.4 9.2 5.2" fill="none" stroke="url(#metallicSilverFrameNavR)" stroke-width="1.25" stroke-linecap="round" />
-                        <path d="M 14.8 8.6 Q 16.8 5.4 18.8 5.2" fill="none" stroke="url(#metallicSilverFrameNavR)" stroke-width="1.25" stroke-linecap="round" />
-                        <ellipse cx="14" cy="14" rx="1.35" ry="6.5" fill="url(#metallicSilverFrameNavR)" stroke="#1E293B" stroke-width="0.7" />
-                        <line x1="13.65" y1="9" x2="13.65" y2="19" stroke="#FFFFFF" stroke-width="0.65" stroke-linecap="round" />
+                        <circle cx="14" cy="14" r="9.5" fill="url(#summerIceGlowNavR)" />
+                        <g stroke="url(#metallicSilverSnowNavR)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                            <line x1="14" y1="2.5" x2="14" y2="25.5" />
+                            <line x1="4.04" y1="8.25" x2="23.96" y2="19.75" />
+                            <line x1="23.96" y1="8.25" x2="4.04" y2="19.75" />
+                            <path d="M 11.4 5.5 L 14 8.2 L 16.6 5.5" />
+                            <path d="M 11.4 22.5 L 14 19.8 L 16.6 22.5" />
+                            <path d="M 6.2 6.8 L 8.9 11.0 L 9.8 6.4" />
+                            <path d="M 21.8 21.2 L 19.1 17.0 L 18.2 21.6" />
+                            <path d="M 18.2 6.4 L 19.1 11.0 L 21.8 6.8" />
+                            <path d="M 9.8 21.6 L 8.9 17.0 L 6.2 21.2" />
+                        </g>
+                        <polygon points="14,10.6 16.95,12.3 16.95,15.7 14,17.4 11.05,15.7 11.05,12.3"
+                                 fill="url(#summerIceGlowNavR)" stroke="url(#metallicSilverSnowNavR)" stroke-width="1.35" stroke-linejoin="round" />
+                        <circle cx="14" cy="14" r="1.25" fill="#FFFFFF" />
                     </svg>
                 </button>
             </nav>
