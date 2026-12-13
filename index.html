@@ -502,12 +502,14 @@
         }
 
         .header-motif {
-            filter: drop-shadow(0 1px 1.5px rgba(15, 23, 42, 0.24));
+            font-size: 16px;
+            line-height: 1;
+            filter: drop-shadow(0 1px 2px rgba(56, 189, 248, 0.38));
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
         }
         .header-motif:hover {
-            transform: scale(1.12);
-            filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.72)) drop-shadow(0 1px 2px rgba(15, 23, 42, 0.35));
+            transform: scale(1.14);
+            filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.78));
         }
 
         .tab-btn {
@@ -622,86 +624,12 @@
     <!-- 1. 오프닝 시퀀스 -->
     <div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 select-none cursor-pointer" onclick="enterMainArchive(event)">
         <div class="max-w-md w-full flex flex-col items-center text-center">
-            <div class="flex items-center gap-2.5 mb-5 text-primary-var">
-                <!-- ❄️ 실루엣 + 메탈릭 실버 프레임 + 아이스 블루 여름빛 (좌) -->
-                <svg width="23" height="23" viewBox="0 0 32 32" aria-hidden="true" class="shrink-0 drop-shadow-[0_1px_1.5px_rgba(15,23,42,0.28)]">
-                    <defs>
-                        <radialGradient id="summerIceGlowIntroL" cx="42%" cy="35%" r="65%">
-                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
-                            <stop offset="48%" stop-color="#7DD3FC" stop-opacity="0.78" />
-                            <stop offset="100%" stop-color="#0284C7" stop-opacity="0.48" />
-                        </radialGradient>
-                        <linearGradient id="metallicSilverSnowIntroL" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="28%" stop-color="#94A3B8" />
-                            <stop offset="54%" stop-color="#F8FAFC" />
-                            <stop offset="80%" stop-color="#475569" />
-                            <stop offset="100%" stop-color="#1E293B" />
-                        </linearGradient>
-                        <g id="emojiSnowArmL">
-                            <!-- 주축 및 60도 곁가지 -->
-                            <line x1="16" y1="16" x2="16" y2="3.2" />
-                            <line x1="16" y1="7.2" x2="11.6" y2="4.2" />
-                            <line x1="16" y1="7.2" x2="20.4" y2="4.2" />
-                            <line x1="16" y1="10.8" x2="12.2" y2="8.2" />
-                            <line x1="16" y1="10.8" x2="19.8" y2="8.2" />
-                            <!-- 끝부분 포크(Y자 갈래) -->
-                            <path d="M 13.3 2.2 L 16 4.4 L 18.7 2.2" />
-                        </g>
-                    </defs>
-                    <circle cx="16" cy="16" r="10.5" fill="url(#summerIceGlowIntroL)" />
-                    <g stroke="url(#metallicSilverSnowIntroL)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                        <use href="#emojiSnowArmL" />
-                        <use href="#emojiSnowArmL" transform="rotate(60 16 16)" />
-                        <use href="#emojiSnowArmL" transform="rotate(120 16 16)" />
-                        <use href="#emojiSnowArmL" transform="rotate(180 16 16)" />
-                        <use href="#emojiSnowArmL" transform="rotate(240 16 16)" />
-                        <use href="#emojiSnowArmL" transform="rotate(300 16 16)" />
-                    </g>
-                    <polygon points="16,13.1 18.51,14.55 18.51,17.45 16,18.9 13.49,17.45 13.49,14.55"
-                             fill="url(#summerIceGlowIntroL)" stroke="url(#metallicSilverSnowIntroL)" stroke-width="1.2" stroke-linejoin="round" />
-                </svg>
-
+            <div class="flex items-center gap-2 mb-5 text-primary-var">
+                <span aria-hidden="true" class="text-base sm:text-lg leading-none select-none drop-shadow-[0_0_6px_rgba(56,189,248,0.45)]">❄️</span>
                 <p class="text-xs sm:text-sm font-serif italic tracking-[0.08em] text-primary-var">
                     Donde brilla el verano, permanece la calma
                 </p>
-
-                <!-- ❄️ 실루엣 + 메탈릭 실버 프레임 + 아이스 블루 여름빛 (우) -->
-                <svg width="23" height="23" viewBox="0 0 32 32" aria-hidden="true" class="shrink-0 drop-shadow-[0_1px_1.5px_rgba(15,23,42,0.28)]">
-                    <defs>
-                        <radialGradient id="summerIceGlowIntroR" cx="42%" cy="35%" r="65%">
-                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
-                            <stop offset="48%" stop-color="#7DD3FC" stop-opacity="0.78" />
-                            <stop offset="100%" stop-color="#0284C7" stop-opacity="0.48" />
-                        </radialGradient>
-                        <linearGradient id="metallicSilverSnowIntroR" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="28%" stop-color="#94A3B8" />
-                            <stop offset="54%" stop-color="#F8FAFC" />
-                            <stop offset="80%" stop-color="#475569" />
-                            <stop offset="100%" stop-color="#1E293B" />
-                        </linearGradient>
-                        <g id="emojiSnowArmR">
-                            <line x1="16" y1="16" x2="16" y2="3.2" />
-                            <line x1="16" y1="7.2" x2="11.6" y2="4.2" />
-                            <line x1="16" y1="7.2" x2="20.4" y2="4.2" />
-                            <line x1="16" y1="10.8" x2="12.2" y2="8.2" />
-                            <line x1="16" y1="10.8" x2="19.8" y2="8.2" />
-                            <path d="M 13.3 2.2 L 16 4.4 L 18.7 2.2" />
-                        </g>
-                    </defs>
-                    <circle cx="16" cy="16" r="10.5" fill="url(#summerIceGlowIntroR)" />
-                    <g stroke="url(#metallicSilverSnowIntroR)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                        <use href="#emojiSnowArmR" />
-                        <use href="#emojiSnowArmR" transform="rotate(60 16 16)" />
-                        <use href="#emojiSnowArmR" transform="rotate(120 16 16)" />
-                        <use href="#emojiSnowArmR" transform="rotate(180 16 16)" />
-                        <use href="#emojiSnowArmR" transform="rotate(240 16 16)" />
-                        <use href="#emojiSnowArmR" transform="rotate(300 16 16)" />
-                    </g>
-                    <polygon points="16,13.1 18.51,14.55 18.51,17.45 16,18.9 13.49,17.45 13.49,14.55"
-                             fill="url(#summerIceGlowIntroR)" stroke="url(#metallicSilverSnowIntroR)" stroke-width="1.2" stroke-linejoin="round" />
-                </svg>
+                <span aria-hidden="true" class="text-base sm:text-lg leading-none select-none drop-shadow-[0_0_6px_rgba(56,189,248,0.45)]">❄️</span>
             </div>
 
             <div class="relative w-full max-w-[300px] sm:max-w-[360px] h-[125px] sm:h-[145px] flex items-center justify-center mb-4 sm:mb-5">
@@ -762,43 +690,7 @@
     <div class="sticky top-0 z-30 sticky-header border-b border-var">
         <div class="max-w-4xl w-full mx-auto px-3.5 sm:px-8 pt-3.5 sm:pt-6">
             <nav aria-label="아카이브 섹션 탭" class="flex items-center justify-between gap-1.5 sm:gap-2 -mb-[1px]">
-                <button type="button" onclick="reopenOpeningIntro()" title="인트로 보기" aria-label="인트로 보기" class="shrink-0 header-motif cursor-pointer p-0.5 rounded focus:outline-none">
-                    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
-                        <defs>
-                            <radialGradient id="summerIceGlowNavL" cx="42%" cy="35%" r="65%">
-                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
-                                <stop offset="48%" stop-color="#7DD3FC" stop-opacity="0.78" />
-                                <stop offset="100%" stop-color="#0284C7" stop-opacity="0.48" />
-                            </radialGradient>
-                            <linearGradient id="metallicSilverSnowNavL" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#FFFFFF" />
-                                <stop offset="28%" stop-color="#94A3B8" />
-                                <stop offset="54%" stop-color="#F8FAFC" />
-                                <stop offset="80%" stop-color="#475569" />
-                                <stop offset="100%" stop-color="#1E293B" />
-                            </linearGradient>
-                            <g id="emojiSnowArmNavL">
-                                <line x1="16" y1="16" x2="16" y2="3.2" />
-                                <line x1="16" y1="7.2" x2="11.6" y2="4.2" />
-                                <line x1="16" y1="7.2" x2="20.4" y2="4.2" />
-                                <line x1="16" y1="10.8" x2="12.2" y2="8.2" />
-                                <line x1="16" y1="10.8" x2="19.8" y2="8.2" />
-                                <path d="M 13.3 2.2 L 16 4.4 L 18.7 2.2" />
-                            </g>
-                        </defs>
-                        <circle cx="16" cy="16" r="10.5" fill="url(#summerIceGlowNavL)" />
-                        <g stroke="url(#metallicSilverSnowNavL)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                            <use href="#emojiSnowArmNavL" />
-                            <use href="#emojiSnowArmNavL" transform="rotate(60 16 16)" />
-                            <use href="#emojiSnowArmNavL" transform="rotate(120 16 16)" />
-                            <use href="#emojiSnowArmNavL" transform="rotate(180 16 16)" />
-                            <use href="#emojiSnowArmNavL" transform="rotate(240 16 16)" />
-                            <use href="#emojiSnowArmNavL" transform="rotate(300 16 16)" />
-                        </g>
-                        <polygon points="16,13.1 18.51,14.55 18.51,17.45 16,18.9 13.49,17.45 13.49,14.55"
-                                 fill="url(#summerIceGlowNavL)" stroke="url(#metallicSilverSnowNavL)" stroke-width="1.2" stroke-linejoin="round" />
-                    </svg>
-                </button>
+                <button type="button" onclick="reopenOpeningIntro()" title="인트로 보기" aria-label="인트로 보기" class="shrink-0 header-motif cursor-pointer p-1 rounded focus:outline-none">❄️</button>
                 <div id="tabScrollContainer" class="flex items-center overflow-x-auto no-scrollbar min-w-0 gap-0.5 sm:gap-2">
                     <button type="button" onclick="switchTab('profile')" data-tab="profile" class="tab-btn active px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">프로필</button>
                     <button type="button" onclick="switchTab('narrative')" data-tab="narrative" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">서사</button>
@@ -810,43 +702,7 @@
                     <button type="button" onclick="switchTab('music')" data-tab="music" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">음악</button>
                     <button type="button" onclick="switchTab('messenger')" data-tab="messenger" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">메신저</button>
                 </div>
-                <button type="button" onclick="scrollToTopSmooth()" title="맨 위로 이동" aria-label="맨 위로 이동" class="shrink-0 header-motif cursor-pointer p-0.5 rounded focus:outline-none">
-                    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
-                        <defs>
-                            <radialGradient id="summerIceGlowNavR" cx="42%" cy="35%" r="65%">
-                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
-                                <stop offset="48%" stop-color="#7DD3FC" stop-opacity="0.78" />
-                                <stop offset="100%" stop-color="#0284C7" stop-opacity="0.48" />
-                            </radialGradient>
-                            <linearGradient id="metallicSilverSnowNavR" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#FFFFFF" />
-                                <stop offset="28%" stop-color="#94A3B8" />
-                                <stop offset="54%" stop-color="#F8FAFC" />
-                                <stop offset="80%" stop-color="#475569" />
-                                <stop offset="100%" stop-color="#1E293B" />
-                            </linearGradient>
-                            <g id="emojiSnowArmNavR">
-                                <line x1="16" y1="16" x2="16" y2="3.2" />
-                                <line x1="16" y1="7.2" x2="11.6" y2="4.2" />
-                                <line x1="16" y1="7.2" x2="20.4" y2="4.2" />
-                                <line x1="16" y1="10.8" x2="12.2" y2="8.2" />
-                                <line x1="16" y1="10.8" x2="19.8" y2="8.2" />
-                                <path d="M 13.3 2.2 L 16 4.4 L 18.7 2.2" />
-                            </g>
-                        </defs>
-                        <circle cx="16" cy="16" r="10.5" fill="url(#summerIceGlowNavR)" />
-                        <g stroke="url(#metallicSilverSnowNavR)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                            <use href="#emojiSnowArmNavR" />
-                            <use href="#emojiSnowArmNavR" transform="rotate(60 16 16)" />
-                            <use href="#emojiSnowArmNavR" transform="rotate(120 16 16)" />
-                            <use href="#emojiSnowArmNavR" transform="rotate(180 16 16)" />
-                            <use href="#emojiSnowArmNavR" transform="rotate(240 16 16)" />
-                            <use href="#emojiSnowArmNavR" transform="rotate(300 16 16)" />
-                        </g>
-                        <polygon points="16,13.1 18.51,14.55 18.51,17.45 16,18.9 13.49,17.45 13.49,14.55"
-                                 fill="url(#summerIceGlowNavR)" stroke="url(#metallicSilverSnowNavR)" stroke-width="1.2" stroke-linejoin="round" />
-                    </svg>
-                </button>
+                <button type="button" onclick="scrollToTopSmooth()" title="맨 위로 이동" aria-label="맨 위로 이동" class="shrink-0 header-motif cursor-pointer p-1 rounded focus:outline-none">❄️</button>
             </nav>
         </div>
     </div>
