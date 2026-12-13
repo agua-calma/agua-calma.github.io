@@ -40,6 +40,9 @@
             --text-muted: #69707D;
             --border-line: rgba(154, 160, 172, 0.52);
             --accent-silver: #23272E;
+            --accent-sheer-blue: #5B86A8;
+            --accent-sheer-blue-soft: rgba(148, 188, 222, 0.22);
+            --accent-sheer-blue-border: rgba(126, 168, 204, 0.52);
             --tag-bg: linear-gradient(135deg,
                 #DCDFE4 0%,
                 #ECEEF1 44%,
@@ -52,7 +55,7 @@
                            inset 0 1px 0 rgba(255, 255, 255, 0.94),
                            inset 0 -1px 0 rgba(140, 146, 158, 0.28);
             --shadow-card-hover: 0 18px 34px -14px rgba(26, 28, 32, 0.17),
-                                 0 6px 14px -5px rgba(45, 50, 58, 0.12),
+                                 0 6px 14px -5px rgba(91, 134, 168, 0.14),
                                  inset 0 1px 0 #FFFFFF,
                                  inset 0 -1px 0 rgba(120, 126, 138, 0.36);
         }
@@ -167,12 +170,12 @@
         }
 
         .record-card:hover {
-            border-color: #878E9C;
+            border-color: var(--accent-sheer-blue-border);
             box-shadow: var(--shadow-card-hover);
         }
 
         .record-card.is-open {
-            border-color: #878E9C;
+            border-color: var(--accent-sheer-blue-border);
         }
 
         .record-card-header {
@@ -183,7 +186,7 @@
         }
 
         .record-card-header:hover {
-            background-color: rgba(255, 255, 255, 0.5);
+            background-color: rgba(255, 255, 255, 0.52);
         }
 
         .record-chevron {
@@ -236,12 +239,12 @@
 
         .rel-mini-card:hover {
             transform: translateY(-2px);
-            border-color: #878E9C;
+            border-color: var(--accent-sheer-blue-border);
             box-shadow: var(--shadow-card-hover);
         }
 
         .rel-mini-card.is-open {
-            border-color: #878E9C;
+            border-color: var(--accent-sheer-blue-border);
         }
 
         .rel-mini-header {
@@ -303,7 +306,7 @@
 
         .narrative-period-pill {
             background: linear-gradient(135deg, #E2E5EA 0%, #F4F5F7 54%, #D2D6DC 100%);
-            border: 1px solid #969EA9;
+            border: 1px solid rgba(126, 168, 204, 0.56);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
         }
 
@@ -395,14 +398,14 @@
 
         .music-track-row:hover {
             background: linear-gradient(135deg, #F9FAFB 0%, #E5E7EB 100%);
-            border-color: #878E9C;
+            border-color: var(--accent-sheer-blue-border);
             padding-left: 1.15rem;
         }
 
         .music-track-row.is-selected {
-            background: linear-gradient(135deg, #FFFFFF 0%, #F3F4F6 65%, #E2E5EA 100%);
-            border-color: #2B2F36;
-            box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px -4px rgba(26, 28, 32, 0.18);
+            background: linear-gradient(135deg, #FFFFFF 0%, rgba(235, 244, 251, 0.82) 65%, #E4E7EC 100%);
+            border-color: rgba(112, 156, 194, 0.72);
+            box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px -4px rgba(112, 156, 194, 0.22);
         }
 
         .ice-module {
@@ -441,7 +444,7 @@
 
         .ice-sub-node:hover {
             transform: translateY(-1px);
-            border-color: #878E9C;
+            border-color: var(--accent-sheer-blue-border);
             box-shadow: 0 6px 14px -6px rgba(26, 28, 32, 0.12), inset 0 1px 0 #FFFFFF;
         }
 
@@ -477,6 +480,7 @@
         .text-secondary-var { color: var(--text-secondary); }
         .text-muted-var { color: var(--text-muted); }
         .text-accent-var { color: var(--accent-silver); }
+        .text-sheer-blue { color: var(--accent-sheer-blue); }
         .border-var { border-color: var(--border-line); }
 
         .tag-badge {
@@ -524,8 +528,8 @@
             bottom: -1px;
             left: 50%;
             right: 50%;
-            height: 2.5px;
-            background: linear-gradient(90deg, #B8BEC8 0%, #2B2F36 50%, #B8BEC8 100%);
+            height: 2px;
+            background: linear-gradient(90deg, rgba(164, 200, 230, 0.25) 0%, rgba(126, 168, 204, 0.78) 50%, rgba(164, 200, 230, 0.25) 100%);
             opacity: 0;
             transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                         right 0.3s cubic-bezier(0.22, 1, 0.36, 1),
@@ -700,7 +704,7 @@
             <div class="ice-module rounded-2xl sm:rounded-3xl p-4 sm:p-8">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                     <div>
-                        <p class="text-xs sm:text-sm font-serif italic text-accent-var tracking-wider mb-0.5">
+                        <p class="text-xs sm:text-sm font-serif italic text-sheer-blue tracking-wider mb-0.5">
                             En la calma está la fuerza.
                         </p>
                         <h1 class="font-serif text-xl sm:text-3xl font-bold text-primary-var tracking-tight">
@@ -741,7 +745,7 @@
                 <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
                         class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-accent-var shrink-0">어린 시절</span>
+                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">어린 시절</span>
                         <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">여름의 시작과 빙결 능력</h3>
                     </div>
                     <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
@@ -761,7 +765,7 @@
                 <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
                         class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-accent-var shrink-0">중3 봄~가을</span>
+                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">중3 봄~가을</span>
                         <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">친구와의 일화</h3>
                     </div>
                     <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
@@ -781,7 +785,7 @@
                 <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
                         class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-accent-var shrink-0">고교~대학</span>
+                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">고교~대학</span>
                         <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">심리학과 철학, 의대 진학</h3>
                     </div>
                     <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
@@ -801,7 +805,7 @@
                 <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
                         class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-accent-var shrink-0">22살</span>
+                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">22살</span>
                         <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">물살을 막아내다</h3>
                     </div>
                     <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
@@ -821,7 +825,7 @@
                 <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
                         class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-accent-var shrink-0">24살</span>
+                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">24살</span>
                         <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">창연의 호위가 되다</h3>
                     </div>
                     <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
@@ -841,7 +845,7 @@
                 <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
                         class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-accent-var shrink-0">28살</span>
+                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">28살</span>
                         <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">정신의학자가 되다</h3>
                     </div>
                     <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
@@ -940,15 +944,15 @@
         <section id="panel-ability" class="tab-panel space-y-4 sm:space-y-6">
             <div class="ice-module rounded-2xl p-4 sm:p-7 space-y-4 sm:space-y-5">
                 <div class="grid grid-cols-2 gap-3 sm:gap-4">
-                    <div class="ice-sub-node rounded-2xl p-3.5 sm:p-5 border-l-4" style="border-left-color: #2B2F36;">
+                    <div class="ice-sub-node rounded-2xl p-3.5 sm:p-5 border-l-4" style="border-left-color: rgba(112, 156, 194, 0.72);">
                         <div class="text-xs font-mono text-muted-var uppercase mb-1">능력</div>
                         <div class="font-serif text-base sm:text-xl font-bold text-primary-var flex items-center gap-1.5 sm:gap-2">
-                            <i data-lucide="snowflake" class="w-4 h-4 sm:w-5 sm:h-5 text-accent-var shrink-0"></i>
+                            <i data-lucide="snowflake" class="w-4 h-4 sm:w-5 sm:h-5 text-sheer-blue shrink-0"></i>
                             <span>빙결</span>
                         </div>
                     </div>
 
-                    <div class="ice-sub-node rounded-2xl p-3.5 sm:p-5 border-l-4" style="border-left-color: #969EA9;">
+                    <div class="ice-sub-node rounded-2xl p-3.5 sm:p-5 border-l-4" style="border-left-color: rgba(126, 168, 204, 0.45);">
                         <div class="text-xs font-mono text-muted-var uppercase mb-1">계열</div>
                         <div class="font-serif text-base sm:text-xl font-bold text-primary-var">
                             제류계
@@ -957,7 +961,7 @@
                 </div>
 
                 <div class="ice-sub-node rounded-2xl p-3.5 sm:p-5">
-                    <div class="text-xs font-mono font-semibold text-accent-var uppercase tracking-wider mb-1">
+                    <div class="text-xs font-mono font-semibold text-sheer-blue uppercase tracking-wider mb-1">
                         능력 설명
                     </div>
                     <p class="text-[13.5px] sm:text-base text-primary-var font-medium leading-[1.72] sm:leading-[1.78]">
@@ -1000,7 +1004,7 @@
             </div>
 
             <div class="grid grid-cols-2 gap-3 sm:gap-6">
-                <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="border-left-color: #2B2F36;">
+                <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="border-left-color: rgba(112, 156, 194, 0.72);">
                     <span class="font-serif text-sm sm:text-base font-bold tracking-tight text-primary-var">
                         정박이: 낡은 은제 만년필
                     </span>
@@ -1028,9 +1032,9 @@
                                 <stop offset="100%" stop-color="#878E9C" />
                             </linearGradient>
                             <linearGradient id="openPenTrimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#E5E7EB" />
-                                <stop offset="55%" stop-color="#4B5563" />
-                                <stop offset="100%" stop-color="#1F2937" />
+                                <stop offset="0%" stop-color="rgba(148, 188, 222, 0.85)" />
+                                <stop offset="55%" stop-color="#5B86A8" />
+                                <stop offset="100%" stop-color="#6B7280" />
                             </linearGradient>
                         </defs>
 
@@ -1068,7 +1072,7 @@
                     </svg>
                 </div>
 
-                <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 space-y-1.5" style="border-left-color: #2B2F36;">
+                <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 space-y-1.5" style="border-left-color: rgba(112, 156, 194, 0.72);">
                     <span class="font-serif text-sm sm:text-base font-bold tracking-tight text-primary-var block">
                         첫 도생 계기
                     </span>
@@ -1088,23 +1092,23 @@
                         <div class="absolute top-[5px] left-0 right-0 h-[2px] bg-[#969EA9]/45"></div>
                         <div class="grid grid-cols-4 gap-3.5 sm:gap-4">
                             <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#2B2F36] ring-4 ring-[#EAECEF]"></span>
-                                <div class="text-xs sm:text-sm font-mono font-bold text-accent-var mb-1">1849</div>
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#6B95B8] ring-4 ring-[#EAECEF]"></span>
+                                <div class="text-xs sm:text-sm font-mono font-bold text-sheer-blue mb-1">1849</div>
                                 <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">캐나다 온타리오주 출생.</p>
                             </div>
                             <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#2B2F36] ring-4 ring-[#EAECEF]"></span>
-                                <div class="text-xs sm:text-sm font-mono font-bold text-accent-var mb-1">1872</div>
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#6B95B8] ring-4 ring-[#EAECEF]"></span>
+                                <div class="text-xs sm:text-sm font-mono font-bold text-sheer-blue mb-1">1872</div>
                                 <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">맥길 대학교 의과대학 졸업 후 의학자·교육자로 활동 시작.</p>
                             </div>
                             <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#2B2F36] ring-4 ring-[#EAECEF]"></span>
-                                <div class="text-xs sm:text-sm font-mono font-bold text-accent-var mb-1">1889 – 1905</div>
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#6B95B8] ring-4 ring-[#EAECEF]"></span>
+                                <div class="text-xs sm:text-sm font-mono font-bold text-sheer-blue mb-1">1889 – 1905</div>
                                 <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">존스 홉킨스 병원·의과대학과 옥스퍼드 대학교에서 병상 임상 교육을 정착시킴.</p>
                             </div>
                             <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#2B2F36] ring-4 ring-[#EAECEF]"></span>
-                                <div class="text-xs sm:text-sm font-mono font-bold text-accent-var mb-1">1919</div>
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#6B95B8] ring-4 ring-[#EAECEF]"></span>
+                                <div class="text-xs sm:text-sm font-mono font-bold text-sheer-blue mb-1">1919</div>
                                 <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">영국 옥스퍼드에서 별세.</p>
                             </div>
                         </div>
@@ -1116,7 +1120,7 @@
             <div class="ice-module rounded-2xl p-4 sm:p-7">
                 <div class="flex items-center justify-between border-b border-var pb-2.5 mb-3.5 sm:mb-4">
                     <h3 onclick="collapseRecordModule(event, this)" title="클릭하면 열린 카드를 모두 닫습니다"
-                        class="font-serif text-sm sm:text-lg font-bold text-primary-var cursor-pointer hover:text-accent-var transition-colors select-none">
+                        class="font-serif text-sm sm:text-lg font-bold text-primary-var cursor-pointer hover:text-sheer-blue transition-colors select-none">
                         도생 연대기 (1884 – 1919)
                     </h3>
                 </div>
@@ -1126,7 +1130,7 @@
                         <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
                                 class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                             <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-accent-var shrink-0">1884 - 1889</span>
+                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1884 - 1889</span>
                                 <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">존스 홉킨스 병원 개원</h4>
                             </div>
                             <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
@@ -1146,7 +1150,7 @@
                         <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
                                 class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                             <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-accent-var shrink-0">1892</span>
+                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1892</span>
                                 <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">『내과학의 원리와 실제』 초판 출간</h4>
                             </div>
                             <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
@@ -1166,7 +1170,7 @@
                         <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
                                 class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                             <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-accent-var shrink-0">1893</span>
+                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1893</span>
                                 <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">존스 홉킨스 의과대학 개교</h4>
                             </div>
                             <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
@@ -1186,7 +1190,7 @@
                         <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
                                 class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                             <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-accent-var shrink-0">1898</span>
+                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1898</span>
                                 <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">왕립 학회 회원 선출</h4>
                             </div>
                             <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
@@ -1206,7 +1210,7 @@
                         <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
                                 class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                             <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-accent-var shrink-0">1905</span>
+                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1905</span>
                                 <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">옥스퍼드 대학교 왕립 석좌교수 부임</h4>
                             </div>
                             <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
@@ -1226,7 +1230,7 @@
                         <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
                                 class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                             <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-accent-var shrink-0">1911 - 1919</span>
+                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1911 - 1919</span>
                                 <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">준 남작 작위 수여와 영원한 안식</h4>
                             </div>
                             <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
@@ -1360,19 +1364,19 @@
                     <a href="https://www.postype.com/@sorbet-i73k" target="_blank" rel="noopener noreferrer"
                        class="ice-sub-node corner-bracket rounded-2xl p-3 sm:p-5 flex items-center justify-between gap-2 sm:gap-4 hover:shadow-md transition-all group">
                         <h3 class="font-serif text-[13px] sm:text-base font-bold text-primary-var truncate">포스타입</h3>
-                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-var group-hover:text-accent-var group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"></i>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-var group-hover:text-sheer-blue group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"></i>
                     </a>
 
                     <a href="https://curious.quizby.me/5waNUS/m" target="_blank" rel="noopener noreferrer"
                        class="ice-sub-node corner-bracket rounded-2xl p-3 sm:p-5 flex items-center justify-between gap-2 sm:gap-4 hover:shadow-md transition-all group">
                         <h3 class="font-serif text-[13px] sm:text-base font-bold text-primary-var truncate">사담</h3>
-                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-var group-hover:text-accent-var group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"></i>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-var group-hover:text-sheer-blue group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"></i>
                     </a>
 
                     <a href="https://curious.quizby.me/AYx89E/m" target="_blank" rel="noopener noreferrer"
                        class="ice-sub-node corner-bracket rounded-2xl p-3 sm:p-5 flex items-center justify-between gap-2 sm:gap-4 hover:shadow-md transition-all group">
                         <h3 class="font-serif text-[13px] sm:text-base font-bold text-primary-var truncate">과몰입</h3>
-                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-var group-hover:text-accent-var group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"></i>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-var group-hover:text-sheer-blue group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"></i>
                     </a>
                 </div>
             </div>
