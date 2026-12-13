@@ -622,44 +622,60 @@
     <div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 select-none cursor-pointer" onclick="enterMainArchive(event)">
         <div class="max-w-md w-full flex flex-col items-center text-center">
             <div class="flex items-center gap-2.5 mb-5 text-primary-var">
-                <!-- 실버 테두리 아이스 블루 하트 (좌) -->
+                <!-- 실버 테두리 아이스 블루 다이아몬드 (좌) -->
                 <svg width="18" height="18" viewBox="0 0 28 28" aria-hidden="true" class="shrink-0">
                     <defs>
-                        <linearGradient id="iceHeartGradIntroL" x1="20%" y1="12%" x2="85%" y2="92%">
-                            <stop offset="0%" stop-color="#F0F9FF" />
-                            <stop offset="48%" stop-color="#89C4F4" />
-                            <stop offset="100%" stop-color="#3B78A8" />
-                        </linearGradient>
-                        <linearGradient id="silverRimIntroL" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <linearGradient id="iceDiamondCrownIntroL" x1="15%" y1="10%" x2="85%" y2="90%">
                             <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="50%" stop-color="#94A3B8" />
+                            <stop offset="55%" stop-color="#A8D5FA" />
+                            <stop offset="100%" stop-color="#5B9BD5" />
+                        </linearGradient>
+                        <linearGradient id="iceDiamondPavilionIntroL" x1="20%" y1="10%" x2="80%" y2="95%">
+                            <stop offset="0%" stop-color="#89C4F4" />
+                            <stop offset="60%" stop-color="#4A86B8" />
+                            <stop offset="100%" stop-color="#2B5B84" />
+                        </linearGradient>
+                        <linearGradient id="silverDiamondRimIntroL" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF" />
+                            <stop offset="52%" stop-color="#94A3B8" />
                             <stop offset="100%" stop-color="#475569" />
                         </linearGradient>
                     </defs>
-                    <path d="M 14 24.4 C 14 24.4 4.2 17.9 4.2 10.6 C 4.2 7.1 6.9 4.6 10.1 4.6 C 12.1 4.6 13.4 5.7 14 7.1 C 14.6 5.7 15.9 4.6 17.9 4.6 C 21.1 4.6 23.8 7.1 23.8 10.6 C 23.8 17.9 14 24.4 14 24.4 Z"
-                          fill="url(#iceHeartGradIntroL)" stroke="url(#silverRimIntroL)" stroke-width="1.65" stroke-linejoin="round" />
-                    <path d="M 7.6 9.1 C 8.3 7.7 9.6 7.1 10.9 7.3" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" opacity="0.92" />
+                    <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 14,24.2 3.4,11.6"
+                             fill="url(#iceDiamondPavilionIntroL)" stroke="url(#silverDiamondRimIntroL)" stroke-width="1.55" stroke-linejoin="round" />
+                    <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 3.4,11.6"
+                             fill="url(#iceDiamondCrownIntroL)" stroke="url(#silverDiamondRimIntroL)" stroke-width="1.15" stroke-linejoin="round" />
+                    <polyline points="8.2,5.5 10.6,11.6 14,24.2" fill="none" stroke="#FFFFFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.82" />
+                    <polyline points="19.8,5.5 17.4,11.6 14,24.2" fill="none" stroke="#DCEEFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.72" />
                 </svg>
                 <p class="text-xs sm:text-sm font-serif italic tracking-[0.08em] text-primary-var">
                     Donde brilla el verano, permanece la calma
                 </p>
-                <!-- 실버 테두리 아이스 블루 하트 (우) -->
+                <!-- 실버 테두리 아이스 블루 다이아몬드 (우) -->
                 <svg width="18" height="18" viewBox="0 0 28 28" aria-hidden="true" class="shrink-0">
                     <defs>
-                        <linearGradient id="iceHeartGradIntroR" x1="20%" y1="12%" x2="85%" y2="92%">
-                            <stop offset="0%" stop-color="#F0F9FF" />
-                            <stop offset="48%" stop-color="#89C4F4" />
-                            <stop offset="100%" stop-color="#3B78A8" />
-                        </linearGradient>
-                        <linearGradient id="silverRimIntroR" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <linearGradient id="iceDiamondCrownIntroR" x1="15%" y1="10%" x2="85%" y2="90%">
                             <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="50%" stop-color="#94A3B8" />
+                            <stop offset="55%" stop-color="#A8D5FA" />
+                            <stop offset="100%" stop-color="#5B9BD5" />
+                        </linearGradient>
+                        <linearGradient id="iceDiamondPavilionIntroR" x1="20%" y1="10%" x2="80%" y2="95%">
+                            <stop offset="0%" stop-color="#89C4F4" />
+                            <stop offset="60%" stop-color="#4A86B8" />
+                            <stop offset="100%" stop-color="#2B5B84" />
+                        </linearGradient>
+                        <linearGradient id="silverDiamondRimIntroR" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF" />
+                            <stop offset="52%" stop-color="#94A3B8" />
                             <stop offset="100%" stop-color="#475569" />
                         </linearGradient>
                     </defs>
-                    <path d="M 14 24.4 C 14 24.4 4.2 17.9 4.2 10.6 C 4.2 7.1 6.9 4.6 10.1 4.6 C 12.1 4.6 13.4 5.7 14 7.1 C 14.6 5.7 15.9 4.6 17.9 4.6 C 21.1 4.6 23.8 7.1 23.8 10.6 C 23.8 17.9 14 24.4 14 24.4 Z"
-                          fill="url(#iceHeartGradIntroR)" stroke="url(#silverRimIntroR)" stroke-width="1.65" stroke-linejoin="round" />
-                    <path d="M 7.6 9.1 C 8.3 7.7 9.6 7.1 10.9 7.3" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" opacity="0.92" />
+                    <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 14,24.2 3.4,11.6"
+                             fill="url(#iceDiamondPavilionIntroR)" stroke="url(#silverDiamondRimIntroR)" stroke-width="1.55" stroke-linejoin="round" />
+                    <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 3.4,11.6"
+                             fill="url(#iceDiamondCrownIntroR)" stroke="url(#silverDiamondRimIntroR)" stroke-width="1.15" stroke-linejoin="round" />
+                    <polyline points="8.2,5.5 10.6,11.6 14,24.2" fill="none" stroke="#FFFFFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.82" />
+                    <polyline points="19.8,5.5 17.4,11.6 14,24.2" fill="none" stroke="#DCEEFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.72" />
                 </svg>
             </div>
 
@@ -724,20 +740,28 @@
                 <button type="button" onclick="reopenOpeningIntro()" title="인트로 보기" aria-label="인트로 보기" class="shrink-0 header-motif cursor-pointer p-0.5 rounded focus:outline-none">
                     <svg width="17" height="17" viewBox="0 0 28 28" aria-hidden="true">
                         <defs>
-                            <linearGradient id="iceHeartGradNavL" x1="20%" y1="12%" x2="85%" y2="92%">
-                                <stop offset="0%" stop-color="#F0F9FF" />
-                                <stop offset="48%" stop-color="#89C4F4" />
-                                <stop offset="100%" stop-color="#3B78A8" />
-                            </linearGradient>
-                            <linearGradient id="silverRimNavL" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <linearGradient id="iceDiamondCrownNavL" x1="15%" y1="10%" x2="85%" y2="90%">
                                 <stop offset="0%" stop-color="#FFFFFF" />
-                                <stop offset="50%" stop-color="#94A3B8" />
+                                <stop offset="55%" stop-color="#A8D5FA" />
+                                <stop offset="100%" stop-color="#5B9BD5" />
+                            </linearGradient>
+                            <linearGradient id="iceDiamondPavilionNavL" x1="20%" y1="10%" x2="80%" y2="95%">
+                                <stop offset="0%" stop-color="#89C4F4" />
+                                <stop offset="60%" stop-color="#4A86B8" />
+                                <stop offset="100%" stop-color="#2B5B84" />
+                            </linearGradient>
+                            <linearGradient id="silverDiamondRimNavL" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFFFF" />
+                                <stop offset="52%" stop-color="#94A3B8" />
                                 <stop offset="100%" stop-color="#475569" />
                             </linearGradient>
                         </defs>
-                        <path d="M 14 24.4 C 14 24.4 4.2 17.9 4.2 10.6 C 4.2 7.1 6.9 4.6 10.1 4.6 C 12.1 4.6 13.4 5.7 14 7.1 C 14.6 5.7 15.9 4.6 17.9 4.6 C 21.1 4.6 23.8 7.1 23.8 10.6 C 23.8 17.9 14 24.4 14 24.4 Z"
-                              fill="url(#iceHeartGradNavL)" stroke="url(#silverRimNavL)" stroke-width="1.65" stroke-linejoin="round" />
-                        <path d="M 7.6 9.1 C 8.3 7.7 9.6 7.1 10.9 7.3" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" opacity="0.92" />
+                        <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 14,24.2 3.4,11.6"
+                                 fill="url(#iceDiamondPavilionNavL)" stroke="url(#silverDiamondRimNavL)" stroke-width="1.55" stroke-linejoin="round" />
+                        <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 3.4,11.6"
+                                 fill="url(#iceDiamondCrownNavL)" stroke="url(#silverDiamondRimNavL)" stroke-width="1.15" stroke-linejoin="round" />
+                        <polyline points="8.2,5.5 10.6,11.6 14,24.2" fill="none" stroke="#FFFFFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.82" />
+                        <polyline points="19.8,5.5 17.4,11.6 14,24.2" fill="none" stroke="#DCEEFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.72" />
                     </svg>
                 </button>
                 <div id="tabScrollContainer" class="flex items-center overflow-x-auto no-scrollbar min-w-0 gap-0.5 sm:gap-2">
@@ -754,20 +778,28 @@
                 <button type="button" onclick="scrollToTopSmooth()" title="맨 위로 이동" aria-label="맨 위로 이동" class="shrink-0 header-motif cursor-pointer p-0.5 rounded focus:outline-none">
                     <svg width="17" height="17" viewBox="0 0 28 28" aria-hidden="true">
                         <defs>
-                            <linearGradient id="iceHeartGradNavR" x1="20%" y1="12%" x2="85%" y2="92%">
-                                <stop offset="0%" stop-color="#F0F9FF" />
-                                <stop offset="48%" stop-color="#89C4F4" />
-                                <stop offset="100%" stop-color="#3B78A8" />
-                            </linearGradient>
-                            <linearGradient id="silverRimNavR" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <linearGradient id="iceDiamondCrownNavR" x1="15%" y1="10%" x2="85%" y2="90%">
                                 <stop offset="0%" stop-color="#FFFFFF" />
-                                <stop offset="50%" stop-color="#94A3B8" />
+                                <stop offset="55%" stop-color="#A8D5FA" />
+                                <stop offset="100%" stop-color="#5B9BD5" />
+                            </linearGradient>
+                            <linearGradient id="iceDiamondPavilionNavR" x1="20%" y1="10%" x2="80%" y2="95%">
+                                <stop offset="0%" stop-color="#89C4F4" />
+                                <stop offset="60%" stop-color="#4A86B8" />
+                                <stop offset="100%" stop-color="#2B5B84" />
+                            </linearGradient>
+                            <linearGradient id="silverDiamondRimNavR" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFFFF" />
+                                <stop offset="52%" stop-color="#94A3B8" />
                                 <stop offset="100%" stop-color="#475569" />
                             </linearGradient>
                         </defs>
-                        <path d="M 14 24.4 C 14 24.4 4.2 17.9 4.2 10.6 C 4.2 7.1 6.9 4.6 10.1 4.6 C 12.1 4.6 13.4 5.7 14 7.1 C 14.6 5.7 15.9 4.6 17.9 4.6 C 21.1 4.6 23.8 7.1 23.8 10.6 C 23.8 17.9 14 24.4 14 24.4 Z"
-                              fill="url(#iceHeartGradNavR)" stroke="url(#silverRimNavR)" stroke-width="1.65" stroke-linejoin="round" />
-                        <path d="M 7.6 9.1 C 8.3 7.7 9.6 7.1 10.9 7.3" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" opacity="0.92" />
+                        <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 14,24.2 3.4,11.6"
+                                 fill="url(#iceDiamondPavilionNavR)" stroke="url(#silverDiamondRimNavR)" stroke-width="1.55" stroke-linejoin="round" />
+                        <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 3.4,11.6"
+                                 fill="url(#iceDiamondCrownNavR)" stroke="url(#silverDiamondRimNavR)" stroke-width="1.15" stroke-linejoin="round" />
+                        <polyline points="8.2,5.5 10.6,11.6 14,24.2" fill="none" stroke="#FFFFFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.82" />
+                        <polyline points="19.8,5.5 17.4,11.6 14,24.2" fill="none" stroke="#DCEEFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.72" />
                     </svg>
                 </button>
             </nav>
