@@ -501,17 +501,6 @@
             transition: background 0.5s ease, border-color 0.4s ease;
         }
 
-        .header-motif {
-            font-size: 16px;
-            line-height: 1;
-            filter: drop-shadow(0 1px 2px rgba(56, 189, 248, 0.38));
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
-        }
-        .header-motif:hover {
-            transform: scale(1.14);
-            filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.78));
-        }
-
         .tab-btn {
             position: relative;
             color: var(--text-secondary);
@@ -624,12 +613,10 @@
     <!-- 1. 오프닝 시퀀스 -->
     <div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 select-none cursor-pointer" onclick="enterMainArchive(event)">
         <div class="max-w-md w-full flex flex-col items-center text-center">
-            <div class="flex items-center gap-2 mb-5 text-primary-var">
-                <span aria-hidden="true" class="text-base sm:text-lg leading-none select-none drop-shadow-[0_0_6px_rgba(56,189,248,0.45)]">❄️</span>
+            <div class="mb-5 text-primary-var">
                 <p class="text-xs sm:text-sm font-serif italic tracking-[0.08em] text-primary-var">
                     Donde brilla el verano, permanece la calma
                 </p>
-                <span aria-hidden="true" class="text-base sm:text-lg leading-none select-none drop-shadow-[0_0_6px_rgba(56,189,248,0.45)]">❄️</span>
             </div>
 
             <div class="relative w-full max-w-[300px] sm:max-w-[360px] h-[125px] sm:h-[145px] flex items-center justify-center mb-4 sm:mb-5">
@@ -689,8 +676,8 @@
     <!-- 2. 상단 고정 헤더 배너 & 9개 탭 -->
     <div class="sticky top-0 z-30 sticky-header border-b border-var">
         <div class="max-w-4xl w-full mx-auto px-3.5 sm:px-8 pt-3.5 sm:pt-6">
-            <nav aria-label="아카이브 섹션 탭" class="flex items-center justify-between gap-1.5 sm:gap-2 -mb-[1px]">
-                <button type="button" onclick="reopenOpeningIntro()" title="인트로 보기" aria-label="인트로 보기" class="shrink-0 header-motif cursor-pointer p-1 rounded focus:outline-none">❄️</button>
+            <nav aria-label="아카이브 섹션 탭" class="flex items-center justify-between gap-2 -mb-[1px]">
+                <button type="button" onclick="reopenOpeningIntro()" title="인트로 보기" aria-label="인트로 보기" class="shrink-0 text-xs text-muted-var hover:text-accent-var transition-colors cursor-pointer px-1.5 py-2 rounded focus:outline-none">인트로</button>
                 <div id="tabScrollContainer" class="flex items-center overflow-x-auto no-scrollbar min-w-0 gap-0.5 sm:gap-2">
                     <button type="button" onclick="switchTab('profile')" data-tab="profile" class="tab-btn active px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">프로필</button>
                     <button type="button" onclick="switchTab('narrative')" data-tab="narrative" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">서사</button>
@@ -702,7 +689,7 @@
                     <button type="button" onclick="switchTab('music')" data-tab="music" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">음악</button>
                     <button type="button" onclick="switchTab('messenger')" data-tab="messenger" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">메신저</button>
                 </div>
-                <button type="button" onclick="scrollToTopSmooth()" title="맨 위로 이동" aria-label="맨 위로 이동" class="shrink-0 header-motif cursor-pointer p-1 rounded focus:outline-none">❄️</button>
+                <button type="button" onclick="scrollToTopSmooth()" title="맨 위로 이동" aria-label="맨 위로 이동" class="shrink-0 text-xs text-muted-var hover:text-accent-var transition-colors cursor-pointer px-1.5 py-2 rounded focus:outline-none">상단</button>
             </nav>
         </div>
     </div>
