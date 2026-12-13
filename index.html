@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -182,11 +183,20 @@
             width: 100%;
             text-align: left;
             cursor: pointer;
-            transition: background-color 0.22s ease;
+            transition: background 0.22s ease, box-shadow 0.22s ease;
         }
 
         .record-card-header:hover {
             background-color: rgba(255, 255, 255, 0.52);
+        }
+
+        .record-card.is-open .record-card-header {
+            background: linear-gradient(90deg,
+                rgba(206, 210, 216, 0.68) 0%,
+                rgba(249, 250, 251, 0.94) 50%,
+                rgba(198, 202, 209, 0.7) 100%
+            );
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
         }
 
         .record-chevron {
@@ -215,7 +225,7 @@
         .record-card.is-open .record-card-body {
             grid-template-rows: 1fr;
             opacity: 1;
-            border-top-color: rgba(154, 160, 172, 0.38);
+            border-top-color: rgba(154, 160, 172, 0.44);
         }
 
         .rel-mini-card {
@@ -252,12 +262,12 @@
             min-height: 58px;
             text-align: left;
             cursor: pointer;
-            background: linear-gradient(135deg,
-                rgba(206, 210, 216, 0.65) 0%,
-                rgba(249, 250, 251, 0.94) 54%,
-                rgba(198, 202, 209, 0.68) 100%
+            background: linear-gradient(90deg,
+                rgba(206, 210, 216, 0.68) 0%,
+                rgba(249, 250, 251, 0.94) 50%,
+                rgba(198, 202, 209, 0.7) 100%
             );
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
             transition: background 0.25s ease;
         }
 
@@ -268,10 +278,10 @@
         }
 
         .rel-mini-header:hover {
-            background: linear-gradient(135deg,
-                rgba(214, 218, 224, 0.72) 0%,
-                #FFFFFF 54%,
-                rgba(206, 210, 216, 0.75) 100%
+            background: linear-gradient(90deg,
+                rgba(214, 218, 224, 0.75) 0%,
+                #FFFFFF 50%,
+                rgba(206, 210, 216, 0.78) 100%
             );
         }
 
@@ -301,7 +311,7 @@
         .rel-mini-card.is-open .rel-mini-body {
             grid-template-rows: 1fr;
             opacity: 1;
-            border-top-color: rgba(154, 160, 172, 0.42);
+            border-top-color: rgba(154, 160, 172, 0.44);
         }
 
         .narrative-period-pill {
@@ -493,15 +503,9 @@
         }
 
         .sticky-header {
-            background: linear-gradient(180deg,
-                rgba(241, 242, 244, 0.97) 0%,
-                rgba(224, 227, 232, 0.96) 62%,
-                rgba(209, 212, 218, 0.95) 100%
-            );
-            border-bottom: 1px solid rgba(154, 160, 172, 0.52);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 6px 18px -8px rgba(26, 28, 32, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            background: transparent;
+            border-bottom: none;
+            box-shadow: none;
             transition: background 0.5s ease, border-color 0.4s ease;
         }
 
@@ -509,41 +513,27 @@
             position: relative;
             color: var(--text-secondary);
             letter-spacing: 0.01em;
-            border-radius: 12px 12px 0 0;
-            border: 1px solid rgba(154, 160, 172, 0.36);
-            border-bottom: none;
-            background: linear-gradient(135deg,
-                rgba(206, 210, 216, 0.52) 0%,
-                rgba(239, 241, 244, 0.76) 54%,
-                rgba(198, 202, 209, 0.56) 100%
-            );
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76);
-            transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            transition: color 0.25s ease, background 0.25s ease;
         }
         .tab-btn:hover {
             color: var(--text-primary);
-            border-color: rgba(154, 160, 172, 0.56);
-            background: linear-gradient(135deg,
-                rgba(214, 218, 224, 0.64) 0%,
-                rgba(246, 247, 249, 0.88) 54%,
-                rgba(206, 210, 216, 0.68) 100%
-            );
         }
         .tab-btn.active {
             color: var(--accent-silver);
             font-weight: 600;
-            border-color: var(--accent-sheer-blue-border);
-            background: linear-gradient(135deg,
-                rgba(198, 202, 209, 0.72) 0%,
-                rgba(222, 225, 230, 0.92) 54%,
-                rgba(190, 194, 202, 0.76) 100%
+            background: linear-gradient(180deg,
+                rgba(255, 255, 255, 0.72) 0%,
+                rgba(241, 242, 244, 0.45) 100%
             );
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            border-radius: 10px 10px 0 0;
         }
         .tab-btn::after {
             content: '';
             position: absolute;
-            bottom: -1px;
+            bottom: 0;
             left: 50%;
             right: 50%;
             height: 2px;
@@ -695,10 +685,10 @@
         </div>
     </div>
 
-    <!-- 2. 상단 고정 헤더 배너 & 9개 탭 -->
-    <div class="sticky top-0 z-30 sticky-header border-b border-var">
+    <!-- 2. 상단 배너 & 9개 탭 -->
+    <div class="sticky top-0 z-30 sticky-header">
         <div class="max-w-4xl w-full mx-auto px-3.5 sm:px-8 pt-3.5 sm:pt-6">
-            <nav aria-label="아카이브 섹션 탭" class="flex items-center justify-center -mb-[1px]">
+            <nav aria-label="아카이브 섹션 탭" class="flex items-center justify-center">
                 <div id="tabScrollContainer" class="flex items-center overflow-x-auto no-scrollbar min-w-0 gap-0.5 sm:gap-2">
                     <button type="button" onclick="switchTab('profile')" data-tab="profile" class="tab-btn active px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">프로필</button>
                     <button type="button" onclick="switchTab('narrative')" data-tab="narrative" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">서사</button>
