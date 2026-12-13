@@ -28,33 +28,33 @@
 
     <style>
         :root {
-            --bg-main: #E9EFF6;
+            --bg-main: #EAECEF;
             --bg-gradient: linear-gradient(145deg,
-                #E7EDF4 0%,
-                #F1F5F9 38%,
-                #DFE7F0 72%,
-                #E9EFF6 100%
+                #E6E8EC 0%,
+                #F1F2F4 38%,
+                #DFE2E7 72%,
+                #EAECEF 100%
             );
-            --text-primary: #15202E;
-            --text-secondary: #38495E;
-            --text-muted: #61748C;
-            --border-line: rgba(142, 162, 186, 0.52);
-            --accent-pastel-blue: #27567E;
+            --text-primary: #1A1C20;
+            --text-secondary: #3E434C;
+            --text-muted: #69707D;
+            --border-line: rgba(154, 160, 172, 0.52);
+            --accent-silver: #23272E;
             --tag-bg: linear-gradient(135deg,
-                #DCE5EF 0%,
-                #ECF1F6 44%,
+                #DCDFE4 0%,
+                #ECEEF1 44%,
                 #FFFFFF 72%,
-                #D2DCE8 100%
+                #D2D6DC 100%
             );
-            --tag-text: #192638;
-            --shadow-card: 0 12px 26px -14px rgba(25, 38, 56, 0.12),
-                           0 3px 8px -3px rgba(82, 104, 132, 0.09),
-                           inset 0 1px 0 rgba(255, 255, 255, 0.92),
-                           inset 0 -1px 0 rgba(132, 152, 176, 0.28);
-            --shadow-card-hover: 0 18px 34px -14px rgba(25, 38, 56, 0.17),
-                                 0 6px 14px -5px rgba(39, 86, 126, 0.13),
+            --tag-text: #1E2127;
+            --shadow-card: 0 12px 26px -14px rgba(26, 28, 32, 0.12),
+                           0 3px 8px -3px rgba(85, 90, 100, 0.09),
+                           inset 0 1px 0 rgba(255, 255, 255, 0.94),
+                           inset 0 -1px 0 rgba(140, 146, 158, 0.28);
+            --shadow-card-hover: 0 18px 34px -14px rgba(26, 28, 32, 0.17),
+                                 0 6px 14px -5px rgba(45, 50, 58, 0.12),
                                  inset 0 1px 0 #FFFFFF,
-                                 inset 0 -1px 0 rgba(112, 134, 160, 0.36);
+                                 inset 0 -1px 0 rgba(120, 126, 138, 0.36);
         }
 
         html {
@@ -87,10 +87,10 @@
             pointer-events: none;
             z-index: 0;
             background-image:
-                linear-gradient(125deg, rgba(255, 255, 255, 0.58) 0%, rgba(226, 232, 240, 0.14) 40%, rgba(186, 200, 218, 0.16) 72%, rgba(255, 255, 255, 0.46) 100%),
-                radial-gradient(ellipse at 18% 12%, rgba(255, 255, 255, 0.78) 0%, transparent 54%),
-                radial-gradient(ellipse at 85% 82%, rgba(164, 182, 204, 0.18) 0%, transparent 58%),
-                repeating-linear-gradient(90deg, rgba(100, 116, 139, 0.015) 0px, rgba(100, 116, 139, 0.015) 1px, transparent 1px, transparent 4px);
+                linear-gradient(125deg, rgba(255, 255, 255, 0.6) 0%, rgba(229, 231, 235, 0.14) 40%, rgba(190, 194, 202, 0.16) 72%, rgba(255, 255, 255, 0.48) 100%),
+                radial-gradient(ellipse at 18% 12%, rgba(255, 255, 255, 0.8) 0%, transparent 54%),
+                radial-gradient(ellipse at 85% 82%, rgba(168, 173, 184, 0.18) 0%, transparent 58%),
+                repeating-linear-gradient(90deg, rgba(107, 114, 128, 0.015) 0px, rgba(107, 114, 128, 0.015) 1px, transparent 1px, transparent 4px);
             background-size: 100% 100%, 100% 100%, 100% 100%, 8px 100%;
         }
 
@@ -100,9 +100,9 @@
             pointer-events: none;
             z-index: 0;
             background: linear-gradient(135deg,
-                rgba(241, 245, 249, 0.42) 0%,
-                rgba(222, 230, 239, 0.28) 50%,
-                rgba(204, 214, 226, 0.22) 100%
+                rgba(243, 244, 246, 0.42) 0%,
+                rgba(224, 227, 232, 0.28) 50%,
+                rgba(206, 210, 216, 0.22) 100%
             );
         }
 
@@ -125,8 +125,8 @@
             left: -14%;
             border-radius: 9999px;
             background: radial-gradient(circle,
-                rgba(255, 255, 255, 0.72) 0%,
-                rgba(212, 222, 234, 0.22) 56%,
+                rgba(255, 255, 255, 0.75) 0%,
+                rgba(214, 218, 224, 0.22) 56%,
                 transparent 78%
             );
             filter: blur(44px);
@@ -142,8 +142,8 @@
             right: -14%;
             border-radius: 9999px;
             background: radial-gradient(circle,
-                rgba(168, 186, 208, 0.18) 0%,
-                rgba(226, 232, 240, 0.26) 56%,
+                rgba(172, 177, 186, 0.18) 0%,
+                rgba(229, 231, 235, 0.26) 56%,
                 transparent 78%
             );
             filter: blur(44px);
@@ -153,12 +153,12 @@
         .record-card {
             position: relative;
             background: linear-gradient(135deg,
-                rgba(241, 245, 249, 0.96) 0%,
-                rgba(224, 232, 241, 0.93) 48%,
-                rgba(210, 220, 232, 0.91) 78%,
-                rgba(244, 247, 251, 0.96) 100%
+                rgba(242, 243, 245, 0.96) 0%,
+                rgba(226, 229, 234, 0.93) 48%,
+                rgba(212, 215, 221, 0.91) 78%,
+                rgba(245, 246, 248, 0.96) 100%
             );
-            border: 1px solid rgba(142, 162, 186, 0.52);
+            border: 1px solid rgba(154, 160, 172, 0.52);
             border-radius: 18px;
             box-shadow: var(--shadow-card);
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -167,12 +167,12 @@
         }
 
         .record-card:hover {
-            border-color: #7E97B4;
+            border-color: #878E9C;
             box-shadow: var(--shadow-card-hover);
         }
 
         .record-card.is-open {
-            border-color: #7E97B4;
+            border-color: #878E9C;
         }
 
         .record-card-header {
@@ -183,7 +183,7 @@
         }
 
         .record-card-header:hover {
-            background-color: rgba(255, 255, 255, 0.48);
+            background-color: rgba(255, 255, 255, 0.5);
         }
 
         .record-chevron {
@@ -212,21 +212,21 @@
         .record-card.is-open .record-card-body {
             grid-template-rows: 1fr;
             opacity: 1;
-            border-top-color: rgba(142, 162, 186, 0.38);
+            border-top-color: rgba(154, 160, 172, 0.38);
         }
 
         .rel-mini-card {
             position: relative;
             min-width: 0;
             background: linear-gradient(148deg,
-                rgba(241, 245, 249, 0.96) 0%,
-                rgba(224, 232, 241, 0.93) 50%,
-                rgba(210, 220, 232, 0.91) 82%,
-                rgba(244, 247, 251, 0.96) 100%
+                rgba(242, 243, 245, 0.96) 0%,
+                rgba(226, 229, 234, 0.93) 50%,
+                rgba(212, 215, 221, 0.91) 82%,
+                rgba(245, 246, 248, 0.96) 100%
             );
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(142, 162, 186, 0.52);
+            border: 1px solid rgba(154, 160, 172, 0.52);
             border-radius: 18px;
             box-shadow: var(--shadow-card);
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -236,12 +236,12 @@
 
         .rel-mini-card:hover {
             transform: translateY(-2px);
-            border-color: #7E97B4;
+            border-color: #878E9C;
             box-shadow: var(--shadow-card-hover);
         }
 
         .rel-mini-card.is-open {
-            border-color: #7E97B4;
+            border-color: #878E9C;
         }
 
         .rel-mini-header {
@@ -250,11 +250,11 @@
             text-align: left;
             cursor: pointer;
             background: linear-gradient(135deg,
-                rgba(204, 215, 228, 0.65) 0%,
-                rgba(248, 250, 252, 0.92) 54%,
-                rgba(196, 208, 222, 0.68) 100%
+                rgba(206, 210, 216, 0.65) 0%,
+                rgba(249, 250, 251, 0.94) 54%,
+                rgba(198, 202, 209, 0.68) 100%
             );
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
             transition: background 0.25s ease;
         }
 
@@ -266,9 +266,9 @@
 
         .rel-mini-header:hover {
             background: linear-gradient(135deg,
-                rgba(212, 222, 234, 0.72) 0%,
+                rgba(214, 218, 224, 0.72) 0%,
                 #FFFFFF 54%,
-                rgba(204, 215, 228, 0.75) 100%
+                rgba(206, 210, 216, 0.75) 100%
             );
         }
 
@@ -298,27 +298,27 @@
         .rel-mini-card.is-open .rel-mini-body {
             grid-template-rows: 1fr;
             opacity: 1;
-            border-top-color: rgba(142, 162, 186, 0.42);
+            border-top-color: rgba(154, 160, 172, 0.42);
         }
 
         .narrative-period-pill {
-            background: linear-gradient(135deg, #DFE7F0 0%, #F2F6FA 54%, #CFD9E5 100%);
-            border: 1px solid #8FA6C0;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            background: linear-gradient(135deg, #E2E5EA 0%, #F4F5F7 54%, #D2D6DC 100%);
+            border: 1px solid #969EA9;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
         }
 
         .inner-note-card {
             position: relative;
             min-width: 0;
             background: linear-gradient(148deg,
-                rgba(241, 245, 249, 0.96) 0%,
-                rgba(224, 232, 241, 0.93) 50%,
-                rgba(210, 220, 232, 0.91) 82%,
-                rgba(244, 247, 251, 0.96) 100%
+                rgba(242, 243, 245, 0.96) 0%,
+                rgba(226, 229, 234, 0.93) 50%,
+                rgba(212, 215, 221, 0.91) 82%,
+                rgba(245, 246, 248, 0.96) 100%
             );
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(142, 162, 186, 0.52);
+            border: 1px solid rgba(154, 160, 172, 0.52);
             border-radius: 18px;
             box-shadow: var(--shadow-card);
             transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
@@ -328,30 +328,30 @@
 
         .inner-note-card:hover {
             transform: translateY(-2px);
-            border-color: #7E97B4;
+            border-color: #878E9C;
             box-shadow: var(--shadow-card-hover);
         }
 
         .inner-card-banner {
             background: linear-gradient(90deg,
-                rgba(204, 215, 228, 0.68) 0%,
-                rgba(248, 250, 252, 0.94) 50%,
-                rgba(196, 208, 222, 0.7) 100%
+                rgba(206, 210, 216, 0.68) 0%,
+                rgba(249, 250, 251, 0.94) 50%,
+                rgba(198, 202, 209, 0.7) 100%
             );
-            border-bottom: 1px solid rgba(142, 162, 186, 0.44);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(154, 160, 172, 0.44);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
         }
 
         .music-radio-card {
             background: linear-gradient(140deg,
-                rgba(241, 245, 249, 0.96) 0%,
-                rgba(224, 232, 241, 0.93) 46%,
-                rgba(210, 220, 232, 0.91) 78%,
-                rgba(244, 247, 251, 0.96) 100%
+                rgba(242, 243, 245, 0.96) 0%,
+                rgba(226, 229, 234, 0.93) 46%,
+                rgba(212, 215, 221, 0.91) 78%,
+                rgba(245, 246, 248, 0.96) 100%
             );
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(142, 162, 186, 0.52);
+            border: 1px solid rgba(154, 160, 172, 0.52);
             border-radius: 20px;
             box-shadow: var(--shadow-card);
             transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
@@ -361,25 +361,25 @@
 
         .music-radio-card:hover {
             transform: translateY(-2px);
-            border-color: #7E97B4;
+            border-color: #878E9C;
             box-shadow: var(--shadow-card-hover);
         }
 
         .music-radio-deck {
             background: linear-gradient(155deg,
-                #EEF3F8 0%,
-                #D8E1EC 48%,
-                #C6D1DE 100%
+                #F0F1F3 0%,
+                #DCDFE4 48%,
+                #CACED5 100%
             );
-            border: 1px solid rgba(132, 152, 176, 0.56);
+            border: 1px solid rgba(140, 146, 158, 0.56);
             border-radius: 18px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 10px -4px rgba(25, 38, 56, 0.1);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 10px -4px rgba(26, 28, 32, 0.1);
         }
 
         .music-dial-knob {
-            background: conic-gradient(from 45deg, #FFFFFF, #CBD5E1, #F1F5F9, #9FB2C8, #FFFFFF);
-            border: 1px solid #7E97B4;
-            box-shadow: 0 3px 6px -2px rgba(25, 38, 56, 0.14), inset 0 1px 1px #FFFFFF;
+            background: conic-gradient(from 45deg, #FFFFFF, #D1D5DB, #F3F4F6, #A8AFB9, #FFFFFF);
+            border: 1px solid #878E9C;
+            box-shadow: 0 3px 6px -2px rgba(26, 28, 32, 0.14), inset 0 1px 1px #FFFFFF;
         }
 
         .music-track-row {
@@ -387,35 +387,35 @@
             text-align: left;
             cursor: pointer;
             position: relative;
-            background: linear-gradient(135deg, rgba(238, 242, 247, 0.9) 0%, rgba(220, 228, 238, 0.86) 100%);
-            border: 1px solid rgba(142, 162, 186, 0.44);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+            background: linear-gradient(135deg, rgba(240, 241, 243, 0.9) 0%, rgba(222, 225, 230, 0.86) 100%);
+            border: 1px solid rgba(154, 160, 172, 0.44);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
             transition: background 0.25s ease, padding-left 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .music-track-row:hover {
-            background: linear-gradient(135deg, #F8FAFC 0%, #E2E9F1 100%);
-            border-color: #7E97B4;
+            background: linear-gradient(135deg, #F9FAFB 0%, #E5E7EB 100%);
+            border-color: #878E9C;
             padding-left: 1.15rem;
         }
 
         .music-track-row.is-selected {
-            background: linear-gradient(135deg, #FFFFFF 0%, #EDF3F9 65%, #DCE6F1 100%);
-            border-color: #27567E;
-            box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px -4px rgba(39, 86, 126, 0.18);
+            background: linear-gradient(135deg, #FFFFFF 0%, #F3F4F6 65%, #E2E5EA 100%);
+            border-color: #2B2F36;
+            box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px -4px rgba(26, 28, 32, 0.18);
         }
 
         .ice-module {
             min-width: 0;
             background: linear-gradient(142deg,
-                rgba(241, 245, 249, 0.96) 0%,
-                rgba(224, 232, 241, 0.93) 46%,
-                rgba(210, 220, 232, 0.91) 78%,
-                rgba(244, 247, 251, 0.96) 100%
+                rgba(242, 243, 245, 0.96) 0%,
+                rgba(226, 229, 234, 0.93) 46%,
+                rgba(212, 215, 221, 0.91) 78%,
+                rgba(245, 246, 248, 0.96) 100%
             );
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(142, 162, 186, 0.52);
+            border: 1px solid rgba(154, 160, 172, 0.52);
             box-shadow: var(--shadow-card);
             transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
         }
@@ -423,26 +423,26 @@
         .ice-module:hover {
             transform: translateY(-2px);
             box-shadow: var(--shadow-card-hover);
-            border-color: #7E97B4;
+            border-color: #878E9C;
         }
 
         .ice-sub-node {
             min-width: 0;
             background: linear-gradient(145deg,
-                rgba(238, 242, 247, 0.92) 0%,
-                rgba(219, 227, 237, 0.88) 55%,
-                rgba(206, 216, 228, 0.86) 100%
+                rgba(239, 240, 242, 0.92) 0%,
+                rgba(221, 224, 229, 0.88) 55%,
+                rgba(208, 211, 217, 0.86) 100%
             );
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(142, 162, 186, 0.44);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 5px -3px rgba(25, 38, 56, 0.08);
+            border: 1px solid rgba(154, 160, 172, 0.44);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 2px 5px -3px rgba(26, 28, 32, 0.08);
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
         }
 
         .ice-sub-node:hover {
             transform: translateY(-1px);
-            border-color: #7E97B4;
-            box-shadow: 0 6px 14px -6px rgba(25, 38, 56, 0.12), inset 0 1px 0 #FFFFFF;
+            border-color: #878E9C;
+            box-shadow: 0 6px 14px -6px rgba(26, 28, 32, 0.12), inset 0 1px 0 #FFFFFF;
         }
 
         .corner-bracket {
@@ -461,43 +461,43 @@
         .corner-bracket::before {
             top: 0;
             left: 0;
-            border-top: 1.5px solid #7E97B4;
-            border-left: 1.5px solid #7E97B4;
+            border-top: 1.5px solid #878E9C;
+            border-left: 1.5px solid #878E9C;
             border-top-left-radius: 14px;
         }
         .corner-bracket::after {
             bottom: 0;
             right: 0;
-            border-bottom: 1.5px solid #7E97B4;
-            border-right: 1.5px solid #7E97B4;
+            border-bottom: 1.5px solid #878E9C;
+            border-right: 1.5px solid #878E9C;
             border-bottom-right-radius: 14px;
         }
 
         .text-primary-var { color: var(--text-primary); }
         .text-secondary-var { color: var(--text-secondary); }
         .text-muted-var { color: var(--text-muted); }
-        .text-accent-var { color: var(--accent-pastel-blue); }
+        .text-accent-var { color: var(--accent-silver); }
         .border-var { border-color: var(--border-line); }
 
         .tag-badge {
             background: var(--tag-bg);
             color: var(--tag-text);
-            border: 1px solid #8FA6C0;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(25, 38, 56, 0.08);
+            border: 1px solid #969EA9;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 1px 2px rgba(26, 28, 32, 0.08);
             letter-spacing: 0.015em;
             transition: all 0.3s ease;
         }
 
         .sticky-header {
             background: linear-gradient(180deg,
-                rgba(238, 243, 248, 0.97) 0%,
-                rgba(221, 229, 239, 0.96) 62%,
-                rgba(206, 216, 228, 0.95) 100%
+                rgba(241, 242, 244, 0.97) 0%,
+                rgba(224, 227, 232, 0.96) 62%,
+                rgba(209, 212, 218, 0.95) 100%
             );
-            border-bottom: 1px solid rgba(142, 162, 186, 0.52);
+            border-bottom: 1px solid rgba(154, 160, 172, 0.52);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 6px 18px -8px rgba(25, 38, 56, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            box-shadow: 0 6px 18px -8px rgba(26, 28, 32, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.92);
             transition: background 0.5s ease, border-color 0.4s ease;
         }
 
@@ -510,12 +510,12 @@
         }
         .tab-btn:hover {
             color: var(--text-primary);
-            background-color: rgba(255, 255, 255, 0.56);
+            background-color: rgba(255, 255, 255, 0.58);
         }
         .tab-btn.active {
-            color: var(--accent-pastel-blue);
+            color: var(--accent-silver);
             font-weight: 600;
-            background: linear-gradient(180deg, #FFFFFF 0%, rgba(244, 247, 251, 0.96) 100%);
+            background: linear-gradient(180deg, #FFFFFF 0%, rgba(245, 246, 248, 0.96) 100%);
             box-shadow: inset 0 1px 0 #FFFFFF;
         }
         .tab-btn::after {
@@ -525,7 +525,7 @@
             left: 50%;
             right: 50%;
             height: 2.5px;
-            background: linear-gradient(90deg, #B6C6D8 0%, #27567E 50%, #B6C6D8 100%);
+            background: linear-gradient(90deg, #B8BEC8 0%, #2B2F36 50%, #B8BEC8 100%);
             opacity: 0;
             transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                         right 0.3s cubic-bezier(0.22, 1, 0.36, 1),
@@ -557,11 +557,11 @@
         }
 
         #openingOverlay {
-            background-color: #E9EFF6;
+            background-color: #EAECEF;
             background-image:
-                linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(226, 232, 240, 0.52) 45%, rgba(202, 212, 224, 0.44) 75%, rgba(244, 247, 251, 0.68) 100%),
-                radial-gradient(ellipse at 22% 18%, rgba(255, 255, 255, 0.82) 0%, transparent 55%),
-                radial-gradient(ellipse at 80% 78%, rgba(142, 162, 186, 0.22) 0%, transparent 60%);
+                linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(229, 231, 235, 0.52) 45%, rgba(206, 210, 216, 0.44) 75%, rgba(245, 246, 248, 0.7) 100%),
+                radial-gradient(ellipse at 22% 18%, rgba(255, 255, 255, 0.84) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 78%, rgba(154, 160, 172, 0.22) 0%, transparent 60%);
             transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
         }
 
@@ -577,7 +577,7 @@
             font-weight: 700;
             fill: url(#silverInkGrad);
             letter-spacing: 0.12em;
-            filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9));
+            filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.92));
         }
 
         @media (min-width: 640px) {
@@ -593,7 +593,7 @@
 
         #penNibGroup {
             transition: opacity 0.4s ease;
-            filter: drop-shadow(0 4px 6px rgba(25, 38, 56, 0.18));
+            filter: drop-shadow(0 4px 6px rgba(26, 28, 32, 0.18));
         }
 
         .no-scrollbar::-webkit-scrollbar {
@@ -624,16 +624,16 @@
                     <defs>
                         <linearGradient id="silverPenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="28%" stop-color="#CBD5E1" />
-                            <stop offset="56%" stop-color="#F8FAFC" />
-                            <stop offset="82%" stop-color="#8FA6C0" />
-                            <stop offset="100%" stop-color="#64748B" />
+                            <stop offset="28%" stop-color="#D1D5DB" />
+                            <stop offset="56%" stop-color="#F9FAFB" />
+                            <stop offset="82%" stop-color="#9CA3AF" />
+                            <stop offset="100%" stop-color="#6B7280" />
                         </linearGradient>
                         <linearGradient id="silverInkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#27567E" />
-                            <stop offset="38%" stop-color="#15202E" />
-                            <stop offset="72%" stop-color="#5C7088" />
-                            <stop offset="100%" stop-color="#1E3A5F" />
+                            <stop offset="0%" stop-color="#2B2F36" />
+                            <stop offset="38%" stop-color="#1A1C20" />
+                            <stop offset="72%" stop-color="#6B7280" />
+                            <stop offset="100%" stop-color="#374151" />
                         </linearGradient>
                         <clipPath id="inkRevealClip">
                             <rect id="inkClipRect" x="65" y="15" width="0" height="100" />
@@ -651,11 +651,11 @@
 
                     <g id="penNibGroup" transform="translate(112, 60)">
                         <g transform="rotate(32)">
-                            <rect x="-4.5" y="-44" width="9" height="16" rx="1.5" fill="#64748B" stroke="#475569" stroke-width="0.8" />
-                            <rect x="-5" y="-30" width="10" height="2.2" fill="#F1F5F9" />
-                            <path d="M 0,0 L -6,-15 L -4,-28 L 4,-28 L 6,-15 Z" fill="url(#silverPenGrad)" stroke="#7E97B4" stroke-width="0.9" />
-                            <line x1="0" y1="0" x2="0" y2="-15" stroke="#1E293B" stroke-width="0.85" />
-                            <circle cx="0" cy="-15.5" r="1.2" fill="#1E293B" />
+                            <rect x="-4.5" y="-44" width="9" height="16" rx="1.5" fill="#6B7280" stroke="#4B5563" stroke-width="0.8" />
+                            <rect x="-5" y="-30" width="10" height="2.2" fill="#F3F4F6" />
+                            <path d="M 0,0 L -6,-15 L -4,-28 L 4,-28 L 6,-15 Z" fill="url(#silverPenGrad)" stroke="#878E9C" stroke-width="0.9" />
+                            <line x1="0" y1="0" x2="0" y2="-15" stroke="#1F2937" stroke-width="0.85" />
+                            <circle cx="0" cy="-15.5" r="1.2" fill="#1F2937" />
                         </g>
                     </g>
                 </svg>
@@ -666,7 +666,7 @@
                     기록을 불러오는 중입니다...
                 </p>
 
-                <button id="enterArchiveBtn" onclick="enterMainArchive(event)" class="opacity-0 pointer-events-none translate-y-2 transition-all duration-700 px-7 py-2.5 rounded-full border border-[#8FA6C0] bg-gradient-to-br from-[#DCE5EF] via-[#F1F5F9] to-[#FFFFFF] hover:to-[#F8FAFC] text-[#15202E] text-xs font-serif font-semibold tracking-[0.18em] shadow-sm cursor-pointer">
+                <button id="enterArchiveBtn" onclick="enterMainArchive(event)" class="opacity-0 pointer-events-none translate-y-2 transition-all duration-700 px-7 py-2.5 rounded-full border border-[#969EA9] bg-gradient-to-br from-[#DCDFE4] via-[#F1F2F4] to-[#FFFFFF] hover:to-[#F9FAFB] text-[#1A1C20] text-xs font-serif font-semibold tracking-[0.18em] shadow-sm cursor-pointer">
                     들어가기
                 </button>
             </div>
@@ -940,7 +940,7 @@
         <section id="panel-ability" class="tab-panel space-y-4 sm:space-y-6">
             <div class="ice-module rounded-2xl p-4 sm:p-7 space-y-4 sm:space-y-5">
                 <div class="grid grid-cols-2 gap-3 sm:gap-4">
-                    <div class="ice-sub-node rounded-2xl p-3.5 sm:p-5 border-l-4" style="border-left-color: #27567E;">
+                    <div class="ice-sub-node rounded-2xl p-3.5 sm:p-5 border-l-4" style="border-left-color: #2B2F36;">
                         <div class="text-xs font-mono text-muted-var uppercase mb-1">능력</div>
                         <div class="font-serif text-base sm:text-xl font-bold text-primary-var flex items-center gap-1.5 sm:gap-2">
                             <i data-lucide="snowflake" class="w-4 h-4 sm:w-5 sm:h-5 text-accent-var shrink-0"></i>
@@ -948,7 +948,7 @@
                         </div>
                     </div>
 
-                    <div class="ice-sub-node rounded-2xl p-3.5 sm:p-5 border-l-4" style="border-left-color: #8FA6C0;">
+                    <div class="ice-sub-node rounded-2xl p-3.5 sm:p-5 border-l-4" style="border-left-color: #969EA9;">
                         <div class="text-xs font-mono text-muted-var uppercase mb-1">계열</div>
                         <div class="font-serif text-base sm:text-xl font-bold text-primary-var">
                             제류계
@@ -1000,75 +1000,75 @@
             </div>
 
             <div class="grid grid-cols-2 gap-3 sm:gap-6">
-                <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="border-left-color: #27567E;">
+                <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="border-left-color: #2B2F36;">
                     <span class="font-serif text-sm sm:text-base font-bold tracking-tight text-primary-var">
                         정박이: 낡은 은제 만년필
                     </span>
                     <svg width="84" height="54" viewBox="0 0 112 72" aria-hidden="true" class="shrink-0 self-end sm:self-center drop-shadow-sm">
                         <defs>
                             <linearGradient id="openNotebookCoverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#E7EDF4" />
-                                <stop offset="55%" stop-color="#CFD9E5" />
-                                <stop offset="100%" stop-color="#9FB2C8" />
+                                <stop offset="0%" stop-color="#E5E7EB" />
+                                <stop offset="55%" stop-color="#D1D5DB" />
+                                <stop offset="100%" stop-color="#9CA3AF" />
                             </linearGradient>
                             <linearGradient id="openPageLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#F1F5F9" />
+                                <stop offset="0%" stop-color="#F3F4F6" />
                                 <stop offset="85%" stop-color="#FFFFFF" />
-                                <stop offset="100%" stop-color="#E2E8F0" />
+                                <stop offset="100%" stop-color="#E5E7EB" />
                             </linearGradient>
                             <linearGradient id="openPageRightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#E2E8F0" />
+                                <stop offset="0%" stop-color="#E5E7EB" />
                                 <stop offset="25%" stop-color="#FFFFFF" />
-                                <stop offset="100%" stop-color="#D8E1EC" />
+                                <stop offset="100%" stop-color="#D1D5DB" />
                             </linearGradient>
                             <linearGradient id="openPenSilverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#FFFFFF" />
-                                <stop offset="32%" stop-color="#CBD5E1" />
-                                <stop offset="65%" stop-color="#F8FAFC" />
-                                <stop offset="100%" stop-color="#7E97B4" />
+                                <stop offset="32%" stop-color="#D1D5DB" />
+                                <stop offset="65%" stop-color="#F9FAFB" />
+                                <stop offset="100%" stop-color="#878E9C" />
                             </linearGradient>
                             <linearGradient id="openPenTrimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#89C4F4" />
-                                <stop offset="55%" stop-color="#27567E" />
-                                <stop offset="100%" stop-color="#475569" />
+                                <stop offset="0%" stop-color="#E5E7EB" />
+                                <stop offset="55%" stop-color="#4B5563" />
+                                <stop offset="100%" stop-color="#1F2937" />
                             </linearGradient>
                         </defs>
 
                         <path d="M 10 22 Q 46 18 56 24 Q 66 18 102 22 L 102 62 Q 66 58 56 64 Q 46 58 10 62 Z"
-                              fill="url(#openNotebookCoverGrad)" stroke="#859DB8" stroke-width="1.2" stroke-linejoin="round" />
+                              fill="url(#openNotebookCoverGrad)" stroke="#878E9C" stroke-width="1.2" stroke-linejoin="round" />
 
                         <path d="M 14 20 Q 46 16 56 23 L 56 61 Q 46 55 14 59 Z"
-                              fill="url(#openPageLeftGrad)" stroke="#A4B6CA" stroke-width="1" stroke-linejoin="round" />
+                              fill="url(#openPageLeftGrad)" stroke="#A8AFB9" stroke-width="1" stroke-linejoin="round" />
 
                         <path d="M 56 23 Q 66 16 98 20 L 98 59 Q 66 55 56 61 Z"
-                              fill="url(#openPageRightGrad)" stroke="#A4B6CA" stroke-width="1" stroke-linejoin="round" />
+                              fill="url(#openPageRightGrad)" stroke="#A8AFB9" stroke-width="1" stroke-linejoin="round" />
 
-                        <path d="M 56 23 L 56 61" stroke="#859DB8" stroke-width="1.2" stroke-linecap="round" />
+                        <path d="M 56 23 L 56 61" stroke="#878E9C" stroke-width="1.2" stroke-linecap="round" />
 
-                        <path d="M 21 29 Q 38 27 50 30" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
-                        <path d="M 21 36 Q 38 34 50 37" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
-                        <path d="M 21 43 Q 38 41 50 44" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
-                        <path d="M 21 50 Q 35 48 44 50" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
+                        <path d="M 21 29 Q 38 27 50 30" fill="none" stroke="#D1D5DB" stroke-width="1.1" stroke-linecap="round" />
+                        <path d="M 21 36 Q 38 34 50 37" fill="none" stroke="#D1D5DB" stroke-width="1.1" stroke-linecap="round" />
+                        <path d="M 21 43 Q 38 41 50 44" fill="none" stroke="#D1D5DB" stroke-width="1.1" stroke-linecap="round" />
+                        <path d="M 21 50 Q 35 48 44 50" fill="none" stroke="#D1D5DB" stroke-width="1.1" stroke-linecap="round" />
 
-                        <path d="M 62 30 Q 75 27 91 29" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
-                        <path d="M 62 37 Q 75 34 91 37" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
-                        <path d="M 62 44 Q 75 41 86 43" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" />
+                        <path d="M 62 30 Q 75 27 91 29" fill="none" stroke="#D1D5DB" stroke-width="1.1" stroke-linecap="round" />
+                        <path d="M 62 37 Q 75 34 91 37" fill="none" stroke="#D1D5DB" stroke-width="1.1" stroke-linecap="round" />
+                        <path d="M 62 44 Q 75 41 86 43" fill="none" stroke="#D1D5DB" stroke-width="1.1" stroke-linecap="round" />
 
                         <g transform="translate(68 35) rotate(-36)">
                             <rect x="-24" y="-4.5" width="32" height="9" rx="1.8"
-                                  fill="url(#openPenSilverGrad)" stroke="#7E97B4" stroke-width="1.15" />
+                                  fill="url(#openPenSilverGrad)" stroke="#878E9C" stroke-width="1.15" />
                             <rect x="8" y="-4.8" width="2.4" height="9.6" rx="0.5"
                                   fill="url(#openPenTrimGrad)" />
                             <path d="M 10.4 -4.4 L 17.5 -2.8 L 24 0 L 17.5 2.8 L 10.4 4.4 Z"
-                                  fill="url(#openPenSilverGrad)" stroke="#7E97B4" stroke-width="1.15" stroke-linejoin="round" />
-                            <line x1="16.5" y1="0" x2="23.6" y2="0" stroke="#475569" stroke-width="1.05" stroke-linecap="round" />
-                            <circle cx="15.3" cy="0" r="1.2" fill="#7E97B4" />
-                            <path d="M -21 -4.5 L -21 -7.2 L -8 -7.2" fill="none" stroke="#7E97B4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                                  fill="url(#openPenSilverGrad)" stroke="#878E9C" stroke-width="1.15" stroke-linejoin="round" />
+                            <line x1="16.5" y1="0" x2="23.6" y2="0" stroke="#4B5563" stroke-width="1.05" stroke-linecap="round" />
+                            <circle cx="15.3" cy="0" r="1.2" fill="#878E9C" />
+                            <path d="M -21 -4.5 L -21 -7.2 L -8 -7.2" fill="none" stroke="#878E9C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
                         </g>
                     </svg>
                 </div>
 
-                <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 space-y-1.5" style="border-left-color: #27567E;">
+                <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 space-y-1.5" style="border-left-color: #2B2F36;">
                     <span class="font-serif text-sm sm:text-base font-bold tracking-tight text-primary-var block">
                         첫 도생 계기
                     </span>
@@ -1085,25 +1085,25 @@
 
                 <div class="overflow-x-auto no-scrollbar pb-1">
                     <div class="relative min-w-[540px] sm:min-w-0">
-                        <div class="absolute top-[5px] left-0 right-0 h-[2px] bg-[#8FA6C0]/45"></div>
+                        <div class="absolute top-[5px] left-0 right-0 h-[2px] bg-[#969EA9]/45"></div>
                         <div class="grid grid-cols-4 gap-3.5 sm:gap-4">
                             <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#27567E] ring-4 ring-[#E9EFF6]"></span>
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#2B2F36] ring-4 ring-[#EAECEF]"></span>
                                 <div class="text-xs sm:text-sm font-mono font-bold text-accent-var mb-1">1849</div>
                                 <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">캐나다 온타리오주 출생.</p>
                             </div>
                             <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#27567E] ring-4 ring-[#E9EFF6]"></span>
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#2B2F36] ring-4 ring-[#EAECEF]"></span>
                                 <div class="text-xs sm:text-sm font-mono font-bold text-accent-var mb-1">1872</div>
                                 <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">맥길 대학교 의과대학 졸업 후 의학자·교육자로 활동 시작.</p>
                             </div>
                             <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#27567E] ring-4 ring-[#E9EFF6]"></span>
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#2B2F36] ring-4 ring-[#EAECEF]"></span>
                                 <div class="text-xs sm:text-sm font-mono font-bold text-accent-var mb-1">1889 – 1905</div>
                                 <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">존스 홉킨스 병원·의과대학과 옥스퍼드 대학교에서 병상 임상 교육을 정착시킴.</p>
                             </div>
                             <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#27567E] ring-4 ring-[#E9EFF6]"></span>
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#2B2F36] ring-4 ring-[#EAECEF]"></span>
                                 <div class="text-xs sm:text-sm font-mono font-bold text-accent-var mb-1">1919</div>
                                 <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">영국 옥스퍼드에서 별세.</p>
                             </div>
@@ -1309,17 +1309,17 @@
             <div class="music-radio-card corner-bracket p-4 sm:p-6">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-stretch">
                     <div class="md:col-span-4 music-radio-deck p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5">
-                        <div id="radioDisplayScreen" class="rounded-xl bg-[#FFFFFF]/95 border border-[#8FA6C0]/65 px-3.5 py-3 shadow-inner min-h-[72px] flex flex-col justify-center text-center space-y-1">
+                        <div id="radioDisplayScreen" class="rounded-xl bg-[#FFFFFF]/95 border border-[#969EA9]/65 px-3.5 py-3 shadow-inner min-h-[72px] flex flex-col justify-center text-center space-y-1">
                             <p id="radioSelectedArtist" class="text-xs sm:text-sm text-muted-var truncate">창빈 (Stray Kids)</p>
                             <p id="radioSelectedTitle" class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">Streetlight (Feat. 방찬)</p>
                         </div>
 
                         <div class="flex items-center justify-around pt-0.5" aria-hidden="true">
                             <div class="music-dial-knob w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center">
-                                <span class="w-[1.5px] h-2.5 bg-[#475569] rounded-full -translate-y-0.5"></span>
+                                <span class="w-[1.5px] h-2.5 bg-[#4B5563] rounded-full -translate-y-0.5"></span>
                             </div>
                             <div class="music-dial-knob w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center">
-                                <span class="w-[1.5px] h-2.5 bg-[#475569] rounded-full translate-x-0.5 -translate-y-0.5 rotate-45"></span>
+                                <span class="w-[1.5px] h-2.5 bg-[#4B5563] rounded-full translate-x-0.5 -translate-y-0.5 rotate-45"></span>
                             </div>
                         </div>
                     </div>
