@@ -40,9 +40,9 @@
             --text-muted: #69707D;
             --border-line: rgba(154, 160, 172, 0.52);
             --accent-silver: #23272E;
-            --accent-sheer-blue: #5B86A8;
-            --accent-sheer-blue-soft: rgba(148, 188, 222, 0.22);
-            --accent-sheer-blue-border: rgba(126, 168, 204, 0.52);
+            --accent-sheer-blue: #46789E;
+            --accent-sheer-blue-soft: rgba(126, 176, 218, 0.34);
+            --accent-sheer-blue-border: rgba(102, 156, 202, 0.68);
             --tag-bg: linear-gradient(135deg,
                 #DCDFE4 0%,
                 #ECEEF1 44%,
@@ -55,7 +55,7 @@
                            inset 0 1px 0 rgba(255, 255, 255, 0.94),
                            inset 0 -1px 0 rgba(140, 146, 158, 0.28);
             --shadow-card-hover: 0 18px 34px -14px rgba(26, 28, 32, 0.17),
-                                 0 6px 14px -5px rgba(91, 134, 168, 0.14),
+                                 0 6px 14px -5px rgba(70, 120, 158, 0.18),
                                  inset 0 1px 0 #FFFFFF,
                                  inset 0 -1px 0 rgba(120, 126, 138, 0.36);
         }
@@ -305,9 +305,13 @@
         }
 
         .narrative-period-pill {
-            background: linear-gradient(135deg, #E2E5EA 0%, #F4F5F7 54%, #D2D6DC 100%);
-            border: 1px solid rgba(126, 168, 204, 0.56);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            background: linear-gradient(135deg,
+                rgba(148, 192, 228, 0.32) 0%,
+                rgba(246, 249, 252, 0.94) 52%,
+                rgba(126, 176, 218, 0.34) 100%
+            );
+            border: 1px solid rgba(102, 156, 202, 0.68);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(70, 120, 158, 0.08);
         }
 
         .inner-note-card {
@@ -403,9 +407,9 @@
         }
 
         .music-track-row.is-selected {
-            background: linear-gradient(135deg, #FFFFFF 0%, rgba(235, 244, 251, 0.82) 65%, #E4E7EC 100%);
-            border-color: rgba(112, 156, 194, 0.72);
-            box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px -4px rgba(112, 156, 194, 0.22);
+            background: linear-gradient(135deg, #FFFFFF 0%, rgba(176, 210, 238, 0.34) 68%, #E4E7EC 100%);
+            border-color: rgba(86, 142, 188, 0.78);
+            box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 10px -4px rgba(70, 120, 158, 0.25);
         }
 
         .ice-module {
@@ -519,7 +523,7 @@
         .tab-btn.active {
             color: var(--accent-silver);
             font-weight: 600;
-            background: linear-gradient(180deg, #FFFFFF 0%, rgba(245, 246, 248, 0.96) 100%);
+            background: linear-gradient(180deg, #FFFFFF 0%, rgba(235, 244, 251, 0.72) 100%);
             box-shadow: inset 0 1px 0 #FFFFFF;
         }
         .tab-btn::after {
@@ -528,16 +532,17 @@
             bottom: -1px;
             left: 50%;
             right: 50%;
-            height: 2px;
-            background: linear-gradient(90deg, rgba(164, 200, 230, 0.25) 0%, rgba(126, 168, 204, 0.78) 50%, rgba(164, 200, 230, 0.25) 100%);
+            height: 2.5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(130, 180, 222, 0.35) 0%, rgba(78, 134, 182, 0.92) 50%, rgba(130, 180, 222, 0.35) 100%);
             opacity: 0;
             transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                         right 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                         opacity 0.25s ease;
         }
         .tab-btn.active::after {
-            left: 6px;
-            right: 6px;
+            left: 5px;
+            right: 5px;
             opacity: 1;
         }
 
@@ -679,18 +684,18 @@
 
     <!-- 2. 상단 고정 헤더 배너 & 9개 탭 -->
     <div class="sticky top-0 z-30 sticky-header border-b border-var">
-        <div class="max-w-4xl w-full mx-auto px-3.5 sm:px-8 pt-3.5 sm:pt-6">
+        <div class="max-w-4xl w-full mx-auto px-2.5 sm:px-8 pt-3 sm:pt-6">
             <nav aria-label="아카이브 섹션 탭" class="flex items-center justify-center -mb-[1px]">
                 <div id="tabScrollContainer" class="flex items-center overflow-x-auto no-scrollbar min-w-0 gap-0.5 sm:gap-2">
-                    <button type="button" onclick="switchTab('profile')" data-tab="profile" class="tab-btn active px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">프로필</button>
-                    <button type="button" onclick="switchTab('narrative')" data-tab="narrative" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">서사</button>
-                    <button type="button" onclick="switchTab('inner')" data-tab="inner" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">내면</button>
-                    <button type="button" onclick="switchTab('changyeon')" data-tab="changyeon" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">창연</button>
-                    <button type="button" onclick="switchTab('ability')" data-tab="ability" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">능력</button>
-                    <button type="button" onclick="switchTab('dosaeng')" data-tab="dosaeng" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">도생</button>
-                    <button type="button" onclick="switchTab('relationships')" data-tab="relationships" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">관계성</button>
-                    <button type="button" onclick="switchTab('music')" data-tab="music" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">음악</button>
-                    <button type="button" onclick="switchTab('messenger')" data-tab="messenger" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">메신저</button>
+                    <button type="button" onclick="switchTab('profile')" data-tab="profile" class="tab-btn active px-2 sm:px-4 py-2 sm:py-3 text-[12.5px] sm:text-sm tracking-tight sm:tracking-wide cursor-pointer whitespace-nowrap">프로필</button>
+                    <button type="button" onclick="switchTab('narrative')" data-tab="narrative" class="tab-btn px-2 sm:px-4 py-2 sm:py-3 text-[12.5px] sm:text-sm tracking-tight sm:tracking-wide cursor-pointer whitespace-nowrap">서사</button>
+                    <button type="button" onclick="switchTab('inner')" data-tab="inner" class="tab-btn px-2 sm:px-4 py-2 sm:py-3 text-[12.5px] sm:text-sm tracking-tight sm:tracking-wide cursor-pointer whitespace-nowrap">내면</button>
+                    <button type="button" onclick="switchTab('changyeon')" data-tab="changyeon" class="tab-btn px-2 sm:px-4 py-2 sm:py-3 text-[12.5px] sm:text-sm tracking-tight sm:tracking-wide cursor-pointer whitespace-nowrap">창연</button>
+                    <button type="button" onclick="switchTab('ability')" data-tab="ability" class="tab-btn px-2 sm:px-4 py-2 sm:py-3 text-[12.5px] sm:text-sm tracking-tight sm:tracking-wide cursor-pointer whitespace-nowrap">능력</button>
+                    <button type="button" onclick="switchTab('dosaeng')" data-tab="dosaeng" class="tab-btn px-2 sm:px-4 py-2 sm:py-3 text-[12.5px] sm:text-sm tracking-tight sm:tracking-wide cursor-pointer whitespace-nowrap">도생</button>
+                    <button type="button" onclick="switchTab('relationships')" data-tab="relationships" class="tab-btn px-2 sm:px-4 py-2 sm:py-3 text-[12.5px] sm:text-sm tracking-tight sm:tracking-wide cursor-pointer whitespace-nowrap">관계성</button>
+                    <button type="button" onclick="switchTab('music')" data-tab="music" class="tab-btn px-2 sm:px-4 py-2 sm:py-3 text-[12.5px] sm:text-sm tracking-tight sm:tracking-wide cursor-pointer whitespace-nowrap">음악</button>
+                    <button type="button" onclick="switchTab('messenger')" data-tab="messenger" class="tab-btn px-2 sm:px-4 py-2 sm:py-3 text-[12.5px] sm:text-sm tracking-tight sm:tracking-wide cursor-pointer whitespace-nowrap">메신저</button>
                 </div>
             </nav>
         </div>
@@ -944,7 +949,7 @@
         <section id="panel-ability" class="tab-panel space-y-4 sm:space-y-6">
             <div class="ice-module rounded-2xl p-4 sm:p-7 space-y-4 sm:space-y-5">
                 <div class="grid grid-cols-2 gap-3 sm:gap-4">
-                    <div class="ice-sub-node rounded-2xl p-3.5 sm:p-5 border-l-4" style="border-left-color: rgba(112, 156, 194, 0.72);">
+                    <div class="ice-sub-node rounded-2xl p-3.5 sm:p-5 border-l-4" style="border-left-color: rgba(86, 142, 188, 0.88);">
                         <div class="text-xs font-mono text-muted-var uppercase mb-1">능력</div>
                         <div class="font-serif text-base sm:text-xl font-bold text-primary-var flex items-center gap-1.5 sm:gap-2">
                             <i data-lucide="snowflake" class="w-4 h-4 sm:w-5 sm:h-5 text-sheer-blue shrink-0"></i>
@@ -952,7 +957,7 @@
                         </div>
                     </div>
 
-                    <div class="ice-sub-node rounded-2xl p-3.5 sm:p-5 border-l-4" style="border-left-color: rgba(126, 168, 204, 0.45);">
+                    <div class="ice-sub-node rounded-2xl p-3.5 sm:p-5 border-l-4" style="border-left-color: rgba(112, 166, 210, 0.68);">
                         <div class="text-xs font-mono text-muted-var uppercase mb-1">계열</div>
                         <div class="font-serif text-base sm:text-xl font-bold text-primary-var">
                             제류계
@@ -1004,7 +1009,7 @@
             </div>
 
             <div class="grid grid-cols-2 gap-3 sm:gap-6">
-                <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="border-left-color: rgba(112, 156, 194, 0.72);">
+                <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="border-left-color: rgba(86, 142, 188, 0.88);">
                     <span class="font-serif text-sm sm:text-base font-bold tracking-tight text-primary-var">
                         정박이: 낡은 은제 만년필
                     </span>
@@ -1032,8 +1037,8 @@
                                 <stop offset="100%" stop-color="#878E9C" />
                             </linearGradient>
                             <linearGradient id="openPenTrimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="rgba(148, 188, 222, 0.85)" />
-                                <stop offset="55%" stop-color="#5B86A8" />
+                                <stop offset="0%" stop-color="rgba(126, 176, 218, 0.95)" />
+                                <stop offset="55%" stop-color="#46789E" />
                                 <stop offset="100%" stop-color="#6B7280" />
                             </linearGradient>
                         </defs>
@@ -1072,7 +1077,7 @@
                     </svg>
                 </div>
 
-                <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 space-y-1.5" style="border-left-color: rgba(112, 156, 194, 0.72);">
+                <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 space-y-1.5" style="border-left-color: rgba(86, 142, 188, 0.88);">
                     <span class="font-serif text-sm sm:text-base font-bold tracking-tight text-primary-var block">
                         첫 도생 계기
                     </span>
@@ -1092,22 +1097,22 @@
                         <div class="absolute top-[5px] left-0 right-0 h-[2px] bg-[#969EA9]/45"></div>
                         <div class="grid grid-cols-4 gap-3.5 sm:gap-4">
                             <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#6B95B8] ring-4 ring-[#EAECEF]"></span>
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#5588B0] ring-4 ring-[#EAECEF]"></span>
                                 <div class="text-xs sm:text-sm font-mono font-bold text-sheer-blue mb-1">1849</div>
                                 <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">캐나다 온타리오주 출생.</p>
                             </div>
                             <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#6B95B8] ring-4 ring-[#EAECEF]"></span>
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#5588B0] ring-4 ring-[#EAECEF]"></span>
                                 <div class="text-xs sm:text-sm font-mono font-bold text-sheer-blue mb-1">1872</div>
                                 <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">맥길 대학교 의과대학 졸업 후 의학자·교육자로 활동 시작.</p>
                             </div>
                             <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#6B95B8] ring-4 ring-[#EAECEF]"></span>
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#5588B0] ring-4 ring-[#EAECEF]"></span>
                                 <div class="text-xs sm:text-sm font-mono font-bold text-sheer-blue mb-1">1889 – 1905</div>
                                 <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">존스 홉킨스 병원·의과대학과 옥스퍼드 대학교에서 병상 임상 교육을 정착시킴.</p>
                             </div>
                             <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#6B95B8] ring-4 ring-[#EAECEF]"></span>
+                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#5588B0] ring-4 ring-[#EAECEF]"></span>
                                 <div class="text-xs sm:text-sm font-mono font-bold text-sheer-blue mb-1">1919</div>
                                 <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">영국 옥스퍼드에서 별세.</p>
                             </div>
