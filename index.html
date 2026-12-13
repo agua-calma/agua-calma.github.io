@@ -622,60 +622,70 @@
     <div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 select-none cursor-pointer" onclick="enterMainArchive(event)">
         <div class="max-w-md w-full flex flex-col items-center text-center">
             <div class="flex items-center gap-2.5 mb-5 text-primary-var">
-                <!-- 실버 테두리 아이스 블루 다이아몬드 (좌) -->
-                <svg width="18" height="18" viewBox="0 0 28 28" aria-hidden="true" class="shrink-0">
+                <!-- 실버 테두리 파란나비 (좌) -->
+                <svg width="20" height="20" viewBox="0 0 28 28" aria-hidden="true" class="shrink-0">
                     <defs>
-                        <linearGradient id="iceDiamondCrownIntroL" x1="15%" y1="10%" x2="85%" y2="90%">
-                            <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="55%" stop-color="#A8D5FA" />
-                            <stop offset="100%" stop-color="#5B9BD5" />
+                        <linearGradient id="blueButterflyUpperIntroL" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E6F4FF" />
+                            <stop offset="55%" stop-color="#84C1F2" />
+                            <stop offset="100%" stop-color="#3F7FB5" />
                         </linearGradient>
-                        <linearGradient id="iceDiamondPavilionIntroL" x1="20%" y1="10%" x2="80%" y2="95%">
-                            <stop offset="0%" stop-color="#89C4F4" />
-                            <stop offset="60%" stop-color="#4A86B8" />
-                            <stop offset="100%" stop-color="#2B5B84" />
+                        <linearGradient id="blueButterflyLowerIntroL" x1="15%" y1="15%" x2="85%" y2="95%">
+                            <stop offset="0%" stop-color="#74B7EB" />
+                            <stop offset="60%" stop-color="#3873A6" />
+                            <stop offset="100%" stop-color="#254E73" />
                         </linearGradient>
-                        <linearGradient id="silverDiamondRimIntroL" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <linearGradient id="silverButterflyRimIntroL" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="52%" stop-color="#94A3B8" />
+                            <stop offset="55%" stop-color="#94A3B8" />
                             <stop offset="100%" stop-color="#475569" />
                         </linearGradient>
                     </defs>
-                    <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 14,24.2 3.4,11.6"
-                             fill="url(#iceDiamondPavilionIntroL)" stroke="url(#silverDiamondRimIntroL)" stroke-width="1.55" stroke-linejoin="round" />
-                    <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 3.4,11.6"
-                             fill="url(#iceDiamondCrownIntroL)" stroke="url(#silverDiamondRimIntroL)" stroke-width="1.15" stroke-linejoin="round" />
-                    <polyline points="8.2,5.5 10.6,11.6 14,24.2" fill="none" stroke="#FFFFFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.82" />
-                    <polyline points="19.8,5.5 17.4,11.6 14,24.2" fill="none" stroke="#DCEEFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.72" />
+                    <path d="M 13.8 11.5 C 10.6 5.2 3.2 4.6 3.2 10.4 C 3.2 13.8 7.5 14.8 13.8 13.2 Z"
+                          fill="url(#blueButterflyUpperIntroL)" stroke="url(#silverButterflyRimIntroL)" stroke-width="1.35" stroke-linejoin="round" />
+                    <path d="M 14.2 11.5 C 17.4 5.2 24.8 4.6 24.8 10.4 C 24.8 13.8 20.5 14.8 14.2 13.2 Z"
+                          fill="url(#blueButterflyUpperIntroL)" stroke="url(#silverButterflyRimIntroL)" stroke-width="1.35" stroke-linejoin="round" />
+                    <path d="M 13.8 13.6 C 8.4 14.4 5.4 17.8 7.2 21.2 C 8.8 24.1 12.6 21.8 13.9 15.8 Z"
+                          fill="url(#blueButterflyLowerIntroL)" stroke="url(#silverButterflyRimIntroL)" stroke-width="1.35" stroke-linejoin="round" />
+                    <path d="M 14.2 13.6 C 19.6 14.4 22.6 17.8 20.8 21.2 C 19.2 24.1 15.4 21.8 14.1 15.8 Z"
+                          fill="url(#blueButterflyLowerIntroL)" stroke="url(#silverButterflyRimIntroL)" stroke-width="1.35" stroke-linejoin="round" />
+                    <path d="M 13.3 8.8 Q 11.4 5.8 9.6 5.6" fill="none" stroke="#64748B" stroke-width="1.05" stroke-linecap="round" />
+                    <path d="M 14.7 8.8 Q 16.6 5.8 18.4 5.6" fill="none" stroke="#64748B" stroke-width="1.05" stroke-linecap="round" />
+                    <ellipse cx="14" cy="14" rx="1.15" ry="6.2" fill="#334155" stroke="#FFFFFF" stroke-width="0.65" />
                 </svg>
                 <p class="text-xs sm:text-sm font-serif italic tracking-[0.08em] text-primary-var">
                     Donde brilla el verano, permanece la calma
                 </p>
-                <!-- 실버 테두리 아이스 블루 다이아몬드 (우) -->
-                <svg width="18" height="18" viewBox="0 0 28 28" aria-hidden="true" class="shrink-0">
+                <!-- 실버 테두리 파란나비 (우) -->
+                <svg width="20" height="20" viewBox="0 0 28 28" aria-hidden="true" class="shrink-0">
                     <defs>
-                        <linearGradient id="iceDiamondCrownIntroR" x1="15%" y1="10%" x2="85%" y2="90%">
-                            <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="55%" stop-color="#A8D5FA" />
-                            <stop offset="100%" stop-color="#5B9BD5" />
+                        <linearGradient id="blueButterflyUpperIntroR" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E6F4FF" />
+                            <stop offset="55%" stop-color="#84C1F2" />
+                            <stop offset="100%" stop-color="#3F7FB5" />
                         </linearGradient>
-                        <linearGradient id="iceDiamondPavilionIntroR" x1="20%" y1="10%" x2="80%" y2="95%">
-                            <stop offset="0%" stop-color="#89C4F4" />
-                            <stop offset="60%" stop-color="#4A86B8" />
-                            <stop offset="100%" stop-color="#2B5B84" />
+                        <linearGradient id="blueButterflyLowerIntroR" x1="15%" y1="15%" x2="85%" y2="95%">
+                            <stop offset="0%" stop-color="#74B7EB" />
+                            <stop offset="60%" stop-color="#3873A6" />
+                            <stop offset="100%" stop-color="#254E73" />
                         </linearGradient>
-                        <linearGradient id="silverDiamondRimIntroR" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <linearGradient id="silverButterflyRimIntroR" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="52%" stop-color="#94A3B8" />
+                            <stop offset="55%" stop-color="#94A3B8" />
                             <stop offset="100%" stop-color="#475569" />
                         </linearGradient>
                     </defs>
-                    <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 14,24.2 3.4,11.6"
-                             fill="url(#iceDiamondPavilionIntroR)" stroke="url(#silverDiamondRimIntroR)" stroke-width="1.55" stroke-linejoin="round" />
-                    <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 3.4,11.6"
-                             fill="url(#iceDiamondCrownIntroR)" stroke="url(#silverDiamondRimIntroR)" stroke-width="1.15" stroke-linejoin="round" />
-                    <polyline points="8.2,5.5 10.6,11.6 14,24.2" fill="none" stroke="#FFFFFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.82" />
-                    <polyline points="19.8,5.5 17.4,11.6 14,24.2" fill="none" stroke="#DCEEFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.72" />
+                    <path d="M 13.8 11.5 C 10.6 5.2 3.2 4.6 3.2 10.4 C 3.2 13.8 7.5 14.8 13.8 13.2 Z"
+                          fill="url(#blueButterflyUpperIntroR)" stroke="url(#silverButterflyRimIntroR)" stroke-width="1.35" stroke-linejoin="round" />
+                    <path d="M 14.2 11.5 C 17.4 5.2 24.8 4.6 24.8 10.4 C 24.8 13.8 20.5 14.8 14.2 13.2 Z"
+                          fill="url(#blueButterflyUpperIntroR)" stroke="url(#silverButterflyRimIntroR)" stroke-width="1.35" stroke-linejoin="round" />
+                    <path d="M 13.8 13.6 C 8.4 14.4 5.4 17.8 7.2 21.2 C 8.8 24.1 12.6 21.8 13.9 15.8 Z"
+                          fill="url(#blueButterflyLowerIntroR)" stroke="url(#silverButterflyRimIntroR)" stroke-width="1.35" stroke-linejoin="round" />
+                    <path d="M 14.2 13.6 C 19.6 14.4 22.6 17.8 20.8 21.2 C 19.2 24.1 15.4 21.8 14.1 15.8 Z"
+                          fill="url(#blueButterflyLowerIntroR)" stroke="url(#silverButterflyRimIntroR)" stroke-width="1.35" stroke-linejoin="round" />
+                    <path d="M 13.3 8.8 Q 11.4 5.8 9.6 5.6" fill="none" stroke="#64748B" stroke-width="1.05" stroke-linecap="round" />
+                    <path d="M 14.7 8.8 Q 16.6 5.8 18.4 5.6" fill="none" stroke="#64748B" stroke-width="1.05" stroke-linecap="round" />
+                    <ellipse cx="14" cy="14" rx="1.15" ry="6.2" fill="#334155" stroke="#FFFFFF" stroke-width="0.65" />
                 </svg>
             </div>
 
@@ -738,30 +748,35 @@
         <div class="max-w-4xl w-full mx-auto px-3.5 sm:px-8 pt-3.5 sm:pt-6">
             <nav aria-label="아카이브 섹션 탭" class="flex items-center justify-between gap-1.5 sm:gap-2 -mb-[1px]">
                 <button type="button" onclick="reopenOpeningIntro()" title="인트로 보기" aria-label="인트로 보기" class="shrink-0 header-motif cursor-pointer p-0.5 rounded focus:outline-none">
-                    <svg width="17" height="17" viewBox="0 0 28 28" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 28 28" aria-hidden="true">
                         <defs>
-                            <linearGradient id="iceDiamondCrownNavL" x1="15%" y1="10%" x2="85%" y2="90%">
-                                <stop offset="0%" stop-color="#FFFFFF" />
-                                <stop offset="55%" stop-color="#A8D5FA" />
-                                <stop offset="100%" stop-color="#5B9BD5" />
+                            <linearGradient id="blueButterflyUpperNavL" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#E6F4FF" />
+                                <stop offset="55%" stop-color="#84C1F2" />
+                                <stop offset="100%" stop-color="#3F7FB5" />
                             </linearGradient>
-                            <linearGradient id="iceDiamondPavilionNavL" x1="20%" y1="10%" x2="80%" y2="95%">
-                                <stop offset="0%" stop-color="#89C4F4" />
-                                <stop offset="60%" stop-color="#4A86B8" />
-                                <stop offset="100%" stop-color="#2B5B84" />
+                            <linearGradient id="blueButterflyLowerNavL" x1="15%" y1="15%" x2="85%" y2="95%">
+                                <stop offset="0%" stop-color="#74B7EB" />
+                                <stop offset="60%" stop-color="#3873A6" />
+                                <stop offset="100%" stop-color="#254E73" />
                             </linearGradient>
-                            <linearGradient id="silverDiamondRimNavL" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <linearGradient id="silverButterflyRimNavL" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#FFFFFF" />
-                                <stop offset="52%" stop-color="#94A3B8" />
+                                <stop offset="55%" stop-color="#94A3B8" />
                                 <stop offset="100%" stop-color="#475569" />
                             </linearGradient>
                         </defs>
-                        <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 14,24.2 3.4,11.6"
-                                 fill="url(#iceDiamondPavilionNavL)" stroke="url(#silverDiamondRimNavL)" stroke-width="1.55" stroke-linejoin="round" />
-                        <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 3.4,11.6"
-                                 fill="url(#iceDiamondCrownNavL)" stroke="url(#silverDiamondRimNavL)" stroke-width="1.15" stroke-linejoin="round" />
-                        <polyline points="8.2,5.5 10.6,11.6 14,24.2" fill="none" stroke="#FFFFFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.82" />
-                        <polyline points="19.8,5.5 17.4,11.6 14,24.2" fill="none" stroke="#DCEEFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.72" />
+                        <path d="M 13.8 11.5 C 10.6 5.2 3.2 4.6 3.2 10.4 C 3.2 13.8 7.5 14.8 13.8 13.2 Z"
+                              fill="url(#blueButterflyUpperNavL)" stroke="url(#silverButterflyRimNavL)" stroke-width="1.35" stroke-linejoin="round" />
+                        <path d="M 14.2 11.5 C 17.4 5.2 24.8 4.6 24.8 10.4 C 24.8 13.8 20.5 14.8 14.2 13.2 Z"
+                              fill="url(#blueButterflyUpperNavL)" stroke="url(#silverButterflyRimNavL)" stroke-width="1.35" stroke-linejoin="round" />
+                        <path d="M 13.8 13.6 C 8.4 14.4 5.4 17.8 7.2 21.2 C 8.8 24.1 12.6 21.8 13.9 15.8 Z"
+                              fill="url(#blueButterflyLowerNavL)" stroke="url(#silverButterflyRimNavL)" stroke-width="1.35" stroke-linejoin="round" />
+                        <path d="M 14.2 13.6 C 19.6 14.4 22.6 17.8 20.8 21.2 C 19.2 24.1 15.4 21.8 14.1 15.8 Z"
+                              fill="url(#blueButterflyLowerNavL)" stroke="url(#silverButterflyRimNavL)" stroke-width="1.35" stroke-linejoin="round" />
+                        <path d="M 13.3 8.8 Q 11.4 5.8 9.6 5.6" fill="none" stroke="#64748B" stroke-width="1.05" stroke-linecap="round" />
+                        <path d="M 14.7 8.8 Q 16.6 5.8 18.4 5.6" fill="none" stroke="#64748B" stroke-width="1.05" stroke-linecap="round" />
+                        <ellipse cx="14" cy="14" rx="1.15" ry="6.2" fill="#334155" stroke="#FFFFFF" stroke-width="0.65" />
                     </svg>
                 </button>
                 <div id="tabScrollContainer" class="flex items-center overflow-x-auto no-scrollbar min-w-0 gap-0.5 sm:gap-2">
@@ -776,30 +791,35 @@
                     <button type="button" onclick="switchTab('messenger')" data-tab="messenger" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">메신저</button>
                 </div>
                 <button type="button" onclick="scrollToTopSmooth()" title="맨 위로 이동" aria-label="맨 위로 이동" class="shrink-0 header-motif cursor-pointer p-0.5 rounded focus:outline-none">
-                    <svg width="17" height="17" viewBox="0 0 28 28" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 28 28" aria-hidden="true">
                         <defs>
-                            <linearGradient id="iceDiamondCrownNavR" x1="15%" y1="10%" x2="85%" y2="90%">
-                                <stop offset="0%" stop-color="#FFFFFF" />
-                                <stop offset="55%" stop-color="#A8D5FA" />
-                                <stop offset="100%" stop-color="#5B9BD5" />
+                            <linearGradient id="blueButterflyUpperNavR" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#E6F4FF" />
+                                <stop offset="55%" stop-color="#84C1F2" />
+                                <stop offset="100%" stop-color="#3F7FB5" />
                             </linearGradient>
-                            <linearGradient id="iceDiamondPavilionNavR" x1="20%" y1="10%" x2="80%" y2="95%">
-                                <stop offset="0%" stop-color="#89C4F4" />
-                                <stop offset="60%" stop-color="#4A86B8" />
-                                <stop offset="100%" stop-color="#2B5B84" />
+                            <linearGradient id="blueButterflyLowerNavR" x1="15%" y1="15%" x2="85%" y2="95%">
+                                <stop offset="0%" stop-color="#74B7EB" />
+                                <stop offset="60%" stop-color="#3873A6" />
+                                <stop offset="100%" stop-color="#254E73" />
                             </linearGradient>
-                            <linearGradient id="silverDiamondRimNavR" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <linearGradient id="silverButterflyRimNavR" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#FFFFFF" />
-                                <stop offset="52%" stop-color="#94A3B8" />
+                                <stop offset="55%" stop-color="#94A3B8" />
                                 <stop offset="100%" stop-color="#475569" />
                             </linearGradient>
                         </defs>
-                        <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 14,24.2 3.4,11.6"
-                                 fill="url(#iceDiamondPavilionNavR)" stroke="url(#silverDiamondRimNavR)" stroke-width="1.55" stroke-linejoin="round" />
-                        <polygon points="8.2,5.5 19.8,5.5 24.6,11.6 3.4,11.6"
-                                 fill="url(#iceDiamondCrownNavR)" stroke="url(#silverDiamondRimNavR)" stroke-width="1.15" stroke-linejoin="round" />
-                        <polyline points="8.2,5.5 10.6,11.6 14,24.2" fill="none" stroke="#FFFFFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.82" />
-                        <polyline points="19.8,5.5 17.4,11.6 14,24.2" fill="none" stroke="#DCEEFF" stroke-width="0.95" stroke-linejoin="round" opacity="0.72" />
+                        <path d="M 13.8 11.5 C 10.6 5.2 3.2 4.6 3.2 10.4 C 3.2 13.8 7.5 14.8 13.8 13.2 Z"
+                              fill="url(#blueButterflyUpperNavR)" stroke="url(#silverButterflyRimNavR)" stroke-width="1.35" stroke-linejoin="round" />
+                        <path d="M 14.2 11.5 C 17.4 5.2 24.8 4.6 24.8 10.4 C 24.8 13.8 20.5 14.8 14.2 13.2 Z"
+                              fill="url(#blueButterflyUpperNavR)" stroke="url(#silverButterflyRimNavR)" stroke-width="1.35" stroke-linejoin="round" />
+                        <path d="M 13.8 13.6 C 8.4 14.4 5.4 17.8 7.2 21.2 C 8.8 24.1 12.6 21.8 13.9 15.8 Z"
+                              fill="url(#blueButterflyLowerNavR)" stroke="url(#silverButterflyRimNavR)" stroke-width="1.35" stroke-linejoin="round" />
+                        <path d="M 14.2 13.6 C 19.6 14.4 22.6 17.8 20.8 21.2 C 19.2 24.1 15.4 21.8 14.1 15.8 Z"
+                              fill="url(#blueButterflyLowerNavR)" stroke="url(#silverButterflyRimNavR)" stroke-width="1.35" stroke-linejoin="round" />
+                        <path d="M 13.3 8.8 Q 11.4 5.8 9.6 5.6" fill="none" stroke="#64748B" stroke-width="1.05" stroke-linecap="round" />
+                        <path d="M 14.7 8.8 Q 16.6 5.8 18.4 5.6" fill="none" stroke="#64748B" stroke-width="1.05" stroke-linecap="round" />
+                        <ellipse cx="14" cy="14" rx="1.15" ry="6.2" fill="#334155" stroke="#FFFFFF" stroke-width="0.65" />
                     </svg>
                 </button>
             </nav>
