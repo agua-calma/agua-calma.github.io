@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -183,11 +182,21 @@
             width: 100%;
             text-align: left;
             cursor: pointer;
+            background: linear-gradient(90deg,
+                rgba(206, 210, 216, 0.68) 0%,
+                rgba(249, 250, 251, 0.94) 50%,
+                rgba(198, 202, 209, 0.7) 100%
+            );
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
             transition: background 0.22s ease, box-shadow 0.22s ease;
         }
 
         .record-card-header:hover {
-            background-color: rgba(255, 255, 255, 0.52);
+            background: linear-gradient(90deg,
+                rgba(214, 218, 224, 0.75) 0%,
+                #FFFFFF 50%,
+                rgba(206, 210, 216, 0.78) 100%
+            );
         }
 
         .record-card.is-open .record-card-header {
@@ -524,11 +533,8 @@
         .tab-btn.active {
             color: var(--accent-silver);
             font-weight: 600;
-            background: linear-gradient(180deg,
-                rgba(255, 255, 255, 0.72) 0%,
-                rgba(241, 242, 244, 0.45) 100%
-            );
-            border-radius: 10px 10px 0 0;
+            background: transparent;
+            border-radius: 0;
         }
         .tab-btn::after {
             content: '';
@@ -1013,10 +1019,10 @@
 
             <div class="grid grid-cols-2 gap-3 sm:gap-6">
                 <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="border-left-color: rgba(112, 156, 194, 0.72);">
-                    <span class="font-serif text-sm sm:text-base font-bold tracking-tight text-primary-var">
+                    <span class="font-serif text-sm sm:text-lg sm:leading-snug font-bold tracking-tight text-primary-var">
                         정박이: 낡은 은제 만년필
                     </span>
-                    <svg width="84" height="54" viewBox="0 0 112 72" aria-hidden="true" class="shrink-0 self-end sm:self-center drop-shadow-sm">
+                    <svg width="84" height="54" viewBox="0 0 112 72" aria-hidden="true" class="sm:w-[96px] sm:h-[62px] shrink-0 self-end sm:self-center drop-shadow-sm">
                         <defs>
                             <linearGradient id="openNotebookCoverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#E5E7EB" />
