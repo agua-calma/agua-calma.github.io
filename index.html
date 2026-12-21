@@ -727,28 +727,28 @@
     <div class="gradient-mist-layer"></div>
 
 <!-- 1. 오프닝 시퀀스 -->
-    <div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 select-none cursor-pointer" onclick="enterMainArchive(event)">
-        <div class="max-w-md w-full flex flex-col items-center text-center">
-            <p id="openingPhrase" class="ink-reveal text-xs sm:text-sm font-serif italic tracking-[0.08em] text-sheer-blue">
-                Donde brilla el verano, permanece la calma
+<div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto px-6 py-10 select-none cursor-pointer" onclick="enterMainArchive(event)">
+    <div class="max-w-md w-full flex flex-col items-center text-center my-auto">
+        <p id="openingPhrase" class="ink-reveal text-xs sm:text-sm font-serif italic tracking-[0.08em] text-sheer-blue">
+            Donde brilla el verano, permanece la calma
+        </p>
+
+        <h1 class="mt-10 sm:mt-14 font-serif text-5xl sm:text-6xl font-bold leading-none tracking-[0.1em] text-primary-var">
+            <span id="openingTitle" class="name-write-mask metallic-silver-text">황은비</span>
+        </h1>
+
+        <div class="mt-10 sm:mt-14 min-h-[48px] flex items-center justify-center">
+            <p id="loadingNotice" class="text-xs sm:text-[13px] font-serif text-muted-var tracking-wide">
+                기록을 불러오는 중입니다...
             </p>
 
-            <h1 class="mt-14 sm:mt-16 font-serif text-5xl sm:text-6xl font-bold leading-none tracking-[0.1em] text-primary-var">
-                <span id="openingTitle" class="name-write-mask metallic-silver-text">황은비</span>
-            </h1>
-
-            <div class="mt-14 sm:mt-16 min-h-[48px] flex items-center justify-center">
-                <p id="loadingNotice" class="text-xs sm:text-[13px] font-serif text-muted-var tracking-wide">
-                    기록을 불러오는 중입니다...
-                </p>
-
-                <button id="enterArchiveBtn" type="button" onclick="enterMainArchive(event)"
-                        class="hidden metallic-silver-btn px-7 py-2.5 rounded-full text-[#1A1C20] text-xs font-serif font-semibold tracking-[0.18em] cursor-pointer transition-all duration-300">
-                    들어가기
-                </button>
-            </div>
+            <button id="enterArchiveBtn" type="button" onclick="enterMainArchive(event)"
+                    class="hidden metallic-silver-btn px-7 py-2.5 rounded-full text-[#1A1C20] text-xs font-serif font-semibold tracking-[0.18em] cursor-pointer transition-all duration-300">
+                들어가기
+            </button>
         </div>
     </div>
+</div>
 
     <!-- 2. 상단 배너 & 9개 탭 -->
     <div class="sticky top-0 z-30 sticky-header">
