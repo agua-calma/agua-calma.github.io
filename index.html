@@ -76,12 +76,16 @@
             font-family: 'Noto Serif KR', 'Gowun Batang', serif;
             background-color: var(--bg-main);
             background-image: var(--bg-gradient);
-            background-attachment: fixed;
             color: var(--text-primary);
             line-height: 1.72;
             letter-spacing: -0.008em;
             transition: background-color 0.4s ease, color 0.4s ease;
             overflow-x: hidden;
+        }
+
+        :is(button, a, [tabindex]):focus-visible {
+            outline: 2px solid rgba(91, 134, 168, 0.85);
+            outline-offset: 2px;
         }
 
         .bg-texture-overlay {
@@ -402,6 +406,29 @@
             background: conic-gradient(from 45deg, #FFFFFF, #D1D5DB, #F3F4F6, #A8AFB9, #FFFFFF);
             border: 1px solid #878E9C;
             box-shadow: 0 3px 6px -2px rgba(26, 28, 32, 0.14), inset 0 1px 1px #FFFFFF;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .music-eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background: var(--accent-sheer-blue);
+            opacity: 0.45;
+            transition: height 0.25s ease, opacity 0.25s ease;
+        }
+
+        .music-radio-card.is-tuned .music-eq-bar {
+            opacity: 0.9;
+            animation: eqPulse 1.5s ease-in-out infinite;
+        }
+
+        .music-radio-card.is-tuned .music-eq-bar:nth-child(2) { animation-delay: 0.18s; }
+        .music-radio-card.is-tuned .music-eq-bar:nth-child(3) { animation-delay: 0.36s; }
+        .music-radio-card.is-tuned .music-eq-bar:nth-child(4) { animation-delay: 0.54s; }
+
+        @keyframes eqPulse {
+            0%, 100% { height: 6px; }
+            50% { height: 16px; }
         }
 
         .music-track-row {
@@ -512,9 +539,10 @@
         }
 
         .sticky-header {
-            background: transparent;
-            border-bottom: none;
-            box-shadow: none;
+            background: rgba(234, 236, 239, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(154, 160, 172, 0.24);
             transition: background 0.5s ease, border-color 0.4s ease;
         }
 
@@ -621,6 +649,20 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .gradient-mist-layer::before,
+            .gradient-mist-layer::after,
+            .music-radio-card.is-tuned .music-eq-bar {
+                animation: none !important;
+            }
+            .tab-panel {
+                animation: none !important;
+            }
+            * {
+                transition-duration: 0.05s !important;
+            }
+        }
     </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col relative">
@@ -654,7 +696,7 @@
                             <stop offset="100%" stop-color="#374151" />
                         </linearGradient>
                         <clipPath id="inkRevealClip">
-                            <rect id="inkClipRect" x="65" y="15" width="0" height="100" />
+                            <rect id="inkClipRect" x="30" y="15" width="0" height="110" />
                         </clipPath>
                     </defs>
 
@@ -693,25 +735,25 @@
 
     <!-- 2. 상단 배너 & 9개 탭 -->
     <div class="sticky top-0 z-30 sticky-header">
-        <div class="max-w-4xl w-full mx-auto px-3.5 sm:px-8 pt-3.5 sm:pt-6">
+        <div class="max-w-4xl w-full mx-auto px-3.5 sm:px-8 pt-2.5 sm:pt-4 pb-1">
             <nav aria-label="아카이브 섹션 탭" class="flex items-center justify-center">
-                <div id="tabScrollContainer" class="flex items-center overflow-x-auto no-scrollbar min-w-0 gap-0.5 sm:gap-2">
-                    <button type="button" onclick="switchTab('profile')" data-tab="profile" class="tab-btn active px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">프로필</button>
-                    <button type="button" onclick="switchTab('narrative')" data-tab="narrative" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">서사</button>
-                    <button type="button" onclick="switchTab('inner')" data-tab="inner" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">내면</button>
-                    <button type="button" onclick="switchTab('changyeon')" data-tab="changyeon" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">창연</button>
-                    <button type="button" onclick="switchTab('ability')" data-tab="ability" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">능력</button>
-                    <button type="button" onclick="switchTab('dosaeng')" data-tab="dosaeng" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">도생</button>
-                    <button type="button" onclick="switchTab('relationships')" data-tab="relationships" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">관계성</button>
-                    <button type="button" onclick="switchTab('music')" data-tab="music" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">음악</button>
-                    <button type="button" onclick="switchTab('messenger')" data-tab="messenger" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">메신저</button>
+                <div id="tabScrollContainer" role="tablist" class="flex items-center overflow-x-auto no-scrollbar min-w-0 gap-0.5 sm:gap-2">
+                    <button type="button" role="tab" aria-selected="true" onclick="switchTab('profile')" data-tab="profile" class="tab-btn active px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">프로필</button>
+                    <button type="button" role="tab" aria-selected="false" onclick="switchTab('narrative')" data-tab="narrative" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">서사</button>
+                    <button type="button" role="tab" aria-selected="false" onclick="switchTab('inner')" data-tab="inner" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">내면</button>
+                    <button type="button" role="tab" aria-selected="false" onclick="switchTab('changyeon')" data-tab="changyeon" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">창연</button>
+                    <button type="button" role="tab" aria-selected="false" onclick="switchTab('ability')" data-tab="ability" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">능력</button>
+                    <button type="button" role="tab" aria-selected="false" onclick="switchTab('dosaeng')" data-tab="dosaeng" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">도생</button>
+                    <button type="button" role="tab" aria-selected="false" onclick="switchTab('relationships')" data-tab="relationships" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">관계성</button>
+                    <button type="button" role="tab" aria-selected="false" onclick="switchTab('music')" data-tab="music" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">음악</button>
+                    <button type="button" role="tab" aria-selected="false" onclick="switchTab('messenger')" data-tab="messenger" class="tab-btn px-2.5 sm:px-4 py-2.5 sm:py-3 text-[13.5px] sm:text-sm tracking-wide cursor-pointer whitespace-nowrap">메신저</button>
                 </div>
             </nav>
         </div>
     </div>
 
     <!-- 3. 본문 콘텐츠 영역 -->
-    <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-3.5 sm:px-8 pt-5 sm:pt-9 pb-20">
+    <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-3.5 sm:px-8 pt-5 sm:pt-9 pb-12">
 
         <!-- [TAB 1: 프로필] -->
         <section id="panel-profile" class="tab-panel active space-y-3.5 sm:space-y-6">
@@ -770,7 +812,7 @@
                         class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                         <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">5살</span>
-                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">조용히 스민 냉기</h3>
+                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">조용히 스민 냉기</h3>
                     </div>
                     <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
                 </button>
@@ -790,7 +832,7 @@
                         class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                         <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">15살 봄~가을</span>
-                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">친구와의 일화</h3>
+                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">친구와의 일화</h3>
                     </div>
                     <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
                 </button>
@@ -810,7 +852,7 @@
                         class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                         <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">16~20살</span>
-                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">심리학과 철학, 의대 진학</h3>
+                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">심리학과 철학, 의대 진학</h3>
                     </div>
                     <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
                 </button>
@@ -830,7 +872,7 @@
                         class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                         <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">22살</span>
-                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">물살을 막아내다</h3>
+                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">물살을 막아내다</h3>
                     </div>
                     <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
                 </button>
@@ -850,7 +892,7 @@
                         class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                         <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">24살</span>
-                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">창연의 호위가 되다</h3>
+                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">창연의 호위가 되다</h3>
                     </div>
                     <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
                 </button>
@@ -870,7 +912,7 @@
                         class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                         <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">28살</span>
-                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">정신의학자가 되다</h3>
+                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">정신의학자가 되다</h3>
                     </div>
                     <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
                 </button>
@@ -1155,7 +1197,7 @@
                                 class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                             <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                                 <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1884 - 1889</span>
-                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">존스 홉킨스 병원 개원</h4>
+                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">존스 홉킨스 병원 개원</h4>
                             </div>
                             <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
                         </button>
@@ -1175,7 +1217,7 @@
                                 class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                             <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                                 <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1892</span>
-                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">『내과학의 원리와 실제』 초판 출간</h4>
+                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">『내과학의 원리와 실제』 초판 출간</h4>
                             </div>
                             <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
                         </button>
@@ -1195,7 +1237,7 @@
                                 class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                             <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                                 <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1893</span>
-                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">존스 홉킨스 의과대학 개교</h4>
+                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">존스 홉킨스 의과대학 개교</h4>
                             </div>
                             <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
                         </button>
@@ -1215,7 +1257,7 @@
                                 class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                             <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                                 <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1898</span>
-                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">왕립 학회 회원 선출</h4>
+                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">왕립 학회 회원 선출</h4>
                             </div>
                             <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
                         </button>
@@ -1235,7 +1277,7 @@
                                 class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                             <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                                 <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1905</span>
-                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">옥스퍼드 대학교 왕립 석좌교수 부임</h4>
+                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">옥스퍼드 대학교 왕립 석좌교수 부임</h4>
                             </div>
                             <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
                         </button>
@@ -1255,7 +1297,7 @@
                                 class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
                             <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                                 <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1911 - 1919</span>
-                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">준 남작 작위 수여와 영원한 안식</h4>
+                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">준 남작 작위 수여와 영원한 안식</h4>
                             </div>
                             <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
                         </button>
@@ -1324,7 +1366,7 @@
                     <div class="rel-mini-body">
                         <div class="rel-mini-body-inner">
                             <div class="px-3.5 sm:px-5 py-3.5 sm:py-4 text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.7] sm:leading-[1.82]">
-                                정신의학자와 환자로 처음 만난 사이. 치료가 끝난 뒤에도 인연을 이어가며 가까워졌고, 현재는 서로 편하게 지내는 친한 친구 사이임
+                                정신의학자와 환자로 처음 만난 사이. 치료가 끝난 뒤에도 인연을 이어가며 가까워졌고, 현재는 서로 편하게 지내는 친한 친구 사이임.
                             </div>
                         </div>
                     </div>
@@ -1334,7 +1376,7 @@
 
         <!-- [TAB 8: 음악] -->
         <section id="panel-music" class="tab-panel space-y-4 sm:space-y-6">
-            <div class="music-radio-card corner-bracket p-4 sm:p-6">
+            <div id="musicRadioCard" class="music-radio-card is-tuned corner-bracket p-4 sm:p-6">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-stretch">
                     <div class="md:col-span-4 music-radio-deck p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5">
                         <div id="radioDisplayScreen" class="rounded-xl bg-[#FFFFFF]/95 border border-[#969EA9]/65 px-3.5 py-3 shadow-inner min-h-[72px] flex flex-col justify-center text-center space-y-1">
@@ -1342,34 +1384,44 @@
                             <p id="radioSelectedTitle" class="font-serif text-sm sm:text-base font-bold text-primary-var truncate">Streetlight (Feat. 방찬)</p>
                         </div>
 
-                        <div class="flex items-center justify-around pt-0.5" aria-hidden="true">
-                            <div class="music-dial-knob w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center">
-                                <span class="w-[1.5px] h-2.5 bg-[#4B5563] rounded-full -translate-y-0.5"></span>
+                        <div class="flex items-center justify-between gap-2 pt-0.5">
+                            <button type="button" onclick="stepRadioTrack(-1)" aria-label="이전 곡"
+                                    class="music-dial-knob w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center cursor-pointer text-[#3E434C] hover:text-primary-var">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+
+                            <div class="flex items-end gap-1 h-4" aria-hidden="true">
+                                <span class="music-eq-bar h-2"></span>
+                                <span class="music-eq-bar h-4"></span>
+                                <span class="music-eq-bar h-2.5"></span>
+                                <span class="music-eq-bar h-3.5"></span>
                             </div>
-                            <div class="music-dial-knob w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center">
-                                <span class="w-[1.5px] h-2.5 bg-[#4B5563] rounded-full translate-x-0.5 -translate-y-0.5 rotate-45"></span>
-                            </div>
+
+                            <button type="button" onclick="stepRadioTrack(1)" aria-label="다음 곡"
+                                    class="music-dial-knob w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center cursor-pointer text-[#3E434C] hover:text-primary-var">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
                         </div>
                     </div>
 
                     <div class="md:col-span-8 flex flex-col justify-center">
                         <ol class="space-y-2 sm:space-y-2.5 font-serif">
                             <li>
-                                <button type="button" onclick="selectRadioTrack(this, '창빈 (Stray Kids)', 'Streetlight (Feat. 방찬)')"
+                                <button type="button" aria-pressed="true" onclick="selectRadioTrack(this, '창빈 (Stray Kids)', 'Streetlight (Feat. 방찬)')"
                                         class="music-track-row is-selected rounded-xl px-3.5 sm:px-4 py-3 sm:py-3.5 flex items-center justify-between gap-3 sm:gap-4">
                                     <span class="text-xs sm:text-sm text-muted-var truncate">창빈 (Stray Kids)</span>
                                     <span class="font-bold text-[13.5px] sm:text-base text-primary-var text-right shrink-0">Streetlight (Feat. 방찬)</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" onclick="selectRadioTrack(this, 'SEVENTEEN(세븐틴)', '바람개비')"
+                                <button type="button" aria-pressed="false" onclick="selectRadioTrack(this, 'SEVENTEEN(세븐틴)', '바람개비')"
                                         class="music-track-row rounded-xl px-3.5 sm:px-4 py-3 sm:py-3.5 flex items-center justify-between gap-3 sm:gap-4">
                                     <span class="text-xs sm:text-sm text-muted-var truncate">SEVENTEEN(세븐틴)</span>
                                     <span class="font-bold text-[13.5px] sm:text-base text-primary-var text-right shrink-0">바람개비</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" onclick="selectRadioTrack(this, 'Fly To The Sky', '이별, 하루 전')"
+                                <button type="button" aria-pressed="false" onclick="selectRadioTrack(this, 'Fly To The Sky', '이별, 하루 전')"
                                         class="music-track-row rounded-xl px-3.5 sm:px-4 py-3 sm:py-3.5 flex items-center justify-between gap-3 sm:gap-4">
                                     <span class="text-xs sm:text-sm text-muted-var truncate">Fly To The Sky</span>
                                     <span class="font-bold text-[13.5px] sm:text-base text-primary-var text-right shrink-0">이별, 하루 전</span>
@@ -1406,13 +1458,38 @@
             </div>
         </section>
 
+        <!-- 하단 유틸리티 -->
+        <footer class="relative z-10 mt-10 flex items-center justify-center gap-3 text-xs text-muted-var">
+            <button type="button" onclick="reopenOpeningIntro()"
+                    class="px-3.5 py-1.5 rounded-full border border-[#969EA9]/60 bg-white/55 hover:bg-white/85 text-secondary-var transition-colors cursor-pointer">
+                오프닝 다시 보기
+            </button>
+            <button type="button" onclick="scrollToTopSmooth()"
+                    class="px-3.5 py-1.5 rounded-full border border-[#969EA9]/60 bg-white/55 hover:bg-white/85 text-secondary-var transition-colors cursor-pointer">
+                맨 위로
+            </button>
+        </footer>
+
     </main>
 
     <!-- 4. 스크립트 -->
     <script>
-        try {
-            if (window.lucide) lucide.createIcons();
-        } catch (e) {}
+        const TAB_STORAGE_KEY = 'hwang_eunbi_active_tab';
+        const RADIO_TRACKS = [
+            { artist: '창빈 (Stray Kids)', title: 'Streetlight (Feat. 방찬)' },
+            { artist: 'SEVENTEEN(세븐틴)', title: '바람개비' },
+            { artist: 'Fly To The Sky', title: '이별, 하루 전' }
+        ];
+        let currentRadioIndex = 0;
+
+        function initLucideIcons() {
+            try {
+                if (window.lucide) lucide.createIcons();
+            } catch (e) {}
+        }
+
+        initLucideIcons();
+        window.addEventListener('load', initLucideIcons, { once: true });
 
         function selectRadioTrack(btn, artist, title) {
             const panel = document.getElementById('panel-music');
@@ -1421,24 +1498,51 @@
 
             if (!panel || !artistEl || !titleEl) return;
 
-            panel.querySelectorAll('.music-track-row').forEach(row => {
-                row.classList.remove('is-selected');
+            const rows = Array.from(panel.querySelectorAll('.music-track-row'));
+            rows.forEach((row, idx) => {
+                const isTarget = row === btn;
+                row.classList.toggle('is-selected', isTarget);
+                row.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+                if (isTarget) currentRadioIndex = idx;
             });
 
-            btn.classList.add('is-selected');
             artistEl.textContent = artist;
             titleEl.textContent = title;
         }
 
-        function switchTab(tabId) {
+        function stepRadioTrack(delta) {
+            const panel = document.getElementById('panel-music');
+            if (!panel) return;
+            const rows = Array.from(panel.querySelectorAll('.music-track-row'));
+            if (!rows.length) return;
+
+            currentRadioIndex = (currentRadioIndex + delta + rows.length) % rows.length;
+            const track = RADIO_TRACKS[currentRadioIndex];
+            const targetBtn = rows[currentRadioIndex];
+            if (track && targetBtn) {
+                selectRadioTrack(targetBtn, track.artist, track.title);
+            }
+        }
+
+        function switchTab(tabId, persist = true) {
             const container = document.getElementById('tabScrollContainer');
             let activeBtn = null;
 
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 const isActive = btn.dataset.tab === tabId;
                 btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
                 if (isActive) activeBtn = btn;
             });
+
+            if (!activeBtn) {
+                tabId = 'profile';
+                activeBtn = document.querySelector('.tab-btn[data-tab="profile"]');
+                if (activeBtn) {
+                    activeBtn.classList.add('active');
+                    activeBtn.setAttribute('aria-selected', 'true');
+                }
+            }
 
             if (container && activeBtn) {
                 const targetScrollLeft = activeBtn.offsetLeft - (container.clientWidth / 2) + (activeBtn.offsetWidth / 2);
@@ -1455,6 +1559,12 @@
             if (targetPanel) {
                 targetPanel.classList.add('active');
             }
+
+            if (persist) {
+                try {
+                    sessionStorage.setItem(TAB_STORAGE_KEY, tabId);
+                } catch (e) {}
+            }
         }
 
         let writingAnimFrame = null;
@@ -1470,7 +1580,7 @@
             const statusText = document.getElementById('writingStatusText');
             const enterBtn = document.getElementById('enterArchiveBtn');
 
-            if (clipRect) clipRect.setAttribute('width', '240');
+            if (clipRect) clipRect.setAttribute('width', '310');
             if (nib) nib.style.opacity = '0';
             if (statusText) {
                 statusText.style.opacity = '0';
@@ -1485,13 +1595,18 @@
             if (writingAnimFrame) cancelAnimationFrame(writingAnimFrame);
             if (openingFallbackTimer) clearTimeout(openingFallbackTimer);
 
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                finishOpeningUI();
+                return;
+            }
+
             const path = document.getElementById('penMotionPath');
             const nib = document.getElementById('penNibGroup');
             const clipRect = document.getElementById('inkClipRect');
             const statusText = document.getElementById('writingStatusText');
             const enterBtn = document.getElementById('enterArchiveBtn');
 
-            openingFallbackTimer = setTimeout(finishOpeningUI, 2500);
+            openingFallbackTimer = setTimeout(finishOpeningUI, 2600);
 
             if (!path || !nib || !clipRect) {
                 finishOpeningUI();
@@ -1513,12 +1628,24 @@
 
                 const duration = 2200;
                 let startTime = null;
+                let lastTimestamp = null;
+                let elapsed = 0;
 
                 function step(timestamp) {
+                    if (document.hidden) {
+                        lastTimestamp = timestamp;
+                        writingAnimFrame = requestAnimationFrame(step);
+                        return;
+                    }
                     if (!startTime) startTime = timestamp;
-                    const elapsed = timestamp - startTime;
-                    const progress = Math.min(elapsed / duration, 1);
+                    if (lastTimestamp !== null) {
+                        elapsed += Math.min(timestamp - lastTimestamp, 120);
+                    } else {
+                        elapsed = timestamp - startTime;
+                    }
+                    lastTimestamp = timestamp;
 
+                    const progress = Math.min(elapsed / duration, 1);
                     const easeProgress = progress < 0.5
                         ? 2 * progress * progress
                         : 1 - Math.pow(-2 * progress + 2, 2) / 2;
@@ -1526,8 +1653,8 @@
                     const point = path.getPointAtLength(easeProgress * totalLength);
                     nib.setAttribute('transform', `translate(${point.x}, ${point.y})`);
 
-                    const revealedWidth = Math.max(0, (point.x - 65) + 18);
-                    clipRect.setAttribute('width', revealedWidth.toString());
+                    const revealedWidth = Math.max(0, (point.x - 30) + 28);
+                    clipRect.setAttribute('width', Math.min(310, revealedWidth).toString());
 
                     if (progress < 1) {
                         writingAnimFrame = requestAnimationFrame(step);
@@ -1620,9 +1747,20 @@
             document.body.scrollTop = 0;
         }
 
+        function restoreSavedTab() {
+            try {
+                const savedTab = sessionStorage.getItem(TAB_STORAGE_KEY);
+                if (savedTab) switchTab(savedTab, false);
+            } catch (e) {}
+        }
+
         if (document.readyState === 'loading') {
-            window.addEventListener('DOMContentLoaded', playPenWriting, { once: true });
+            window.addEventListener('DOMContentLoaded', () => {
+                restoreSavedTab();
+                playPenWriting();
+            }, { once: true });
         } else {
+            restoreSavedTab();
             playPenWriting();
         }
     </script>
