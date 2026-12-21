@@ -617,29 +617,54 @@
             pointer-events: none;
         }
 
-        .pen-handwriting-text {
-            font-family: 'Noto Serif KR', 'Gowun Batang', serif;
-            font-size: 46px;
-            font-weight: 700;
-            fill: url(#silverInkGrad);
-            letter-spacing: 0.12em;
-            filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.92));
+        .ink-reveal {
+            opacity: 0;
+            transform: translateY(8px);
+            filter: blur(3px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        @media (min-width: 640px) {
-            .pen-handwriting-text {
-                font-size: 52px;
-            }
+        .ink-reveal.is-shown {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
         }
 
-        .pen-guide-path {
-            fill: none;
-            stroke: transparent;
+        .name-write-mask {
+            display: inline-block;
+            clip-path: inset(0 100% 0 0);
+            opacity: 0;
+            transition: clip-path 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.25s ease;
         }
 
-        #penNibGroup {
-            transition: opacity 0.4s ease;
-            filter: drop-shadow(0 4px 6px rgba(26, 28, 32, 0.18));
+        .name-write-mask.is-writing {
+            opacity: 1;
+            clip-path: inset(0 0 0 0);
+        }
+
+        #loadingNotice {
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        #loadingNotice.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #enterArchiveBtn {
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.55s ease, transform 0.55s ease, background 0.3s ease;
+        }
+
+        #enterArchiveBtn.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .no-scrollbar::-webkit-scrollbar {
@@ -659,6 +684,10 @@
             .tab-panel {
                 animation: none !important;
             }
+            .name-write-mask {
+                clip-path: inset(0 0 0 0);
+                opacity: 1;
+            }
             * {
                 transition-duration: 0.05s !important;
             }
@@ -670,63 +699,24 @@
     <div class="bg-texture-overlay"></div>
     <div class="gradient-mist-layer"></div>
 
-    <!-- 1. 오프닝 시퀀스 -->
+<!-- 1. 오프닝 시퀀스 -->
     <div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 select-none cursor-pointer" onclick="enterMainArchive(event)">
         <div class="max-w-md w-full flex flex-col items-center text-center">
-            <div class="mb-5 text-primary-var">
-                <p class="text-xs sm:text-sm font-serif italic tracking-[0.08em] text-primary-var">
-                    Donde brilla el verano, permanece la calma
-                </p>
-            </div>
+            <p id="openingPhrase" class="ink-reveal text-xs sm:text-sm font-serif italic tracking-[0.08em] text-sheer-blue">
+                Donde brilla el verano, permanece la calma
+            </p>
 
-            <div class="relative w-full max-w-[300px] sm:max-w-[360px] h-[125px] sm:h-[145px] flex items-center justify-center mb-4 sm:mb-5">
-                <svg id="writingSvg" viewBox="0 0 360 145" class="w-full h-full overflow-visible">
-                    <defs>
-                        <linearGradient id="silverPenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="28%" stop-color="#D1D5DB" />
-                            <stop offset="56%" stop-color="#F9FAFB" />
-                            <stop offset="82%" stop-color="#9CA3AF" />
-                            <stop offset="100%" stop-color="#6B7280" />
-                        </linearGradient>
-                        <linearGradient id="silverInkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#2B2F36" />
-                            <stop offset="38%" stop-color="#1A1C20" />
-                            <stop offset="72%" stop-color="#6B7280" />
-                            <stop offset="100%" stop-color="#374151" />
-                        </linearGradient>
-                        <clipPath id="inkRevealClip">
-                            <rect id="inkClipRect" x="30" y="15" width="0" height="110" />
-                        </clipPath>
-                    </defs>
+            <h1 class="mt-12 sm:mt-16 font-serif text-3xl sm:text-4xl font-bold tracking-[0.16em] text-primary-var">
+                <span id="openingTitle" class="name-write-mask">황은비</span>
+            </h1>
 
-                    <g clip-path="url(#inkRevealClip)">
-                        <text x="180" y="88" text-anchor="middle" class="pen-handwriting-text">
-                            황은비
-                        </text>
-                    </g>
-
-                    <path id="penMotionPath" class="pen-guide-path"
-                          d="M 112,60 C 121,54 128,72 122,83 C 119,90 135,88 149,70 C 159,56 172,53 179,65 C 184,75 175,91 188,88 C 198,85 211,58 223,57 C 233,56 230,84 240,84 C 248,84 252,74 260,75" />
-
-                    <g id="penNibGroup" transform="translate(112, 60)">
-                        <g transform="rotate(32)">
-                            <rect x="-4.5" y="-44" width="9" height="16" rx="1.5" fill="#6B7280" stroke="#4B5563" stroke-width="0.8" />
-                            <rect x="-5" y="-30" width="10" height="2.2" fill="#F3F4F6" />
-                            <path d="M 0,0 L -6,-15 L -4,-28 L 4,-28 L 6,-15 Z" fill="url(#silverPenGrad)" stroke="#878E9C" stroke-width="0.9" />
-                            <line x1="0" y1="0" x2="0" y2="-15" stroke="#1F2937" stroke-width="0.85" />
-                            <circle cx="0" cy="-15.5" r="1.2" fill="#1F2937" />
-                        </g>
-                    </g>
-                </svg>
-            </div>
-
-            <div class="h-20 flex flex-col items-center justify-center">
-                <p id="writingStatusText" class="text-xs text-secondary-var tracking-widest font-serif transition-opacity duration-500">
+            <div class="mt-12 sm:mt-16 min-h-[48px] flex items-center justify-center">
+                <p id="loadingNotice" class="text-xs sm:text-[13px] font-serif text-muted-var tracking-wide">
                     기록을 불러오는 중입니다...
                 </p>
 
-                <button id="enterArchiveBtn" onclick="enterMainArchive(event)" class="opacity-0 pointer-events-none translate-y-2 transition-all duration-700 px-7 py-2.5 rounded-full border border-[#969EA9] bg-gradient-to-br from-[#DCDFE4] via-[#F1F2F4] to-[#FFFFFF] hover:to-[#F9FAFB] text-[#1A1C20] text-xs font-serif font-semibold tracking-[0.18em] shadow-sm cursor-pointer">
+                <button id="enterArchiveBtn" type="button" onclick="enterMainArchive(event)"
+                        class="hidden px-7 py-2.5 rounded-full border border-[#969EA9] bg-gradient-to-br from-[#DCDFE4] via-[#F1F2F4] to-[#FFFFFF] hover:to-[#F9FAFB] text-[#1A1C20] text-xs font-serif font-semibold tracking-[0.18em] shadow-sm cursor-pointer transition-all duration-300">
                     들어가기
                 </button>
             </div>
@@ -798,7 +788,7 @@
                     <div>
                         <h2 class="font-serif text-sm sm:text-lg font-bold text-primary-var mb-2">소지품</h2>
                         <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.7] sm:leading-[1.82]">
-                         반지, 가방, 이어폰, 호생포, 완압주
+                            가방, 이어폰, 호생포, 완압주
                         </p>
                     </div>
                 </article>
@@ -820,8 +810,7 @@
                     <div class="record-card-body-inner">
                         <div class="px-4 sm:px-6 py-3.5 sm:py-4">
                             <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                5살 때 처음으로 손에 들고 있던 컵에 있는 물이 얼음으로 변하는 일이 있었음. 너무 어려 그게 능력이라는 걸 제대로 알지 못했고, 자라면서 물을 얼음으로 바꾸거나 다시 물로 되돌릴 수 있다는 걸 알게 됨. 조절하는 법을 익히면서도 추위를 덜 타게 된 건 아님.
-                            </p>
+                                5살 때 처음으로 손에 들고 있던 컵에 있는 물이 얼음으로 변하는 일이 있었음. 너무 어려 그게 능력이라는 걸 제대로 알지 못했고, 자라면서 물을 얼음으로 바꾸거나 다시 물로 되돌릴 수 있다는 걸 알게 됨.  </p>
                         </div>
                     </div>
                 </div>
@@ -840,7 +829,7 @@
                     <div class="record-card-body-inner">
                         <div class="px-4 sm:px-6 py-3.5 sm:py-4">
                             <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                중학교 3학년 봄, 진학 문제로 힘들어하던 단짝을 위해 함께 공부하고 할 일을 정리해 줌. 하지만 가을에 친구가 원한 건 해결책보다 이야기를 들어주는 일이었음. 이를 계기로 자신이 할 수 있는 일과 상대에게 필요한 일이 다를 수 있음을 알게 됨.
+                                진학 문제로 힘들어하던 단짝 친구를 돕기 위해 함께 공부하고 해야 할 일을 정리해 줌. 하지만 가을에 친구가 바랐던 건 해결 방법보다 이야기를 들어주는 일이었음. 이 경험을 통해 찬미가 생각하는 도움이 항상 상대에게 필요한 도움은 아닐 수 있다는 걸 알게 됨.
                             </p>
                         </div>
                     </div>
@@ -860,7 +849,7 @@
                     <div class="record-card-body-inner">
                         <div class="px-4 sm:px-6 py-3.5 sm:py-4">
                             <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                고교 시절 심리 동아리와 책·연구 자료를 통해 회복 속도의 차이를 탐구했고, 철학을 공부하며 사람 자체를 생각하는 일로 시야를 넓힘. 고등학교 3학년 때 다시 심리에 대한 관심이 커지며 의대에 진학함.
+사람마다 감정과 행동이 다른 이유와 회복 속도의 차이에 관심을 갖고 심리학과 철학을 탐구함. 의대 진학 후에도 환자마다 치료를 받아들이는 태도와 걱정하는 부분이 다르다는 점에 주목했고, 정신건강의학과를 선택함.
                             </p>
                         </div>
                     </div>
@@ -880,7 +869,7 @@
                     <div class="record-card-body-inner">
                         <div class="px-4 sm:px-6 py-3.5 sm:py-4">
                             <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                갑작스레 물의 흐름이 변해 사람들이 위험해진 사고 현장에서 주변의 물을 얼음으로 바꿔 물살을 막고 대피를 도움. 현장을 정리하러 온 창연을 처음 알게 됨.
+                                갑작스레 물의 흐름이 변해 사람들이 위험해진 현장에서 주변의 물을 얼려 위험한 물살을 막고 사람들이 안전하게 빠져나갈 수 있도록 도움. 이 일을 계기로 현장을 정리하러 온 창연을 처음 알게 됨.
                             </p>
                         </div>
                     </div>
@@ -900,7 +889,7 @@
                     <div class="record-card-body-inner">
                         <div class="px-4 sm:px-6 py-3.5 sm:py-4">
                             <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                24살에 정식으로 창연에 들어가 호위로 활동하기 시작함. 능력을 사람들을 보호하는 데 주로 사용하며 한계를 인식하고 장비를 함께 챙김.
+                              22살 사고 현장에서의 대응을 바탕으로 24살에 정식으로 창연에 입단하여 호위 직책이 됨. 늘 그렇듯 차분하고 성실하게 호위로서의 역할을 해내고 있음.
                             </p>
                         </div>
                     </div>
@@ -920,7 +909,7 @@
                     <div class="record-card-body-inner">
                         <div class="px-4 sm:px-6 py-3.5 sm:py-4">
                             <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                호위로 활동하면서도 의학의 길을 놓지 않고 28살에 정신의학자가 됨. 현재는 창연의 호위이자 정신의학자로 일하며 잔잔한 파도 같은 삶을 지향함.
+호위로 활동하면서도 의학의 길을 놓지 않고 수련을 마쳐 28살에 정식으로 정신의학자가 됨. 현재는 창연의 호위이자 정신의학자로 일하고 있음.
                             </p>
                         </div>
                     </div>
@@ -936,7 +925,7 @@
                         <h3 class="font-serif text-[13.5px] sm:text-base font-bold text-primary-var">성격 및 습관</h3>
                     </div>
                     <div class="p-3.5 sm:p-5 text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.7] sm:leading-[1.82] flex-1">
-                        차분하고 조용하며 경청을 잘함. 방에서 음악을 듣거나 멍을 때리고, 카페에서 커피를 마시며 대화하는 여유를 좋아함. 경쟁보다 자기 기준을 지킴.
+                      차분하고 조용하며 경청을 잘함. 음악 감상과 멍하니 쉬는 시간, 카페에서의 커피와 대화를 좋아하고, 비교·경쟁보다 자기 기준을 지킴.
                     </div>
                 </article>
 
@@ -945,7 +934,7 @@
                         <h3 class="font-serif text-[13.5px] sm:text-base font-bold text-primary-var">가치관</h3>
                     </div>
                     <div class="p-3.5 sm:p-5 text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.7] sm:leading-[1.82] flex-1">
-                        문제를 대신 해결하거나 선택을 빼앗지 않고 각자의 회복 속도를 존중함. 거센 파도보다 잔잔한 파도처럼 중요하게 여기는 것을 놓치지 않는 삶을 바람.
+                        상대에게 필요한 도움을 살피되 선택을 대신하지 않으며, 각자의 회복 속도를 존중함. 맡은 일을 마친 뒤의 여유를 소중히 여김.
                     </div>
                 </article>
 
@@ -954,7 +943,7 @@
                         <h3 class="font-serif text-[13.5px] sm:text-base font-bold text-primary-var">강점</h3>
                     </div>
                     <div class="p-3.5 sm:p-5 text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.7] sm:leading-[1.82] flex-1">
-                        공적인 자리에서 감정과 책임을 구분해 끝까지 해내는 태도. 지켜낸 이의 무사를 보람으로 삼고, 한 번 소중한 인연을 오래 지키려 함.
+                        책임감과 꾸준함, 타인의 입장을 살피는 태도. 공과 사를 구분하고 상황에 맞춰 유연하게 움직임.
                     </div>
                 </article>
 
@@ -963,7 +952,7 @@
                         <h3 class="font-serif text-[13.5px] sm:text-base font-bold text-primary-var">약점 및 두려움</h3>
                     </div>
                     <div class="p-3.5 sm:p-5 text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.7] sm:leading-[1.82] flex-1">
-                        통제할 수 없는 갑작스러운 상황에 겁이 나고 눈물이 나기도 함. 지키지 못한 순간이나 놓친 일은 오래 마음에 남기지만, 할 일과 별개로 구분해 움직임.
+                        통제할 수 없거나 갑작스러운 상황에 긴장함. 소중한 이를 지키지 못하거나 할 일을 놓쳤을 때 오래 마음에 남김.
                     </div>
                 </article>
             </div>
@@ -1069,13 +1058,19 @@
                 <span class="tag-badge text-xs px-2.5 sm:px-3 py-1 rounded font-mono self-start sm:self-auto">현대 의학 교육의 아버지</span>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 sm:gap-6">
+<div class="grid grid-cols-2 gap-3 sm:gap-6">
                 <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="border-left-color: rgba(112, 156, 194, 0.72);">
                     <span class="font-serif text-sm sm:text-lg sm:leading-snug font-bold tracking-tight text-primary-var">
-                        정박이: 반지
+                        정박이: 이어폰
                     </span>
-                    <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" class="text-primary-var shrink-0 self-end sm:self-center">
-                        <circle cx="12" cy="12" r="6.5" />
+                    <svg class="w-8 h-8 sm:w-9 sm:h-9 text-primary-var shrink-0 self-end sm:self-center" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="6" y="7" width="7" height="10" rx="3.2" />
+                        <path d="M6 10.2H4.2a1.8 1.8 0 0 0-1.8 1.8v0.4a1.8 1.8 0 0 0 1.8 1.8H6" />
+                        <rect x="23" y="7" width="7" height="10" rx="3.2" />
+                        <path d="M30 10.2h1.8a1.8 1.8 0 0 1 1.8 1.8v0.4a1.8 1.8 0 0 1-1.8 1.8H30" />
+                        <path d="M9.5 17v4.5c0 3.4 3.5 5.3 8.5 7.2" />
+                        <path d="M26.5 17v4.5c0 3.4-3.5 5.3-8.5 7.2" />
+                        <path d="M18 28.7V34" />
                     </svg>
                 </div>
 
@@ -1084,11 +1079,11 @@
                         첫 도생 계기
                     </span>
                     <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.7] sm:leading-[1.8]">
-                      방에서 손에 낀 반지를 만지작거리다 도생이 시작됨.
+                        방에서 이어폰을 끼고 음악을 듣다 도생이 시작됨.
                     </p>
                 </div>
             </div>
-
+           
             <div class="ice-module rounded-2xl p-4 sm:p-7">
                 <div class="flex items-center justify-between border-b border-var pb-2.5 mb-4 sm:mb-5">
                     <h3 class="font-serif text-sm sm:text-lg font-bold text-primary-var">윌리엄 오슬러의 일생</h3>
@@ -1399,18 +1394,6 @@
             </div>
         </section>
 
-        <!-- 하단 유틸리티 -->
-        <footer class="relative z-10 mt-10 flex items-center justify-center gap-3 text-xs text-muted-var">
-            <button type="button" onclick="reopenOpeningIntro()"
-                    class="px-3.5 py-1.5 rounded-full border border-[#969EA9]/60 bg-white/55 hover:bg-white/85 text-secondary-var transition-colors cursor-pointer">
-                오프닝 다시 보기
-            </button>
-            <button type="button" onclick="scrollToTopSmooth()"
-                    class="px-3.5 py-1.5 rounded-full border border-[#969EA9]/60 bg-white/55 hover:bg-white/85 text-secondary-var transition-colors cursor-pointer">
-                맨 위로
-            </button>
-        </footer>
-
     </main>
 
     <!-- 4. 스크립트 -->
@@ -1422,6 +1405,7 @@
             { artist: 'Fly To The Sky', title: '이별, 하루 전' }
         ];
         let currentRadioIndex = 0;
+        let openingTimers = [];
 
         function initLucideIcons() {
             try {
@@ -1508,115 +1492,53 @@
             }
         }
 
-        let writingAnimFrame = null;
-        let openingFallbackTimer = null;
-
-        function finishOpeningUI() {
-            if (openingFallbackTimer) {
-                clearTimeout(openingFallbackTimer);
-                openingFallbackTimer = null;
-            }
-            const nib = document.getElementById('penNibGroup');
-            const clipRect = document.getElementById('inkClipRect');
-            const statusText = document.getElementById('writingStatusText');
-            const enterBtn = document.getElementById('enterArchiveBtn');
-
-            if (clipRect) clipRect.setAttribute('width', '310');
-            if (nib) nib.style.opacity = '0';
-            if (statusText) {
-                statusText.style.opacity = '0';
-                statusText.style.display = 'none';
-            }
-            if (enterBtn) {
-                enterBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
-            }
+        function clearOpeningTimers() {
+            openingTimers.forEach(id => clearTimeout(id));
+            openingTimers = [];
         }
 
-        function playPenWriting() {
-            if (writingAnimFrame) cancelAnimationFrame(writingAnimFrame);
-            if (openingFallbackTimer) clearTimeout(openingFallbackTimer);
-
-            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                finishOpeningUI();
-                return;
-            }
-
-            const path = document.getElementById('penMotionPath');
-            const nib = document.getElementById('penNibGroup');
-            const clipRect = document.getElementById('inkClipRect');
-            const statusText = document.getElementById('writingStatusText');
+        function playOpeningReveal() {
+            clearOpeningTimers();
+            const phrase = document.getElementById('openingPhrase');
+            const title = document.getElementById('openingTitle');
+            const loadingNotice = document.getElementById('loadingNotice');
             const enterBtn = document.getElementById('enterArchiveBtn');
 
-            openingFallbackTimer = setTimeout(finishOpeningUI, 2600);
-
-            if (!path || !nib || !clipRect) {
-                finishOpeningUI();
-                return;
+            if (phrase) phrase.classList.remove('is-shown');
+            if (title) title.classList.remove('is-writing');
+            if (loadingNotice) {
+                loadingNotice.classList.remove('hidden', 'opacity-0');
+                loadingNotice.classList.add('is-visible');
+            }
+            if (enterBtn) {
+                enterBtn.classList.add('hidden');
+                enterBtn.classList.remove('is-visible');
             }
 
-            try {
-                const totalLength = path.getTotalLength();
-                clipRect.setAttribute('width', '0');
-                nib.style.opacity = '1';
+            openingTimers.push(setTimeout(() => {
+                if (phrase) phrase.classList.add('is-shown');
+            }, 120));
 
-                if (statusText) {
-                    statusText.style.opacity = '1';
-                    statusText.style.display = 'block';
-                }
+            openingTimers.push(setTimeout(() => {
+                if (title) title.classList.add('is-writing');
+            }, 420));
+
+            openingTimers.push(setTimeout(() => {
+                if (loadingNotice) loadingNotice.classList.add('opacity-0');
+            }, 1750));
+
+            openingTimers.push(setTimeout(() => {
+                if (loadingNotice) loadingNotice.classList.add('hidden');
                 if (enterBtn) {
-                    enterBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+                    enterBtn.classList.remove('hidden');
+                    requestAnimationFrame(() => enterBtn.classList.add('is-visible'));
                 }
-
-                const duration = 2200;
-                let startTime = null;
-                let lastTimestamp = null;
-                let elapsed = 0;
-
-                function step(timestamp) {
-                    if (document.hidden) {
-                        lastTimestamp = timestamp;
-                        writingAnimFrame = requestAnimationFrame(step);
-                        return;
-                    }
-                    if (!startTime) startTime = timestamp;
-                    if (lastTimestamp !== null) {
-                        elapsed += Math.min(timestamp - lastTimestamp, 120);
-                    } else {
-                        elapsed = timestamp - startTime;
-                    }
-                    lastTimestamp = timestamp;
-
-                    const progress = Math.min(elapsed / duration, 1);
-                    const easeProgress = progress < 0.5
-                        ? 2 * progress * progress
-                        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-
-                    const point = path.getPointAtLength(easeProgress * totalLength);
-                    nib.setAttribute('transform', `translate(${point.x}, ${point.y})`);
-
-                    const revealedWidth = Math.max(0, (point.x - 30) + 28);
-                    clipRect.setAttribute('width', Math.min(310, revealedWidth).toString());
-
-                    if (progress < 1) {
-                        writingAnimFrame = requestAnimationFrame(step);
-                    } else {
-                        setTimeout(finishOpeningUI, 200);
-                    }
-                }
-
-                writingAnimFrame = requestAnimationFrame(step);
-            } catch (err) {
-                finishOpeningUI();
-            }
+            }, 2100));
         }
 
         function enterMainArchive(event) {
             if (event) event.stopPropagation();
-            if (writingAnimFrame) cancelAnimationFrame(writingAnimFrame);
-            if (openingFallbackTimer) {
-                clearTimeout(openingFallbackTimer);
-                openingFallbackTimer = null;
-            }
+            clearOpeningTimers();
             const overlay = document.getElementById('openingOverlay');
             if (overlay) overlay.classList.add('hidden-overlay');
         }
@@ -1672,22 +1594,6 @@
             });
         }
 
-        function reopenOpeningIntro() {
-            const overlay = document.getElementById('openingOverlay');
-            if (overlay) overlay.classList.remove('hidden-overlay');
-            playPenWriting();
-        }
-
-        function scrollToTopSmooth() {
-            try {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } catch (e) {
-                window.scrollTo(0, 0);
-            }
-            document.documentElement.scrollTop = 0;
-            document.body.scrollTop = 0;
-        }
-
         function restoreSavedTab() {
             try {
                 const savedTab = sessionStorage.getItem(TAB_STORAGE_KEY);
@@ -1698,11 +1604,11 @@
         if (document.readyState === 'loading') {
             window.addEventListener('DOMContentLoaded', () => {
                 restoreSavedTab();
-                playPenWriting();
+                playOpeningReveal();
             }, { once: true });
         } else {
             restoreSavedTab();
-            playPenWriting();
+            playOpeningReveal();
         }
     </script>
 </body>
