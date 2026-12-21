@@ -602,19 +602,10 @@
             }
         }
 
+        /* 본문과 동일한 단색 톤으로 통일한 무테 오프닝 */
         #openingOverlay {
-            background-color: #EAECEF;
-            background-image:
-                linear-gradient(135deg,
-                    rgba(255, 255, 255, 0.85) 0%,
-                    rgba(222, 227, 234, 0.55) 38%,
-                    rgba(248, 250, 252, 0.9) 55%,
-                    rgba(196, 204, 214, 0.42) 82%,
-                    rgba(234, 236, 239, 0.85) 100%
-                ),
-                radial-gradient(ellipse at 25% 20%, rgba(255, 255, 255, 0.9) 0%, transparent 55%),
-                radial-gradient(ellipse at 78% 76%, rgba(166, 178, 194, 0.24) 0%, transparent 60%);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+            background-color: var(--bg-main);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s ease;
         }
 
         #openingOverlay.hidden-overlay {
@@ -625,45 +616,31 @@
 
         .ink-reveal {
             opacity: 0;
-            transform: translateY(8px);
-            filter: blur(3px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                        filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(6px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .ink-reveal.is-shown {
             opacity: 1;
             transform: translateY(0);
-            filter: blur(0);
         }
 
         .name-write-mask {
             display: inline-block;
-            clip-path: inset(0 100% 0 0);
             opacity: 0;
-            transition: clip-path 1.25s cubic-bezier(0.22, 1, 0.36, 1),
-                        opacity 0.25s ease;
+            transform: translateY(6px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .name-write-mask.is-writing {
             opacity: 1;
-            clip-path: inset(0 0 0 0);
+            transform: translateY(0);
         }
 
-        .metallic-silver-text {
-            background: linear-gradient(142deg,
-                #111317 0%,
-                #16191F 46%,
-                #222730 62%,
-                #6C7684 79%,
-                #9AA5B4 91%,
-                #7B8694 100%
-            );
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: none;
+        .opening-title-ink {
+            color: var(--text-primary);
         }
 
         #loadingNotice {
@@ -680,7 +657,7 @@
         #enterArchiveBtn {
             opacity: 0;
             transform: translateY(6px);
-            transition: opacity 0.55s ease, transform 0.55s ease, background 0.3s ease;
+            transition: opacity 0.45s ease, transform 0.45s ease, background 0.25s ease, border-color 0.25s ease;
         }
 
         #enterArchiveBtn.is-visible {
@@ -688,10 +665,14 @@
             transform: translateY(0);
         }
 
-        .metallic-silver-btn {
-            background: linear-gradient(145deg, #F5F7FA 0%, #D5DCE4 52%, #E9EEF3 100%);
-            border: 1px solid rgba(138, 149, 164, 0.72);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 12px -6px rgba(35, 39, 46, 0.22);
+        .opening-enter-btn {
+            background: linear-gradient(135deg, #DCDFE4 0%, #ECEEF1 50%, #FFFFFF 100%);
+            border: 1px solid rgba(154, 160, 172, 0.62);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px -6px rgba(26, 28, 32, 0.14);
+        }
+
+        .opening-enter-btn:hover {
+            border-color: var(--accent-sheer-blue-border);
         }
 
         .no-scrollbar::-webkit-scrollbar {
@@ -712,8 +693,8 @@
                 animation: none !important;
             }
             .name-write-mask {
-                clip-path: inset(0 0 0 0);
                 opacity: 1;
+                transform: none;
             }
             * {
                 transition-duration: 0.05s !important;
@@ -726,29 +707,29 @@
     <div class="bg-texture-overlay"></div>
     <div class="gradient-mist-layer"></div>
 
-<!-- 1. 오프닝 시퀀스 -->
-<div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 select-none cursor-pointer" onclick="enterMainArchive(event)">
-    <div class="max-w-md w-full flex flex-col items-center text-center">
-        <p id="openingPhrase" class="ink-reveal text-xs sm:text-sm font-serif italic tracking-[0.08em] text-sheer-blue">
-            Donde brilla el verano, permanece la calma
-        </p>
-
-        <h1 class="mt-2.5 sm:mt-3 font-serif text-4xl sm:text-5xl font-bold leading-tight tracking-[0.1em] text-primary-var">
-            <span id="openingTitle" class="name-write-mask metallic-silver-text">황은비</span>
-        </h1>
-
-        <div class="mt-10 sm:mt-12 min-h-[48px] flex items-center justify-center">
-            <p id="loadingNotice" class="text-xs sm:text-[13px] font-serif text-muted-var tracking-wide">
-                기록을 불러오는 중입니다...
+<!-- 1. 오프닝 시퀀스 (무테 · 본문 톤 통일) -->
+    <div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto px-6 py-10 select-none cursor-pointer" onclick="enterMainArchive(event)">
+        <div class="max-w-sm w-full flex flex-col items-center text-center my-auto">
+            <p id="openingPhrase" class="ink-reveal text-xs sm:text-sm font-serif italic tracking-[0.06em] text-sheer-blue">
+                Donde brilla el verano, permanece la calma
             </p>
 
-            <button id="enterArchiveBtn" type="button" onclick="enterMainArchive(event)"
-                    class="hidden metallic-silver-btn px-7 py-2.5 rounded-full text-[#1A1C20] text-xs font-serif font-semibold tracking-[0.18em] cursor-pointer transition-all duration-300">
-                들어가기
-            </button>
+            <h1 class="mt-1.5 font-serif text-3xl sm:text-5xl font-bold leading-[1.15] tracking-[0.06em] text-primary-var">
+                <span id="openingTitle" class="name-write-mask opening-title-ink">황은비</span>
+            </h1>
+
+            <div class="mt-6 sm:mt-7 h-10 flex items-center justify-center">
+                <p id="loadingNotice" class="text-xs sm:text-[13px] font-serif text-muted-var tracking-wide">
+                    기록을 불러오는 중입니다...
+                </p>
+
+                <button id="enterArchiveBtn" type="button" onclick="enterMainArchive(event)"
+                        class="hidden opening-enter-btn px-7 py-2.5 rounded-full text-primary-var text-xs font-serif font-semibold tracking-[0.16em] cursor-pointer">
+                    들어가기
+                </button>
+            </div>
         </div>
-    </div>
-</div>
+    </div>   
 
     <!-- 2. 상단 배너 & 9개 탭 -->
     <div class="sticky top-0 z-30 sticky-header">
@@ -837,7 +818,8 @@
                     <div class="record-card-body-inner">
                         <div class="px-4 sm:px-6 py-3.5 sm:py-4">
                             <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                5살 때 처음으로 손에 들고 있던 컵에 있는 물이 얼음으로 변하는 일이 있었음. 너무 어려 그게 능력이라는 걸 제대로 알지 못했고, 자라면서 물을 얼음으로 바꾸거나 다시 물로 되돌릴 수 있다는 걸 알게 됨.  </p>
+                                5살 때 처음으로 손에 들고 있던 컵에 있는 물이 얼음으로 변하는 일이 있었음. 너무 어려 그게 능력이라는 걸 제대로 알지 못했고, 자라면서 물을 얼음으로 바꾸거나 다시 물로 되돌릴 수 있다는 걸 알게 됨.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -876,7 +858,7 @@
                     <div class="record-card-body-inner">
                         <div class="px-4 sm:px-6 py-3.5 sm:py-4">
                             <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-사람마다 감정과 행동이 다른 이유와 회복 속도의 차이에 관심을 갖고 심리학과 철학을 탐구함. 의대 진학 후에도 환자마다 치료를 받아들이는 태도와 걱정하는 부분이 다르다는 점에 주목했고, 정신건강의학과를 선택함.
+                                사람마다 감정과 행동이 다른 이유와 회복 속도의 차이에 관심을 갖고 심리학과 철학을 탐구함. 의대 진학 후에도 환자마다 치료를 받아들이는 태도와 걱정하는 부분이 다르다는 점에 주목했고, 정신건강의학과를 선택함.
                             </p>
                         </div>
                     </div>
@@ -916,7 +898,7 @@
                     <div class="record-card-body-inner">
                         <div class="px-4 sm:px-6 py-3.5 sm:py-4">
                             <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                              22살 사고 현장에서의 대응을 바탕으로 24살에 정식으로 창연에 입단하여 호위 직책이 됨. 늘 그렇듯 차분하고 성실하게 호위로서의 역할을 해내고 있음.
+                                22살 사고 현장에서의 대응을 바탕으로 24살에 정식으로 창연에 입단하여 호위 직책이 됨. 늘 그렇듯 차분하고 성실하게 호위로서의 역할을 해내고 있음.
                             </p>
                         </div>
                     </div>
@@ -936,7 +918,7 @@
                     <div class="record-card-body-inner">
                         <div class="px-4 sm:px-6 py-3.5 sm:py-4">
                             <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-호위로 활동하면서도 의학의 길을 놓지 않고 수련을 마쳐 28살에 정식으로 정신의학자가 됨. 현재는 창연의 호위이자 정신의학자로 일하고 있음.
+                                호위로 활동하면서도 의학의 길을 놓지 않고 수련을 마쳐 28살에 정식으로 정신의학자가 됨. 현재는 창연의 호위이자 정신의학자로 일하고 있음.
                             </p>
                         </div>
                     </div>
@@ -952,7 +934,7 @@
                         <h3 class="font-serif text-[13.5px] sm:text-base font-bold text-primary-var">성격 및 습관</h3>
                     </div>
                     <div class="p-3.5 sm:p-5 text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.7] sm:leading-[1.82] flex-1">
-                      차분하고 조용하며 경청을 잘함. 음악 감상과 멍하니 쉬는 시간, 카페에서의 커피와 대화를 좋아하고, 비교·경쟁보다 자기 기준을 지킴.
+                    음악 감상과 멍하니 쉬는 시간, 카페에서의 커피와 대화를 좋아하고, 비교·경쟁보다 자기 기준을 지킴.
                     </div>
                 </article>
 
@@ -1085,7 +1067,7 @@
                 <span class="tag-badge text-xs px-2.5 sm:px-3 py-1 rounded font-mono self-start sm:self-auto">현대 의학 교육의 아버지</span>
             </div>
 
-<div class="grid grid-cols-2 gap-3 sm:gap-6">
+            <div class="grid grid-cols-2 gap-3 sm:gap-6">
                 <div class="ice-module corner-bracket rounded-2xl p-3.5 sm:p-6 border-l-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="border-left-color: rgba(112, 156, 194, 0.72);">
                     <span class="font-serif text-sm sm:text-lg sm:leading-snug font-bold tracking-tight text-primary-var">
                         정박이: 이어폰
@@ -1110,7 +1092,7 @@
                     </p>
                 </div>
             </div>
-           
+
             <div class="ice-module rounded-2xl p-4 sm:p-7">
                 <div class="flex items-center justify-between border-b border-var pb-2.5 mb-4 sm:mb-5">
                     <h3 class="font-serif text-sm sm:text-lg font-bold text-primary-var">윌리엄 오슬러의 일생</h3>
@@ -1319,7 +1301,7 @@
 
                 <article class="rel-mini-card col-span-2 overflow-hidden">
                     <button type="button" onclick="toggleRelMiniCard(this)" aria-expanded="false"
-                            class="rel-mini-header px-3.5 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-2">
+                            class="rel-mini-header px-3 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-2">
                         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
                             <h3 class="font-serif text-[13.5px] sm:text-base font-bold text-primary-var">김형서와의 관계</h3>
                             <span class="tag-badge px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap">의사 환자 → 친구</span>
