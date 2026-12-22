@@ -602,9 +602,16 @@
             }
         }
 
-        /* 본문과 동일한 단색 톤으로 통일한 무테 오프닝 */
+        /* 본문과 동일한 메탈릭 실버 톤으로 통일한 무테 오프닝 */
         #openingOverlay {
             background-color: var(--bg-main);
+            background-image:
+                linear-gradient(125deg, rgba(255, 255, 255, 0.62) 0%, rgba(229, 231, 235, 0.16) 40%, rgba(190, 194, 202, 0.18) 72%, rgba(255, 255, 255, 0.5) 100%),
+                radial-gradient(ellipse at 18% 12%, rgba(255, 255, 255, 0.82) 0%, transparent 54%),
+                radial-gradient(ellipse at 85% 82%, rgba(168, 173, 184, 0.2) 0%, transparent 58%),
+                repeating-linear-gradient(90deg, rgba(107, 114, 128, 0.016) 0px, rgba(107, 114, 128, 0.016) 1px, transparent 1px, transparent 4px),
+                var(--bg-gradient);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 8px 100%, 100% 100%;
             transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s ease;
         }
 
@@ -626,17 +633,23 @@
             transform: translateY(0);
         }
 
-        .name-write-mask {
+        .typing-cursor {
             display: inline-block;
-            opacity: 0;
-            transform: translateY(6px);
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            margin-left: 2px;
+            font-weight: 300;
+            color: var(--accent-sheer-blue);
+            animation: cursorBlink 0.75s step-end infinite;
         }
 
-        .name-write-mask.is-writing {
-            opacity: 1;
-            transform: translateY(0);
+        .typing-cursor.is-done {
+            opacity: 0;
+            animation: none;
+            transition: opacity 0.3s ease;
+        }
+
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
 
         .opening-title-ink {
@@ -686,15 +699,12 @@
         @media (prefers-reduced-motion: reduce) {
             .gradient-mist-layer::before,
             .gradient-mist-layer::after,
-            .music-radio-card.is-tuned .music-eq-bar {
+            .music-radio-card.is-tuned .music-eq-bar,
+            .typing-cursor {
                 animation: none !important;
             }
             .tab-panel {
                 animation: none !important;
-            }
-            .name-write-mask {
-                opacity: 1;
-                transform: none;
             }
             * {
                 transition-duration: 0.05s !important;
@@ -707,30 +717,30 @@
     <div class="bg-texture-overlay"></div>
     <div class="gradient-mist-layer"></div>
 
-    <!-- 1. 오프닝 시퀀스 (무테 · 본문 톤 통일) -->
-    <div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto px-6 py-10 select-none cursor-pointer" onclick="enterMainArchive(event)">
-        <div class="max-w-sm w-full flex flex-col items-center text-center my-auto">
-            <p id="openingPhrase" class="ink-reveal text-sm sm:text-base font-serif italic tracking-[0.06em] text-sheer-blue">
-                Donde brilla el verano, permanece la calma
+<!-- 1. 오프닝 시퀀스 (무테 · 메탈릭 실버 통일 · 가로 확장 + 세로 여백 확보 + 직하 배치) -->
+<div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto px-6 sm:px-12 py-14 sm:py-20 select-none cursor-pointer" onclick="enterMainArchive(event)">
+    <div class="max-w-3xl w-full flex flex-col items-center sm:items-start text-center sm:text-left my-auto">
+        <p id="openingPhrase" class="ink-reveal text-sm sm:text-base font-serif italic tracking-[0.08em] text-sheer-blue">
+            Donde brilla el verano, permanece la calma
+        </p>
+
+        <h1 class="mt-8 sm:mt-10 font-serif text-4xl sm:text-6xl font-bold leading-[1.3] tracking-[0.18em] text-primary-var">
+            <span id="openingTitle" class="opening-title-ink"></span><span id="typingCursor" class="typing-cursor" aria-hidden="true">|</span>
+        </h1>
+
+        <div class="mt-12 sm:mt-14 h-12 flex items-center justify-center sm:justify-start">
+            <p id="loadingNotice" class="text-sm sm:text-[15px] font-serif text-muted-var tracking-wide">
+                기록을 불러오는 중입니다...
             </p>
 
-            <h1 class="mt-1.5 font-serif text-4xl sm:text-6xl font-bold leading-[1.15] tracking-[0.06em] text-primary-var">
-                <span id="openingTitle" class="name-write-mask opening-title-ink">황은비</span>
-            </h1>
-
-            <div class="mt-6 sm:mt-7 h-11 flex items-center justify-center">
-                <p id="loadingNotice" class="text-sm sm:text-[15px] font-serif text-muted-var tracking-wide">
-                    기록을 불러오는 중입니다...
-                </p>
-
-                <button id="enterArchiveBtn" type="button" onclick="enterMainArchive(event)"
-                        class="hidden opening-enter-btn px-8 py-3 rounded-full text-primary-var text-sm font-serif font-semibold tracking-[0.16em] cursor-pointer">
-                    들어가기
-                </button>
-            </div>
+            <button id="enterArchiveBtn" type="button" onclick="enterMainArchive(event)"
+                    class="hidden opening-enter-btn px-8 py-2.5 rounded-full text-primary-var text-sm font-serif font-semibold tracking-[0.16em] cursor-pointer">
+                들어가기
+            </button>
         </div>
     </div>
-
+</div>
+    
     <!-- 2. 상단 배너 & 9개 탭 -->
     <div class="sticky top-0 z-30 sticky-header">
         <div class="max-w-4xl w-full mx-auto px-3.5 sm:px-8 pt-2.5 sm:pt-4 pb-1">
@@ -1510,11 +1520,14 @@
             clearOpeningTimers();
             const phrase = document.getElementById('openingPhrase');
             const title = document.getElementById('openingTitle');
+            const cursor = document.getElementById('typingCursor');
             const loadingNotice = document.getElementById('loadingNotice');
             const enterBtn = document.getElementById('enterArchiveBtn');
+            const targetText = '황은비';
 
             if (phrase) phrase.classList.remove('is-shown');
-            if (title) title.classList.remove('is-writing');
+            if (title) title.textContent = '';
+            if (cursor) cursor.classList.remove('is-done');
             if (loadingNotice) {
                 loadingNotice.classList.remove('hidden', 'opacity-0');
                 loadingNotice.classList.add('is-visible');
@@ -1524,13 +1537,32 @@
                 enterBtn.classList.remove('is-visible');
             }
 
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReducedMotion) {
+                if (phrase) phrase.classList.add('is-shown');
+                if (title) title.textContent = targetText;
+                if (cursor) cursor.classList.add('is-done');
+                if (loadingNotice) loadingNotice.classList.add('hidden');
+                if (enterBtn) {
+                    enterBtn.classList.remove('hidden');
+                    enterBtn.classList.add('is-visible');
+                }
+                return;
+            }
+
             openingTimers.push(setTimeout(() => {
                 if (phrase) phrase.classList.add('is-shown');
             }, 120));
 
+            Array.from(targetText).forEach((char, idx) => {
+                openingTimers.push(setTimeout(() => {
+                    if (title) title.textContent += char;
+                }, 450 + idx * 260));
+            });
+
             openingTimers.push(setTimeout(() => {
-                if (title) title.classList.add('is-writing');
-            }, 420));
+                if (cursor) cursor.classList.add('is-done');
+            }, 1500));
 
             openingTimers.push(setTimeout(() => {
                 if (loadingNotice) loadingNotice.classList.add('opacity-0');
