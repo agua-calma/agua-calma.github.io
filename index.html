@@ -602,7 +602,6 @@
             }
         }
 
-        /* 본문과 동일한 메탈릭 실버 톤으로 통일한 무테 오프닝 */
         #openingOverlay {
             background-color: var(--bg-main);
             background-image:
@@ -612,7 +611,7 @@
                 repeating-linear-gradient(90deg, rgba(107, 114, 128, 0.016) 0px, rgba(107, 114, 128, 0.016) 1px, transparent 1px, transparent 4px),
                 var(--bg-gradient);
             background-size: 100% 100%, 100% 100%, 100% 100%, 8px 100%, 100% 100%;
-            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s ease;
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
         }
 
         #openingOverlay.hidden-overlay {
@@ -623,33 +622,17 @@
 
         .ink-reveal {
             opacity: 0;
-            transform: translateY(6px);
-            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            filter: blur(6px);
+            transform: translateY(8px);
+            transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .ink-reveal.is-shown {
             opacity: 1;
+            filter: blur(0);
             transform: translateY(0);
-        }
-
-        .typing-cursor {
-            display: inline-block;
-            margin-left: 2px;
-            font-weight: 300;
-            color: var(--accent-sheer-blue);
-            animation: cursorBlink 0.75s step-end infinite;
-        }
-
-        .typing-cursor.is-done {
-            opacity: 0;
-            animation: none;
-            transition: opacity 0.3s ease;
-        }
-
-        @keyframes cursorBlink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
         }
 
         .opening-title-ink {
@@ -659,7 +642,7 @@
         #loadingNotice {
             opacity: 0;
             transform: translateY(4px);
-            transition: opacity 0.35s ease, transform 0.35s ease;
+            transition: opacity 0.45s ease, transform 0.45s ease;
         }
 
         #loadingNotice.is-visible {
@@ -670,7 +653,7 @@
         #enterArchiveBtn {
             opacity: 0;
             transform: translateY(6px);
-            transition: opacity 0.45s ease, transform 0.45s ease, background 0.25s ease, border-color 0.25s ease;
+            transition: opacity 0.6s ease, transform 0.6s ease, background 0.25s ease, border-color 0.25s ease;
         }
 
         #enterArchiveBtn.is-visible {
@@ -700,8 +683,9 @@
             .gradient-mist-layer::before,
             .gradient-mist-layer::after,
             .music-radio-card.is-tuned .music-eq-bar,
-            .typing-cursor {
+            .ink-reveal {
                 animation: none !important;
+                filter: none !important;
             }
             .tab-panel {
                 animation: none !important;
@@ -717,21 +701,18 @@
     <div class="bg-texture-overlay"></div>
     <div class="gradient-mist-layer"></div>
 
-    <!-- 1. 오프닝 시퀀스 (무테 · 메탈릭 실버 통일 · 모바일 중앙 / 데스크톱 좌측 축 통일) -->
+    <!-- 1. 오프닝 시퀀스 (잔잔한 페이드·포커스 인, 선 제거) -->
     <div id="openingOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto px-6 sm:px-12 py-14 sm:py-20 select-none cursor-pointer" onclick="enterMainArchive(event)">
         <div class="max-w-3xl w-full flex flex-col items-center sm:items-start text-center sm:text-left my-auto">
             <p id="openingPhrase" class="ink-reveal w-full text-center sm:text-left text-sm sm:text-base font-serif italic tracking-[0.04em] sm:tracking-[0.06em] text-sheer-blue">
                 Where summer shines, stillness remains
             </p>
 
-            <h1 class="mt-8 sm:mt-10 w-full flex items-center justify-center sm:justify-start font-serif text-4xl sm:text-6xl font-bold leading-[1.3] text-primary-var">
-                <span class="relative inline-flex items-center tracking-[0.18em] pl-[0.18em] sm:pl-0">
-                    <span id="openingTitle" class="opening-title-ink"></span>
-                    <span id="typingCursor" class="typing-cursor absolute left-full ml-1" aria-hidden="true">|</span>
-                </span>
+            <h1 id="openingTitle" class="ink-reveal mt-6 sm:mt-8 w-full font-serif text-4xl sm:text-6xl font-bold leading-[1.3] tracking-[0.18em] pl-[0.18em] sm:pl-0 opening-title-ink">
+                황은비
             </h1>
 
-            <div class="mt-12 sm:mt-14 h-12 w-full flex items-center justify-center sm:justify-start">
+            <div class="mt-10 sm:mt-12 h-12 w-full flex items-center justify-center sm:justify-start">
                 <p id="loadingNotice" class="text-sm sm:text-[15px] font-serif text-muted-var tracking-wide">
                     기록을 불러오는 중입니다...
                 </p>
@@ -805,12 +786,13 @@
                     </div>
                 </article>
 
-                <article class="ice-module col-span-2 rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between">
-                    <div>
-                        <h2 class="font-serif text-sm sm:text-lg font-bold text-primary-var mb-2">소지품</h2>
-                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.7] sm:leading-[1.82]">
-                            가방, 이어폰, 호생포, 완압주
-                        </p>
+                <article class="ice-module col-span-2 rounded-2xl px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                    <h2 class="font-serif text-sm sm:text-base font-bold text-primary-var shrink-0">소지품</h2>
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                        <span class="tag-badge px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-medium">가방</span>
+                        <span class="tag-badge px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-medium">이어폰</span>
+                        <span class="tag-badge px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-medium">호생포</span>
+                        <span class="tag-badge px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-medium">완압주</span>
                     </div>
                 </article>
             </div>
@@ -851,7 +833,7 @@
                     <div class="record-card-body-inner">
                         <div class="px-4 sm:px-6 py-3.5 sm:py-4">
                             <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                진학 문제로 힘들어하던 단짝 친구를 돕기 위해 함께 공부하고 해야 할 일을 정리해 줌. 하지만 가을에 친구가 바랐던 건 해결 방법보다 이야기를 들어주는 일이었음. 이 경험을 통해 찬미가 생각하는 도움이 항상 상대에게 필요한 도움은 아닐 수 있다는 걸 알게 됨.
+                                진학 문제로 힘들어하던 단짝 친구를 돕기 위해 함께 공부하고 해야 할 일을 정리해 줌. 하지만 가을에 친구가 바랐던 건 해결 방법보다 이야기를 들어주는 일이었음. 이 경험을 통해 은비가 생각하는 도움이 항상 상대에게 필요한 도움은 아닐 수 있다는 걸 알게 됨.
                             </p>
                         </div>
                     </div>
@@ -1523,14 +1505,11 @@
             clearOpeningTimers();
             const phrase = document.getElementById('openingPhrase');
             const title = document.getElementById('openingTitle');
-            const cursor = document.getElementById('typingCursor');
             const loadingNotice = document.getElementById('loadingNotice');
             const enterBtn = document.getElementById('enterArchiveBtn');
-            const targetText = '황은비';
 
             if (phrase) phrase.classList.remove('is-shown');
-            if (title) title.textContent = '';
-            if (cursor) cursor.classList.remove('is-done');
+            if (title) title.classList.remove('is-shown');
             if (loadingNotice) {
                 loadingNotice.classList.remove('hidden', 'opacity-0');
                 loadingNotice.classList.add('is-visible');
@@ -1543,8 +1522,7 @@
             const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (prefersReducedMotion) {
                 if (phrase) phrase.classList.add('is-shown');
-                if (title) title.textContent = targetText;
-                if (cursor) cursor.classList.add('is-done');
+                if (title) title.classList.add('is-shown');
                 if (loadingNotice) loadingNotice.classList.add('hidden');
                 if (enterBtn) {
                     enterBtn.classList.remove('hidden');
@@ -1555,21 +1533,15 @@
 
             openingTimers.push(setTimeout(() => {
                 if (phrase) phrase.classList.add('is-shown');
-            }, 120));
-
-            Array.from(targetText).forEach((char, idx) => {
-                openingTimers.push(setTimeout(() => {
-                    if (title) title.textContent += char;
-                }, 450 + idx * 260));
-            });
+            }, 140));
 
             openingTimers.push(setTimeout(() => {
-                if (cursor) cursor.classList.add('is-done');
-            }, 1500));
+                if (title) title.classList.add('is-shown');
+            }, 480));
 
             openingTimers.push(setTimeout(() => {
                 if (loadingNotice) loadingNotice.classList.add('opacity-0');
-            }, 1750));
+            }, 1200));
 
             openingTimers.push(setTimeout(() => {
                 if (loadingNotice) loadingNotice.classList.add('hidden');
@@ -1577,7 +1549,7 @@
                     enterBtn.classList.remove('hidden');
                     requestAnimationFrame(() => enterBtn.classList.add('is-visible'));
                 }
-            }, 2100));
+            }, 1550));
         }
 
         function enterMainArchive(event) {
